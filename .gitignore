@@ -1,0 +1,13 @@
+# data and run outputs never go into git
+data/
+outputs/
+*.zip
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

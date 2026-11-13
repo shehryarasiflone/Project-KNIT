@@ -1,0 +1,82 @@
+# Open Set Recognition Under Domain Shift for Inverse Knitting
+
+ATML course project. A model reads the 20 x 20 grid of knitting instructions from a photo of
+knitted fabric. It is trained on synthetic renders and tested on real photos, where some stitch
+types were never seen in training. The goal is to flag those unknown stitches without flagging
+known stitches just because real yarn looks different from a render.
+
+**Our score.** Render the predicted stitch grid, fit a small set of global photo changes
+(colour, lighting, blur, warps), and measure per stitch how badly the adjusted render still fails
+to match the photo. Combined with the classifier's max logit, this locates unknown stitches better
+than max logit alone. See [RESULTS.md](RESULTS.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/knit_osr.py` | The whole pipeline in one file (data, predictor, renderer, fitting, scores, metrics, self-training). Every CFG key is documented at the top. |
+| `run.py` | Runs `src/knit_osr.py` with a config file, output folder and optional checkpoints. |
+| `configs/` | One JSON file per experiment. Only the keys that differ from the defaults in `src/knit_osr.py`. |
+| `checkpoints/` | Trained predictors (Git LFS) and `MANIFEST.json`. See [checkpoints/README.md](checkpoints/README.md). |
+| `results/` | Logs and `results.json` of the runs reported in RESULTS.md. See [results/README.md](results/README.md). |
+| `analysis/feasibility/` | The early CPU feasibility checks (stitch statistics, lookalikes, renderer go/no-go, coverage). |
+| `docs/` | Project idea, proposal and results update documents. |
+| `kaggle/` | How to run on Kaggle (recommended: free T4 GPU). |
+
+## Setup
+
+**Data.** The Neural Inverse Knitting dataset (Kaspar et al., ICML 2019), about 1.5 GB:
+<http://deepknitting.csail.mit.edu/dataset/dataset.zip>. Unzip it anywhere; `--data` must point to the
+folder that contains `rendering/`, `instruction/` and `real/`. On Kaggle, attach the team's copy of the
+dataset instead and omit `--data`.
+
+**Environment.** Kaggle GPU notebooks need nothing extra. Locally: `pip install -r requirements.txt`.
+A GPU is needed for full runs; `--quick` runs on a CPU in a few minutes.
+
+**Checkpoints.** Not added yet: see [checkpoints/README.md](checkpoints/README.md) to generate them. Once
+they are in: `git lfs install` once, then `git lfs pull` (or `scripts/fetch_checkpoints.sh` from Kaggle).
+
+## Running
+
+```bash
+# smoke test (CPU, about 5 minutes; numbers are meaningless, it only checks that everything runs)
+python run.py --config configs/quick.json --data /path/to/dataset --quick
+
+# main result: leak-free setting A, Cross stitches held out (about 15 minutes on a T4 with checkpoints)
+python run.py --config configs/main_setting_a.json --data /path/to/dataset --checkpoints checkpoints/
+```
+
+Outputs go to `outputs/<config name>/`: `run_log.txt`, `results.json`, `run_config.json` (final settings,
+library versions, git commit), `examples.png`, and any trained checkpoints. Re-running with the same
+output folder resumes: saved predictors and finished self-training runs are reused.
+
+## Experiments
+
+| Config | What it reproduces | Time on a T4 |
+|---|---|---|
+| `quick.json` | Smoke test only | about 5 min (CPU) |
+| `main_setting_a.json` | Main score results, family sweep, oracle ceiling (RESULTS.md, tables 1 to 4) | 15 min with checkpoints, 25 min without |
+| `main_setting_b.json` | Same with real photos of known stitches in training. **Not yet run leak-free.** | about 30 min |
+| `heldout_tuck_miss_setting_a.json` | Second held-out group (Tuck and Miss together). **Not yet run.** | about 25 min |
+| `checkpoints_setting_a.json` | Trains and saves the predictors for seeds 0, 1, 2 only | about 30 min |
+| `selftrain_ruled_out.json` | The self-training study we ruled out (RESULTS.md, section 5) | about 4 hours |
+
+Runs longer than about an hour should be committed on Kaggle ("Save Version" then "Save & Run All"),
+see [kaggle/README.md](kaggle/README.md).
+
+## Reproducibility
+
+* Every run records its final settings, library versions and git commit in `run_config.json`.
+* The train/test split is by fabric design (`STRICT_SPLIT=true`). No design used for testing appears in
+  predictor training, the renderer's patch library or validation; the run stops if this check fails.
+* Seeds are fixed (`SEED`, `ST_SEEDS`). GPU training is not bit-exact, so repeated runs differ slightly
+  (about 0.01 in our metrics); `DETERMINISTIC=true` reduces this at some speed cost.
+* Results from before the design-level split (the earliest runs) contained a data leak and are not used.
+
+## Next directions
+
+1. CIFAR-100 under corruptions (CIFAR-100-C) with a VQ-VAE as the renderer and a class-conditional prior.
+2. A larger localisation task (for example segmentation) using the same score and pipeline.
+
+New experiments should start as a new config file, or as a new module next to `src/knit_osr.py`; see
+[CONTRIBUTING.md](CONTRIBUTING.md).

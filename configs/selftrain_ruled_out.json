@@ -1,0 +1,19 @@
+{
+  "SETTING": "A",
+  "STRICT_SPLIT": true,
+  "HELD": ["XR+", "XR-", "XL+", "XL-"],
+  "SEED": 0,
+  "EPOCHS": 40,
+  "RUN_MAIN": false,
+  "RUN_SWEEP": false,
+  "ORACLE": false,
+  "RUN_SELFTRAIN": true,
+  "ST_GATES": ["confidence", "leftover", "combined", "combined_lcn", "confidence_pt", "consistency_pt", "combined_pt", "combined_lcn_pt"],
+  "ST_SEEDS": [0, 1, 2],
+  "ST_KEEPS": [0.2, 0.4],
+  "ST_ROUNDS": 3,
+  "ST_STEPS": 1500,
+  "ST_FRONT_ONLY": true,
+  "ST_DIST": "ORIENT",
+  "ST_FAMILY": 1
+}

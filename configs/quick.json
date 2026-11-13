@@ -1,0 +1,7 @@
+{
+  "QUICK": true,
+  "RUN_MAIN": true,
+  "RUN_SWEEP": true,
+  "ORACLE": true,
+  "RUN_SELFTRAIN": false
+}

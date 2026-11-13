@@ -1,0 +1,86 @@
+{
+ "maxlogit": {
+  "auroc_far": 0.7328517134321846,
+  "auprc_far": 0.08708180683930275,
+  "auroc_farnear": 0.713353009625798,
+  "auroc_image": 0.5293779646926501
+ },
+ "msp": {
+  "auroc_far": 0.708057475628953,
+  "auprc_far": 0.08238565541035592,
+  "auroc_farnear": 0.6903007193641294,
+  "auroc_image": 0.49396058486967576
+ },
+ "energy": {
+  "auroc_far": 0.7325937716818094,
+  "auprc_far": 0.08656830870131675,
+  "auroc_farnear": 0.7132212959254116,
+  "auroc_image": 0.5699667465401731
+ },
+ "blurred L1|top1": {
+  "auroc_far": 0.7354855794125265,
+  "auprc_far": 0.09527178517107279,
+  "auroc_farnear": 0.7130902057044708,
+  "auroc_image": 0.6152868110910069
+ },
+ "blurred L1|top3": {
+  "auroc_far": 0.7322049656443149,
+  "auprc_far": 0.09346909398071185,
+  "auroc_farnear": 0.710067342631052,
+  "auroc_image": 0.6153846153846153
+ },
+ "blurred L1|all": {
+  "auroc_far": 0.7314465810370943,
+  "auprc_far": 0.09319644221139774,
+  "auroc_farnear": 0.7094906923599583,
+  "auroc_image": 0.6188444422710158
+ },
+ "local-contrast L1|top1": {
+  "auroc_far": 0.7567742185400113,
+  "auprc_far": 0.10506047407037744,
+  "auroc_farnear": 0.7333418904786969,
+  "auroc_image": 0.5069930069930071
+ },
+ "local-contrast L1|top3": {
+  "auroc_far": 0.7366616596634752,
+  "auprc_far": 0.0953784306690534,
+  "auroc_farnear": 0.7153817317893587,
+  "auroc_image": 0.5126412049488972
+ },
+ "local-contrast L1|all": {
+  "auroc_far": 0.717955898967249,
+  "auprc_far": 0.0890160139191833,
+  "auroc_farnear": 0.697994962940367,
+  "auroc_image": 0.5189495818866448
+ },
+ "orientation|top1": {
+  "auroc_far": 0.7550199426537915,
+  "auprc_far": 0.09848268631046393,
+  "auroc_farnear": 0.7374978698641368,
+  "auroc_image": 0.4891559489461587
+ },
+ "orientation|top3": {
+  "auroc_far": 0.7306818833876437,
+  "auprc_far": 0.09032531904232681,
+  "auroc_farnear": 0.7164141139943823,
+  "auroc_image": 0.5140960438163236
+ },
+ "orientation|all": {
+  "auroc_far": 0.7158805179431658,
+  "auprc_far": 0.0868499845308652,
+  "auroc_farnear": 0.7028269748537594,
+  "auroc_image": 0.5189984840334491
+ },
+ "maxlogit + blurred L1|all": {
+  "auroc_far": 0.7989345088596023,
+  "auprc_far": 0.11494773366458536,
+  "auroc_farnear": 0.7727656551221718,
+  "auroc_image": 0.61970022984009
+ },
+ "maxlogit + orientation|all": {
+  "auroc_far": 0.7794047269449709,
+  "auprc_far": 0.11020993577014207,
+  "auroc_farnear": 0.7608135717562156,
+  "auroc_image": 0.5220181915986112
+ }
+}

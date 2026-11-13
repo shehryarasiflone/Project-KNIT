@@ -1,0 +1,16 @@
+{
+  "SETTING": "B",
+  "USE_REFINER": false,
+  "STRICT_SPLIT": true,
+  "HELD": ["XR+", "XR-", "XL+", "XL-"],
+  "SEED": 0,
+  "EPOCHS": 40,
+  "MAIN_FAMILY": 4,
+  "T_FAMILIES": [0, 1, 2, 3, 4, 5],
+  "SEARCH": ["none"],
+  "USE_LPIPS": false,
+  "RUN_MAIN": true,
+  "RUN_SWEEP": true,
+  "ORACLE": true,
+  "RUN_SELFTRAIN": false
+}

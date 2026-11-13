@@ -1,0 +1,38 @@
+{
+ "Tuck (T)": {
+  "syn_img_frac": 0.040025823111684955,
+  "crop_keep": 0.9636862491930278,
+  "real_test_imgs": 52,
+  "real_test_cells": 487
+ },
+ "Miss (M)": {
+  "syn_img_frac": 0.28615235635894126,
+  "crop_keep": 0.7480363675489563,
+  "real_test_imgs": 71,
+  "real_test_cells": 1791
+ },
+ "Front transfers (FR,FL)": {
+  "syn_img_frac": 0.7004519044544868,
+  "crop_keep": 0.34489096908399686,
+  "real_test_imgs": 99,
+  "real_test_cells": 2879
+ },
+ "Back transfers (BR,BL)": {
+  "syn_img_frac": 0.09506132989025178,
+  "crop_keep": 0.9124524783014131,
+  "real_test_imgs": 107,
+  "real_test_cells": 3193
+ },
+ "Cross (XR,XL)": {
+  "syn_img_frac": 0.16333118140735958,
+  "crop_keep": 0.8574169715228462,
+  "real_test_imgs": 41,
+  "real_test_cells": 972
+ },
+ "Stack (S)": {
+  "syn_img_frac": 0.05979664299548096,
+  "crop_keep": 0.9463811778208163,
+  "real_test_imgs": 6,
+  "real_test_cells": 147
+ }
+}

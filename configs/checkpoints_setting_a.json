@@ -1,0 +1,12 @@
+{
+  "SETTING": "A",
+  "STRICT_SPLIT": true,
+  "HELD": ["XR+", "XR-", "XL+", "XL-"],
+  "SEED": 0,
+  "EPOCHS": 40,
+  "RUN_MAIN": false,
+  "RUN_SWEEP": false,
+  "ORACLE": false,
+  "RUN_SELFTRAIN": false,
+  "CHECKPOINT_SEEDS": [0, 1, 2]
+}
