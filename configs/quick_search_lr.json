@@ -1,0 +1,12 @@
+{
+  "QUICK": true,
+  "RUN_MAIN": true,
+  "RUN_SWEEP": false,
+  "ORACLE": false,
+  "RUN_SELFTRAIN": false,
+  "RUN_BKS": true,
+  "BKS_MARGINS": [0.0, 0.25],
+  "RUN_LR": true,
+  "LR_SOURCE": "real",
+  "LR_DIMS": [8, 32]
+}

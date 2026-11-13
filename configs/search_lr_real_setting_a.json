@@ -1,0 +1,43 @@
+{
+  "SETTING": "A",
+  "STRICT_SPLIT": true,
+  "HELD": [
+    "XR+",
+    "XR-",
+    "XL+",
+    "XL-"
+  ],
+  "SEED": 0,
+  "EPOCHS": 40,
+  "MAIN_FAMILY": 4,
+  "SEARCH": [
+    "none"
+  ],
+  "USE_LPIPS": false,
+  "RUN_MAIN": true,
+  "RUN_SWEEP": false,
+  "ORACLE": true,
+  "RUN_SELFTRAIN": false,
+  "RUN_BKS": true,
+  "BKS_K": 3,
+  "BKS_MARGINS": [
+    0.0,
+    0.1,
+    0.25
+  ],
+  "BKS_PASSES": 2,
+  "BKS_FRAC": 0.25,
+  "BKS_DIST": "LCN",
+  "BKS_REFIT": true,
+  "RUN_LR": true,
+  "LR_SOURCE": "real",
+  "LR_DIMS": [
+    8,
+    32
+  ],
+  "LR_DISTS": [
+    "LCN",
+    "ORIENT"
+  ],
+  "PER_CLASS_NORM": true
+}

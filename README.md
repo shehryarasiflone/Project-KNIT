@@ -60,9 +60,39 @@ output folder resumes: saved predictors and finished self-training runs are reus
 | `heldout_tuck_miss_setting_a.json` | Second held-out group (Tuck and Miss together). **Not yet run.** | about 25 min |
 | `checkpoints_setting_a.json` | Trains and saves the predictors for seeds 0, 1, 2 only | about 30 min |
 | `selftrain_ruled_out.json` | The self-training study we ruled out (RESULTS.md, section 5) | about 4 hours |
+| `search_lr_setting_a.json` | **New.** Best-known search and likelihood-ratio score, patch model from synthetic renders. See below. **Not yet run.** | about 1 hour (estimate) |
+| `search_lr_real_setting_a.json` | Same, patch model from unlabelled real photos of training designs | about 1 hour (estimate) |
+| `quick_search_lr.json` | Smoke test of the two new scores | about 3 min (CPU) |
 
 Runs longer than about an hour should be committed on Kaggle ("Save Version" then "Save & Run All"),
 see [kaggle/README.md](kaggle/README.md).
+
+## Best-known search and likelihood-ratio score (section 11b of the script)
+
+**Best-known search** (`RUN_BKS`). After the normal fit, the cells with the highest leftover (`BKS_FRAC`,
+25% per photo) each try the predictor's other top-`BKS_K` stitch types. Only that cell and its 8
+neighbours are re-rendered. A swap is kept if the leftover summed over the 3x3 neighbourhood drops by more
+than the margin (`BKS_MARGINS`, relative). Swaps are applied best first, at least 3 cells apart, for
+`BKS_PASSES` rounds, with the photo changes T held fixed; T is refitted once at the end. If a known stitch
+explains the cell, it was a predictor error and is corrected; if none does, the leftover stays high.
+The run prints predictor accuracy before and after the search, how many labels were fixed or broken, and
+how many unknown stitches found a known stitch to swap to (the cost of the search). Rows `X|bks<margin>`.
+
+**Likelihood-ratio score** (`RUN_LR`). The alternative hypothesis is a generic patch model with limited
+capacity: PCA with `LR_DIMS` components, fitted on 16x16 feature windows (LCN or orientation) of
+`LR_SOURCE` images. `alt` = how badly that model reconstructs the photo window. Score = leftover minus
+alt (rows `X|<render>-alt<dims>`). A stitch that is hard to reproduce for any model (eyelets) should score
+high on both, so the difference stays small. `LR_SOURCE='synthetic'` stays strictly in setting A;
+`'real'` uses unlabelled real photos of training designs (none contain held-out stitches).
+
+**Per-class normalisation** (`PER_CLASS_NORM`, suffix `|pc`). Each score standardised within each
+predicted stitch type over the evaluation photos. Uses no labels, but it is transductive (it sees the
+whole test batch); say so when reporting it.
+
+**Reading the output.** The 11b tables compare everything against `X|base`: the same pipeline with a
+deterministic render and no search. `base` is close to, but not identical to, the main table's `X|none`
+(random against deterministic patch choice). Use `base` rows as the baseline for 11b. All 11b scores are
+standardised with pool statistics, so no calibration set is involved.
 
 ## Reproducibility
 

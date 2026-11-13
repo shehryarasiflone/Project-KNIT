@@ -98,4 +98,5 @@ fabric never appear in the synthetic data). Synthetic validation: 98% / 99.8%.
 
 ## Not yet run (leak-free)
 
-Setting B (`main_setting_b.json`) and a second held-out group (`heldout_tuck_miss_setting_a.json`).
+Setting B (`main_setting_b.json`), a second held-out group (`heldout_tuck_miss_setting_a.json`), and the
+best-known search and likelihood-ratio score (`search_lr_setting_a.json`, `search_lr_real_setting_a.json`).

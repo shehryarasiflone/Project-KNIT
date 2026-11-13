@@ -71,6 +71,22 @@
 #    * CHECKPOINT_SEEDS: train and save base predictors for extra seeds, without any evaluation
 #    * DETERMINISTIC: optional deterministic cuDNN (slower; GPU results can still differ slightly)
 #
+#  Version 8: two new scores (section 11b, RUN_BKS / RUN_LR, inside the main evaluation)
+#    * BEST-KNOWN SEARCH (RUN_BKS). The flagged cells (highest leftover, BKS_FRAC per photo) each try the
+#      predictor's other top-BKS_K stitch types. Only the changed cell and its 8 neighbours are re-rendered
+#      (deterministic patch choice, so nothing else moves). A swap is kept if it lowers the summed 3x3
+#      leftover by more than the relative margin. Swaps are applied greedily (best first, at least 3
+#      cells apart), BKS_PASSES times, with the allowed changes T held fixed; T is refitted once at the
+#      end (BKS_REFIT). Reports the leftover after search and the predictor accuracy before and after
+#      (fixed, broken, and how many unknown stitches were "explained away") for every margin.
+#    * LIKELIHOOD-RATIO SCORE (RUN_LR). Alternative hypothesis = a generic patch model of limited
+#      capacity: PCA with LR_DIMS components, fitted on 16x16 feature windows (LCN or orientation) of
+#      LR_SOURCE images ('synthetic' renders of training designs, or 'real' unlabelled photos of
+#      training designs). alt = reconstruction error of the photo window. Score = leftover - alt.
+#      Hard-to-render stitches (eyelets) should be hard for both, so the difference stays small.
+#    * PER_CLASS_NORM: every new score is also standardised within each predicted stitch type
+#      (median/MAD over the unlabelled evaluation photos, suffix |pc). No labels are used.
+#
 #  How to run on Kaggle
 #    * Add the dataset: upload dataset.zip as a Kaggle Dataset (Kaggle unzips it) or attach it.
 #      The script searches /kaggle/input for a folder holding  rendering/  instruction/  real/
@@ -124,6 +140,19 @@ CFG = dict(
     ST_FAMILY=1,                  # allowed changes for the gate: colour only (best for ORIENT, and fast)
     CHECKPOINT_SEEDS=[],          # section 14: extra seeds whose base predictor is trained and saved only
     DETERMINISTIC=False,
+    # version 8, section 11b (runs inside the main evaluation, so RUN_MAIN must be True)
+    RUN_BKS=False,                # best-known search
+    BKS_K=3,                      # alternatives = predictor's top BKS_K types (13 = all known types)
+    BKS_MARGINS=[0.0, 0.1, 0.25], # relative drop in 3x3 leftover needed to accept a swap
+    BKS_PASSES=2,
+    BKS_FRAC=0.25,                # share of cells per photo that are searched (highest leftover)
+    BKS_DIST='LCN',               # leftover used to decide swaps
+    BKS_REFIT=True,               # refit T once on the corrected render
+    RUN_LR=False,                 # likelihood-ratio score against a limited-capacity patch model
+    LR_SOURCE='synthetic',        # 'synthetic' (stays in setting A) or 'real' (unlabelled real photos of training designs)
+    LR_DIMS=[8, 32],              # PCA components = capacity of the alternative
+    LR_DISTS=['LCN', 'ORIENT'],
+    PER_CLASS_NORM=True,
 )
 if os.environ.get('KNIT_CONFIG'):
     _over = json.load(open(os.environ['KNIT_CONFIG']))
@@ -625,21 +654,27 @@ class PatchRenderer:
         del self.ctx                                           # not needed after indexing; frees ~170 MB
         gc.collect()
 
-    def lookup(self, q):
+    def lookup(self, q, det=False):
+        """det=True picks the middle match instead of a random one (used by the search, so that
+        re-rendering one cell does not change any other cell)."""
         qk = [q @ P9, q[:, PLUS] @ P5, q[:, 4]]
         res = np.full(len(q), -1); todo = np.arange(len(q))
         for L in range(3):
             o, sk = self.levels[L]
             lo = np.searchsorted(sk, qk[L][todo], 'left'); hi = np.searchsorted(sk, qk[L][todo], 'right')
             ok = hi > lo
-            res[todo[ok]] = o[lo[ok] + (RNG.random(ok.sum()) * (hi[ok] - lo[ok])).astype(int)]
+            pick = (hi[ok] - lo[ok]) // 2 if det else (RNG.random(ok.sum()) * (hi[ok] - lo[ok])).astype(int)
+            res[todo[ok]] = o[lo[ok] + pick]
             todo = todo[~ok]
         res[res < 0] = 0
         return res
 
     def render(self, a):
-        r = self.lookup(ctx_full(a).reshape(-1, 9))
-        b = self.win[r][:, 4:12, 4:12].reshape(20, 20, 8, 8)
+        return self.compose(self.lookup(ctx_full(a).reshape(-1, 9)))
+
+    def compose(self, r):
+        """r: (400,) window indices -> (160,160) uint8 render."""
+        b = self.win[np.asarray(r).ravel()][:, 4:12, 4:12].reshape(20, 20, 8, 8)
         return b.transpose(0, 2, 1, 3).reshape(160, 160)
 
 
@@ -885,7 +920,7 @@ def add_combos(S, ref=None, w=1.0):
         for mode in ['none', 'all', 'top3']:
             k = f'{dn}|{mode}'
             if k in S:
-                S[f'maxlogit+{k}'] = ml + w * rz(S[k], None if ref is None else ref[k])
+                S[f'maxlogit+{k}'] = ml + w * rz(S[k], None if ref is None or k not in ref else ref[k])
                 S[f'maxlogit+{k}|pn'] = ml + w * per_image_norm(S[k])
     return S
 
@@ -1020,6 +1055,224 @@ if CFG['RUN_MAIN']:
         log('oracle ceiling: true labels on known stitches')
         S_o, G_o = score_photos(POOL_PH, POOL_LOG, CFG['MAIN_FAMILY'], ['none'], oracle_labels=POOL_Y)
         ALL_RES['oracle'] = evaluate(add_combos(S_o), G_o, 'ORACLE (true labels where known)')
+
+    # =====================================================================================
+    # 11b. BEST-KNOWN SEARCH AND LIKELIHOOD-RATIO SCORE (version 8)
+    # =====================================================================================
+    if CFG['RUN_BKS'] or CFG['RUN_LR']:
+        log('section 11b: best-known search', CFG['RUN_BKS'], '| likelihood ratio', CFG['RUN_LR'], '|', mem_str())
+        FAM = CFG['MAIN_FAMILY']
+        N_P = len(POOL_PH)
+
+        @torch.no_grad()
+        def dist_one(adj, photo, dn):
+            if dn == 'L1':
+                return leftover_l1(adj, photo)
+            if dn == 'LCN':
+                return pool_cells((gblur(lcn(adj), 1.0) - gblur(lcn(photo), 1.0)).abs())
+            return pool_cells((orient_tensor(adj) - orient_tensor(photo)).abs().sum(1, keepdim=True))
+
+        def to_t(u8):
+            return torch.tensor(np.asarray(u8), device=DEV).float().div(255)
+
+        top_order = np.argsort(-POOL_LOG, -1)
+        G0 = np.array(KNOWN)[top_order[..., 0]]                       # predicted grid
+        CAND = np.array(KNOWN)[top_order[..., :max(1, CFG['BKS_K'])]]  # (N,20,20,K)
+        R0 = np.stack([RENDERER.lookup(ctx_full(g).reshape(-1, 9), det=True) for g in G0])   # (N,400)
+
+        def fit_and_score(R, bs=32):
+            """Fit T on the renders given by window indices R, return distances and params per photo."""
+            out = {dn: np.zeros((N_P, 20, 20)) for dn in ['L1', 'LCN', 'ORIENT']}
+            P = []
+            for i0 in range(0, N_P, bs):
+                sl = slice(i0, min(N_P, i0 + bs))
+                ph = to_t(np.stack(POOL_PH[sl]))[:, None]
+                rn = to_t(np.stack([RENDERER.compose(r) for r in R[sl]]))[:, None]
+                p = fit_T(rn, ph, FAM, CFG['FIT_STEPS'])
+                with torch.no_grad():
+                    d = distances(T_apply(p, rn, FAM), ph)
+                for dn in out:
+                    out[dn][sl] = d[dn].cpu().numpy()
+                P += [{k: v[b:b + 1] for k, v in p.items()} for b in range(sl.stop - sl.start)]
+            return out, P
+
+        log('11b: base scores (deterministic render)')
+        D_BASE, P_BASE = fit_and_score(R0)
+        S11 = {'maxlogit': S_main_raw['maxlogit']}
+        GRIDS = {'base': G0}
+        for dn in D_BASE:
+            S11[f'{dn}|base'] = D_BASE[dn]
+
+        # ---------- best-known search ----------
+        def search_photo(i, margin):
+            g = G0[i].copy(); R2 = R0[i].reshape(20, 20).copy()
+            pb = P_BASE[i]; ph = to_t(POOL_PH[i])[None, None]
+            for _ in range(CFG['BKS_PASSES']):
+                img = to_t(RENDERER.compose(R2))[None, None]
+                d0 = dist_one(T_apply(pb, img, FAM), ph, CFG['BKS_DIST'])[0].cpu().numpy()
+                ys, xs = np.nonzero(d0 >= np.quantile(d0, 1 - CFG['BKS_FRAC']))
+                ctx0 = None
+                meta, imgs = [], []
+                for y, x in zip(ys, xs):
+                    for k in CAND[i, y, x]:
+                        if k == g[y, x]:
+                            continue
+                        g2 = g.copy(); g2[y, x] = k
+                        y0, y1, x0, x1 = max(0, y - 1), min(20, y + 2), max(0, x - 1), min(20, x + 2)
+                        q = ctx_full(g2)[y0:y1, x0:x1].reshape(-1, 9)
+                        loc = RENDERER.lookup(q, det=True).reshape(y1 - y0, x1 - x0)
+                        r2 = R2.copy(); r2[y0:y1, x0:x1] = loc
+                        meta.append((y, x, k, (y0, y1, x0, x1), loc)); imgs.append(RENDERER.compose(r2))
+                if not meta:
+                    break
+                gains = np.empty(len(meta))
+                for c0 in range(0, len(meta), 256):
+                    C = to_t(np.stack(imgs[c0:c0 + 256]))[:, None]; M = len(C)
+                    pe = {kk: vv.expand(M, *vv.shape[1:]) for kk, vv in pb.items()}
+                    dc = dist_one(T_apply(pe, C, FAM), ph.expand(M, -1, -1, -1), CFG['BKS_DIST']).cpu().numpy()
+                    for j in range(M):
+                        y0, y1, x0, x1 = meta[c0 + j][3]
+                        old = d0[y0:y1, x0:x1].sum(); new = dc[j, y0:y1, x0:x1].sum()
+                        gains[c0 + j] = (old - new) / (old + 1e-8)
+                best = {}
+                for j, m in enumerate(meta):
+                    if gains[j] > margin and (m[:2] not in best or gains[j] > gains[best[m[:2]]]):
+                        best[m[:2]] = j
+                taken = []
+                for j in sorted(best.values(), key=lambda j: -gains[j]):
+                    y, x, k, (y0, y1, x0, x1), loc = meta[j]
+                    if any(max(abs(y - a), abs(x - b)) < 3 for a, b in taken):
+                        continue
+                    taken.append((y, x)); g[y, x] = k; R2[y0:y1, x0:x1] = loc
+                if not taken:
+                    break
+            return g, R2.ravel()
+
+        known_in = np.isin(POOL_Y, KNOWN) & INNER
+        unk_in = np.isin(POOL_Y, HELD) & INNER
+        FRONT_MASK = FRONT[:, None, None] & np.ones((1, 20, 20), bool)
+        BKS_STATS = {}
+
+        def acc_stats(G, mask_extra=None):
+            kn = known_in if mask_extra is None else known_in & mask_extra
+            un = unk_in if mask_extra is None else unk_in & mask_extra
+            before, after = (G0 == POOL_Y)[kn], (G == POOL_Y)[kn]
+            return dict(acc_before=float(before.mean()), acc_after=float(after.mean()),
+                        fixed=float((~before & after).mean()), broken=float((before & ~after).mean()),
+                        known_changed=float((G != G0)[kn].mean()), unknown_changed=float((G != G0)[un].mean()))
+
+        if CFG['RUN_BKS']:
+            for m in CFG['BKS_MARGINS']:
+                t0 = time.time()
+                res = [search_photo(i, m) for i in range(N_P)]
+                Gm = np.stack([a for a, _ in res]); Rm = np.stack([b for _, b in res])
+                if CFG['BKS_REFIT']:
+                    Dm, _ = fit_and_score(Rm)
+                else:
+                    Dm = {dn: np.zeros((N_P, 20, 20)) for dn in ['L1', 'LCN', 'ORIENT']}
+                    for i in range(N_P):
+                        with torch.no_grad():
+                            d = distances(T_apply(P_BASE[i], to_t(RENDERER.compose(Rm[i]))[None, None], FAM),
+                                          to_t(POOL_PH[i])[None, None])
+                        for dn in Dm:
+                            Dm[dn][i] = d[dn][0].cpu().numpy()
+                tag = f'bks{m:g}'
+                GRIDS[tag] = Gm
+                for dn in Dm:
+                    S11[f'{dn}|{tag}'] = Dm[dn]
+                BKS_STATS[tag] = {'all': acc_stats(Gm), 'front': acc_stats(Gm, FRONT_MASK)}
+                log(f'11b: search margin {m:g} done in {time.time() - t0:.0f}s |', BKS_STATS[tag]['all'], '|', mem_str())
+            print('\n==== BEST-KNOWN SEARCH: predictor labels before and after (known stitches, inner cells) ====')
+            print('fixed = wrong before, right after; broken = right before, wrong after; '
+                  'unknown_changed = unknown stitches that found a known stitch to swap to')
+            print(f"{'margin':10s} {'photos':7s} {'acc before':>11s} {'acc after':>10s} {'fixed':>7s} {'broken':>7s} "
+                  f"{'known chg':>10s} {'unknown chg':>12s}")
+            for tag, st in BKS_STATS.items():
+                for part in ['all', 'front']:
+                    r = st[part]
+                    print(f"{tag:10s} {part:7s} {r['acc_before']:11.3f} {r['acc_after']:10.3f} {r['fixed']:7.3f} "
+                          f"{r['broken']:7.3f} {r['known_changed']:10.3f} {r['unknown_changed']:12.3f}")
+
+        # ---------- limited-capacity alternative (PCA patch model) ----------
+        def feat(x, dn):
+            return gblur(lcn(x), 1.0) if dn == 'LCN' else orient_tensor(x)
+
+        def windows(f):
+            """(B,C,160,160) -> (B,400,C*256), same 16x16 windows as pool_cells."""
+            u = F.unfold(F.pad(f, (4, 4, 4, 4), mode='replicate'), 16, stride=8)
+            return u.transpose(1, 2)
+
+        if CFG['RUN_LR']:
+            if CFG['LR_SOURCE'] == 'real':
+                src_names = [n for n in real_all if pattern_id(n) not in EVAL_PATS]
+                assert CFG['STRICT_SPLIT'] and not (set(pattern_id(n) for n in src_names) & EVAL_PATS), \
+                    'leak: LR source contains an evaluation design'
+                src_imgs = [REAL_X[n] for n in src_names]
+            else:
+                src_imgs = list(SYN_X[RNG.permutation(len(SYN_X))[:1500]])
+            log(f'11b: PCA patch model from {len(src_imgs)} {CFG["LR_SOURCE"]} images')
+            ALT = {}
+            for dn in CFG['LR_DISTS']:
+                W = []
+                for i0 in range(0, len(src_imgs), 64):
+                    with torch.no_grad():
+                        w = windows(feat(to_t(np.stack(src_imgs[i0:i0 + 64]))[:, None], dn))
+                    W.append(w.reshape(-1, w.shape[-1])[torch.randperm(w.shape[0] * w.shape[1], device=DEV)[:2000]])
+                W = torch.cat(W).double()
+                mu = W.mean(0)
+                evals, evecs = torch.linalg.eigh(((W - mu).T @ (W - mu)) / len(W))
+                evecs = evecs.flip(1).float(); mu = mu.float()
+                C = 2 if dn == 'ORIENT' else 1
+                for dims in CFG['LR_DIMS']:
+                    U = evecs[:, :dims]
+                    alt = np.zeros((N_P, 20, 20))
+                    for i0 in range(0, N_P, 64):
+                        sl = slice(i0, min(N_P, i0 + 64))
+                        with torch.no_grad():
+                            w = windows(feat(to_t(np.stack(POOL_PH[sl]))[:, None], dn)) - mu
+                            r = (w - (w @ U) @ U.T).abs()                       # (B,400,C*256)
+                            r = r.view(r.shape[0], 400, C, 256).sum(2).mean(-1)  # same units as the leftover
+                        alt[sl] = r.view(-1, 20, 20).cpu().numpy()
+                    ALT[(dn, dims)] = alt
+                    S11[f'{dn}|alt{dims}'] = alt
+                    log(f'11b: alternative {dn} dims {dims}: explained variance '
+                        f'{float(evals.flip(0)[:dims].sum() / evals.sum()):.3f}')
+            for key in [k for k in list(S11) if '|' in k and '|alt' not in k]:
+                dn, tag = key.split('|')
+                if dn in CFG['LR_DISTS']:
+                    for dims in CFG['LR_DIMS']:
+                        S11[f'{dn}|{tag}-alt{dims}'] = S11[key] - ALT[(dn, dims)]
+
+        # ---------- per-class normalisation (label free, uses predicted / searched labels) ----------
+        def per_class(v, G):
+            out = rz(v)
+            for c in KNOWN:
+                m = (G == c) & INNER
+                if m.sum() >= 50:
+                    med = np.median(v[m]); mad = np.median(np.abs(v[m] - med)) + 1e-8
+                    out[G == c] = (v[G == c] - med) / mad
+            return out
+        if CFG['PER_CLASS_NORM']:
+            for key in [k for k in list(S11) if '|' in k and '|alt' not in k.split('-')[0] and not k.endswith('|pc')]:
+                tag = key.split('|')[1].split('-')[0]
+                S11[key + '|pc'] = per_class(S11[key], GRIDS.get(tag, G0))
+        for key in [k for k in list(S11) if k != 'maxlogit' and not k.split('|')[1].startswith('alt')]:
+            S11['maxlogit+' + key] = rz(S11['maxlogit']) + rz(S11[key])
+
+        res11 = {'all': metrics(S11, POOL_Y, G0), 'front': metrics(sub(S11, np.nonzero(FRONT)[0]), POOL_Y[FRONT], G0[FRONT])}
+        ALL_RES['bks_lr'] = dict(results=res11, search=BKS_STATS)
+        for part in ['all', 'front']:
+            print(f'\n==== SECTION 11b: {part.upper()} photos (all scores standardised with pool statistics; '
+                  f'base = deterministic render, no search) ====')
+            print(f"{'score':40s} {'WIN':>6s} {'AUROC':>6s} {'AUPRC':>6s} {'FPR95':>6s} {'img':>6s} {'imgN':>6s}")
+            for k, r in res11[part].items():
+                if k.startswith('_'):
+                    continue
+                g_ = lambda key: f"{r[key]:6.3f}" if key in r else '     -'
+                print(f"{k:40s} {g_('auroc_within')} {g_('auroc_far')} {g_('auprc_far')} {g_('fpr95')} "
+                      f"{g_('auroc_image')} {g_('auroc_image_pernorm')}")
+        write_json(to_py(ALL_RES), 'results.json')
+        log('11b done |', mem_str())
 
     # =====================================================================================
     # 12. SAVE RESULTS AND FIGURES
