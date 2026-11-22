@@ -1,0 +1,40 @@
+{
+  "SETTING": "A",
+  "STRICT_SPLIT": true,
+  "HELD": [
+    "T",
+    "M"
+  ],
+  "SEED": 0,
+  "EPOCHS": 40,
+  "MAIN_FAMILY": 4,
+  "SEARCH": [
+    "none"
+  ],
+  "USE_LPIPS": false,
+  "RUN_MAIN": true,
+  "RUN_SWEEP": false,
+  "ORACLE": true,
+  "RUN_SELFTRAIN": false,
+  "RUN_BKS": false,
+  "RUN_LR": true,
+  "LR_SOURCE": [
+    "synthetic",
+    "real"
+  ],
+  "LR_DIMS": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "LR_DISTS": [
+    "LCN",
+    "ORIENT"
+  ],
+  "LR_DIFF": false,
+  "LR_SUMS": true,
+  "PER_CLASS_NORM": false,
+  "SAVE_SCORES": true
+}

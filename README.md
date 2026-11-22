@@ -63,6 +63,9 @@ output folder resumes: saved predictors and finished self-training runs are reus
 | `search_lr_setting_a.json` | **New.** Best-known search and likelihood-ratio score, patch model from synthetic renders. See below. **Not yet run.** | about 1 hour (estimate) |
 | `search_lr_real_setting_a.json` | Same, patch model from unlabelled real photos of training designs | about 1 hour (estimate) |
 | `quick_search_lr.json` | Smoke test of the two new scores | about 3 min (CPU) |
+| `patch_tuck_miss.json` | **New.** Tuck and Miss held out: leftover against the PCA patch model (synthetic and real), capacity sweep, sums | about 25 min |
+| `patch_cross.json` | Same comparison with Cross held out (control, same code) | about 25 min |
+| `quick_patch.json` | Smoke test of the two configs above | about 2 min (CPU) |
 
 Runs longer than about an hour should be committed on Kaggle ("Save Version" then "Save & Run All"),
 see [kaggle/README.md](kaggle/README.md).

@@ -87,6 +87,15 @@
 #    * PER_CLASS_NORM: every new score is also standardised within each predicted stitch type
 #      (median/MAD over the unlabelled evaluation photos, suffix |pc). No labels are used.
 #
+#  Version 9: after the search / likelihood-ratio run
+#    * the PCA patch model alone ("alt") was the strongest localiser, so it is now treated as a score of
+#      its own: LR_SOURCE may be a list (synthetic keys 'alt<d>', real keys 'altR<d>'), LR_DIFF turns the
+#      differences off, LR_SUMS adds leftover + alt and max logit + leftover + alt (equal weights, each
+#      standardised with pool statistics), and max logit + alt is always reported
+#    * a short PRIMARY table with the comparisons fixed in advance is printed before the long table
+#    * SAVE_SCORES: per-stitch scores, labels and front-view flags saved to scores_11b.npz, so new
+#      combinations can be computed without rerunning
+#
 #  How to run on Kaggle
 #    * Add the dataset: upload dataset.zip as a Kaggle Dataset (Kaggle unzips it) or attach it.
 #      The script searches /kaggle/input for a folder holding  rendering/  instruction/  real/
@@ -153,6 +162,9 @@ CFG = dict(
     LR_DIMS=[8, 32],              # PCA components = capacity of the alternative
     LR_DISTS=['LCN', 'ORIENT'],
     PER_CLASS_NORM=True,
+    LR_DIFF=True,                 # version 9: leftover - alt (the likelihood ratio). Off when it is not needed
+    LR_SUMS=False,                # version 9: leftover + alt and max logit + leftover + alt
+    SAVE_SCORES=True,             # version 9: save section 11b per-stitch scores to scores_11b.npz
 )
 if os.environ.get('KNIT_CONFIG'):
     _over = json.load(open(os.environ['KNIT_CONFIG']))
@@ -1202,46 +1214,52 @@ if CFG['RUN_MAIN']:
             u = F.unfold(F.pad(f, (4, 4, 4, 4), mode='replicate'), 16, stride=8)
             return u.transpose(1, 2)
 
+        ALT = {}
         if CFG['RUN_LR']:
-            if CFG['LR_SOURCE'] == 'real':
-                src_names = [n for n in real_all if pattern_id(n) not in EVAL_PATS]
-                assert CFG['STRICT_SPLIT'] and not (set(pattern_id(n) for n in src_names) & EVAL_PATS), \
-                    'leak: LR source contains an evaluation design'
-                src_imgs = [REAL_X[n] for n in src_names]
-            else:
-                src_imgs = list(SYN_X[RNG.permutation(len(SYN_X))[:1500]])
-            log(f'11b: PCA patch model from {len(src_imgs)} {CFG["LR_SOURCE"]} images')
-            ALT = {}
-            for dn in CFG['LR_DISTS']:
-                W = []
-                for i0 in range(0, len(src_imgs), 64):
-                    with torch.no_grad():
-                        w = windows(feat(to_t(np.stack(src_imgs[i0:i0 + 64]))[:, None], dn))
-                    W.append(w.reshape(-1, w.shape[-1])[torch.randperm(w.shape[0] * w.shape[1], device=DEV)[:2000]])
-                W = torch.cat(W).double()
-                mu = W.mean(0)
-                evals, evecs = torch.linalg.eigh(((W - mu).T @ (W - mu)) / len(W))
-                evecs = evecs.flip(1).float(); mu = mu.float()
-                C = 2 if dn == 'ORIENT' else 1
-                for dims in CFG['LR_DIMS']:
-                    U = evecs[:, :dims]
-                    alt = np.zeros((N_P, 20, 20))
-                    for i0 in range(0, N_P, 64):
-                        sl = slice(i0, min(N_P, i0 + 64))
+            sources = CFG['LR_SOURCE'] if isinstance(CFG['LR_SOURCE'], list) else [CFG['LR_SOURCE']]
+            for src in sources:
+                if src == 'real':
+                    src_names = [n for n in real_all if pattern_id(n) not in EVAL_PATS]
+                    assert CFG['STRICT_SPLIT'] and not (set(pattern_id(n) for n in src_names) & EVAL_PATS), \
+                        'leak: LR source contains an evaluation design'
+                    assert not any(np.isin(REAL_Y[n], HELD).any() for n in src_names), \
+                        'leak: LR source contains a held-out stitch'
+                    src_imgs = [REAL_X[n] for n in src_names]
+                else:
+                    src_imgs = list(SYN_X[RNG.permutation(len(SYN_X))[:1500]])
+                tagp = 'altR' if src == 'real' else 'alt'
+                log(f'11b: PCA patch model from {len(src_imgs)} {src} images')
+                for dn in CFG['LR_DISTS']:
+                    W = []
+                    for i0 in range(0, len(src_imgs), 64):
                         with torch.no_grad():
-                            w = windows(feat(to_t(np.stack(POOL_PH[sl]))[:, None], dn)) - mu
-                            r = (w - (w @ U) @ U.T).abs()                       # (B,400,C*256)
-                            r = r.view(r.shape[0], 400, C, 256).sum(2).mean(-1)  # same units as the leftover
-                        alt[sl] = r.view(-1, 20, 20).cpu().numpy()
-                    ALT[(dn, dims)] = alt
-                    S11[f'{dn}|alt{dims}'] = alt
-                    log(f'11b: alternative {dn} dims {dims}: explained variance '
-                        f'{float(evals.flip(0)[:dims].sum() / evals.sum()):.3f}')
-            for key in [k for k in list(S11) if '|' in k and '|alt' not in k]:
-                dn, tag = key.split('|')
-                if dn in CFG['LR_DISTS']:
+                            w = windows(feat(to_t(np.stack(src_imgs[i0:i0 + 64]))[:, None], dn))
+                        W.append(w.reshape(-1, w.shape[-1])[torch.randperm(w.shape[0] * w.shape[1], device=DEV)[:2000]])
+                    W = torch.cat(W).double()
+                    mu = W.mean(0)
+                    evals, evecs = torch.linalg.eigh(((W - mu).T @ (W - mu)) / len(W))
+                    evecs = evecs.flip(1).float(); mu = mu.float()
+                    C = 2 if dn == 'ORIENT' else 1
                     for dims in CFG['LR_DIMS']:
-                        S11[f'{dn}|{tag}-alt{dims}'] = S11[key] - ALT[(dn, dims)]
+                        U = evecs[:, :dims]
+                        alt = np.zeros((N_P, 20, 20))
+                        for i0 in range(0, N_P, 64):
+                            sl = slice(i0, min(N_P, i0 + 64))
+                            with torch.no_grad():
+                                w = windows(feat(to_t(np.stack(POOL_PH[sl]))[:, None], dn)) - mu
+                                r = (w - (w @ U) @ U.T).abs()                       # (B,400,C*256)
+                                r = r.view(r.shape[0], 400, C, 256).sum(2).mean(-1)  # same units as the leftover
+                            alt[sl] = r.view(-1, 20, 20).cpu().numpy()
+                        ak = f'{dn}|{tagp}{dims}'
+                        ALT[ak] = alt
+                        S11[ak] = alt
+                        log(f'11b: {ak}: explained variance {float(evals.flip(0)[:dims].sum() / evals.sum()):.3f}')
+            if CFG['LR_DIFF']:
+                for key in [k for k in list(S11) if '|' in k and '|alt' not in k]:
+                    dn, tag = key.split('|')
+                    for ak, alt in ALT.items():
+                        if ak.split('|')[0] == dn:
+                            S11[f'{dn}|{tag}-{ak.split("|")[1]}'] = S11[key] - alt
 
         # ---------- per-class normalisation (label free, uses predicted / searched labels) ----------
         def per_class(v, G):
@@ -1256,11 +1274,33 @@ if CFG['RUN_MAIN']:
             for key in [k for k in list(S11) if '|' in k and '|alt' not in k.split('-')[0] and not k.endswith('|pc')]:
                 tag = key.split('|')[1].split('-')[0]
                 S11[key + '|pc'] = per_class(S11[key], GRIDS.get(tag, G0))
-        for key in [k for k in list(S11) if k != 'maxlogit' and not k.split('|')[1].startswith('alt')]:
+        for key in [k for k in list(S11) if k != 'maxlogit']:
             S11['maxlogit+' + key] = rz(S11['maxlogit']) + rz(S11[key])
+        if CFG['LR_SUMS']:
+            for lk in [f'{dn}|base' for dn in ['LCN', 'ORIENT']]:
+                for ak, alt in ALT.items():
+                    S11[f'{lk} + {ak}'] = rz(S11[lk]) + rz(alt)
+                    S11[f'maxlogit + {lk} + {ak}'] = rz(S11['maxlogit']) + rz(S11[lk]) + rz(alt)
+        if CFG['SAVE_SCORES']:
+            np.savez_compressed(f'{CFG["WORK"]}/scores_11b.npz', keys=np.array(list(S11)),
+                                scores=np.stack([S11[k] for k in S11]).astype(np.float16),
+                                labels=POOL_Y, front=FRONT, pred=G0)
+            log('saved scores_11b.npz')
 
         res11 = {'all': metrics(S11, POOL_Y, G0), 'front': metrics(sub(S11, np.nonzero(FRONT)[0]), POOL_Y[FRONT], G0[FRONT])}
         ALL_RES['bks_lr'] = dict(results=res11, search=BKS_STATS)
+        primary = ['maxlogit', 'LCN|base', 'ORIENT|base', 'maxlogit+ORIENT|base', 'maxlogit+LCN|base',
+                   'LCN|alt8', 'LCN|altR8', 'maxlogit+LCN|alt8', 'maxlogit+LCN|altR8',
+                   'ORIENT|base + LCN|alt8', 'ORIENT|base + LCN|altR8',
+                   'maxlogit + ORIENT|base + LCN|alt8', 'maxlogit + ORIENT|base + LCN|altR8']
+        print('\n==== PRIMARY COMPARISONS (fixed in advance; alt = PCA patch model from synthetic renders, '
+              'altR = from real photos of training designs) ====')
+        print(f"{'score':40s} {'WIN all':>8s} {'WIN fr':>8s} {'AUROC':>7s} {'FPR95':>7s} {'img':>7s}")
+        for k in primary:
+            if k in res11['all']:
+                a, f_ = res11['all'][k], res11['front'][k]
+                print(f"{k:40s} {a['auroc_within']:8.3f} {f_['auroc_within']:8.3f} {a['auroc_far']:7.3f} "
+                      f"{a['fpr95']:7.3f} {a.get('auroc_image', float('nan')):7.3f}")
         for part in ['all', 'front']:
             print(f'\n==== SECTION 11b: {part.upper()} photos (all scores standardised with pool statistics; '
                   f'base = deterministic render, no search) ====')
