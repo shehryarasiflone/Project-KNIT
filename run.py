@@ -58,4 +58,6 @@ if a.quick:
     os.environ['KNIT_QUICK'] = '1'
 
 print(f'config {a.config} | output {out} | git {sha}')
-runpy.run_path(os.path.join(ROOT, 'src', 'knit_osr.py'), run_name='__main__')
+import json
+script = json.load(open(a.config)).get('SCRIPT', 'knit_osr')     # cifar configs set "SCRIPT": "cifar_osr"
+runpy.run_path(os.path.join(ROOT, 'src', script + '.py'), run_name='__main__')

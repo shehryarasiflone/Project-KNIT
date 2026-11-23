@@ -66,6 +66,9 @@ output folder resumes: saved predictors and finished self-training runs are reus
 | `patch_tuck_miss.json` | **New.** Tuck and Miss held out: leftover against the PCA patch model (synthetic and real), capacity sweep, sums | about 25 min |
 | `patch_cross.json` | Same comparison with Cross held out (control, same code) | about 25 min |
 | `quick_patch.json` | Smoke test of the two configs above | about 2 min (CPU) |
+| `cifar_near.json` | **CIFAR-100.** Near split (one class per superclass unknown), 3 seeds. See below | about 2.5 h (estimate) |
+| `cifar_far.json` | **CIFAR-100.** Far split (4 whole superclasses unknown), 3 seeds | about 2.5 h (estimate) |
+| `quick_cifar.json` | Smoke test of the CIFAR-100 pipeline (downloads CIFAR-100) | about 5 min |
 
 Runs longer than about an hour should be committed on Kaggle ("Save Version" then "Save & Run All"),
 see [kaggle/README.md](kaggle/README.md).
@@ -96,6 +99,38 @@ whole test batch); say so when reporting it.
 deterministic render and no search. `base` is close to, but not identical to, the main table's `X|none`
 (random against deterministic patch choice). Use `base` rows as the baseline for 11b. All 11b scores are
 standardised with pool statistics, so no calibration set is involved.
+
+## CIFAR-100 (`src/cifar_osr.py`)
+
+The knitting pipeline carried to CIFAR-100, with what the knitting runs taught us built in.
+
+| Knitting | CIFAR-100 |
+|---|---|
+| stitch predictor | ResNet18 classifier on the 80 known classes, trained on clean images |
+| stitch grid (discrete program) | VQ-VAE code grid (8x8) |
+| known-stitch vocabulary | the codes each known class uses (95% coverage on its training images) |
+| patch-copy renderer | VQ-VAE decoder, trained on clean known-class images only |
+| synthetic to real shift | clean to corrupted: 6 CIFAR-100-C style corruptions at severities 1, 3, 5 |
+| allowed changes T | colour, blur (and lighting) fitted per image with a robust loss |
+| leftover | image residual after fitting T |
+
+**Scores.** Baselines: MSP, max logit, energy, kNN on penultimate features (k=50). Ours:
+`vq_free@K` (full codebook), `vq_cls1@K` (codes restricted to the top-1 class vocabulary), `vq_cls3@K`
+(best of the top-3 class vocabularies: the "best known program"). Sums with max logit, kNN and energy.
+
+**Built in from the knitting results.** Codebook size K is swept (8, 32, 128, 512) and code usage
+(perplexity) is reported, because capacity decided the knitting results. Sums, not differences. Strong
+baselines from the start. A PRIMARY table fixed in advance (K=32). Three seeds, mean and std. Score
+standardisation for sums uses clean known validation images only, never the test pool. A leak check stops
+the run if an unknown class reaches training. Two splits that mirror Cross (far: visually novel classes)
+and Tuck/Miss (near: unknowns with four known siblings in the same superclass).
+
+**Corruptions.** By default our implementation of six CIFAR-100-C corruptions (following the parameters of
+Hendrycks & Dietterich). Set `CIFAR_C_DIR` to a folder with the official `.npy` files to use those instead.
+
+**What to expect.** Reconstruction scores are known to be weak on CIFAR (Nalisnick et al.), and kNN and
+max logit are strong. The result worth reporting is the capacity curve and whether the class-restricted
+score adds to the baselines under corruption.
 
 ## Reproducibility
 

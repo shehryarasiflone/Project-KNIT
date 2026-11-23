@@ -1,0 +1,5 @@
+{
+  "SCRIPT": "cifar_osr",
+  "QUICK": true,
+  "SPLIT": "near"
+}
