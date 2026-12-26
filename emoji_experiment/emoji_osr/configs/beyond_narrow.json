@@ -1,0 +1,1 @@
+{"TRAIN_AUG": 1.0, "FIT_BOUND": 1.2, "CONDITIONS": ["clean", "inT5", "inT7", "inT9", "outT3", "noto3d", "twemoji", "twemoji+inT7"], "SWEEP_CONDITIONS": []}

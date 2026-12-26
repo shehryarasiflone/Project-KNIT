@@ -1,0 +1,4727 @@
+[
+ {
+  "cp": "1F435",
+  "char": "🐵",
+  "name": "monkey face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F412",
+  "char": "🐒",
+  "name": "monkey",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98D",
+  "char": "🦍",
+  "name": "gorilla",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F436",
+  "char": "🐶",
+  "name": "dog face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F415",
+  "char": "🐕",
+  "name": "dog",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F429",
+  "char": "🐩",
+  "name": "poodle",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43A",
+  "char": "🐺",
+  "name": "wolf",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98A",
+  "char": "🦊",
+  "name": "fox",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99D",
+  "char": "🦝",
+  "name": "raccoon",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F431",
+  "char": "🐱",
+  "name": "cat face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F408",
+  "char": "🐈",
+  "name": "cat",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F981",
+  "char": "🦁",
+  "name": "lion",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42F",
+  "char": "🐯",
+  "name": "tiger face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F405",
+  "char": "🐅",
+  "name": "tiger",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F406",
+  "char": "🐆",
+  "name": "leopard",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F434",
+  "char": "🐴",
+  "name": "horse face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40E",
+  "char": "🐎",
+  "name": "horse",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F984",
+  "char": "🦄",
+  "name": "unicorn",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F993",
+  "char": "🦓",
+  "name": "zebra",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98C",
+  "char": "🦌",
+  "name": "deer",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42E",
+  "char": "🐮",
+  "name": "cow face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F402",
+  "char": "🐂",
+  "name": "ox",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F403",
+  "char": "🐃",
+  "name": "water buffalo",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F404",
+  "char": "🐄",
+  "name": "cow",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F437",
+  "char": "🐷",
+  "name": "pig face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F416",
+  "char": "🐖",
+  "name": "pig",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F417",
+  "char": "🐗",
+  "name": "boar",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43D",
+  "char": "🐽",
+  "name": "pig nose",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40F",
+  "char": "🐏",
+  "name": "ram",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F411",
+  "char": "🐑",
+  "name": "ewe",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F410",
+  "char": "🐐",
+  "name": "goat",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42A",
+  "char": "🐪",
+  "name": "camel",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42B",
+  "char": "🐫",
+  "name": "two-hump camel",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F999",
+  "char": "🦙",
+  "name": "llama",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F992",
+  "char": "🦒",
+  "name": "giraffe",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F418",
+  "char": "🐘",
+  "name": "elephant",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98F",
+  "char": "🦏",
+  "name": "rhinoceros",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99B",
+  "char": "🦛",
+  "name": "hippopotamus",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42D",
+  "char": "🐭",
+  "name": "mouse face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F401",
+  "char": "🐁",
+  "name": "mouse",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F400",
+  "char": "🐀",
+  "name": "rat",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F439",
+  "char": "🐹",
+  "name": "hamster",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F430",
+  "char": "🐰",
+  "name": "rabbit face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F407",
+  "char": "🐇",
+  "name": "rabbit",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43F",
+  "char": "🐿️",
+  "name": "chipmunk",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F994",
+  "char": "🦔",
+  "name": "hedgehog",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F987",
+  "char": "🦇",
+  "name": "bat",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43B",
+  "char": "🐻",
+  "name": "bear",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F428",
+  "char": "🐨",
+  "name": "koala",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43C",
+  "char": "🐼",
+  "name": "panda",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F998",
+  "char": "🦘",
+  "name": "kangaroo",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9A1",
+  "char": "🦡",
+  "name": "badger",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F43E",
+  "char": "🐾",
+  "name": "paw prints",
+  "group": "Animals & Nature",
+  "subgroup": "animal-mammal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F983",
+  "char": "🦃",
+  "name": "turkey",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F414",
+  "char": "🐔",
+  "name": "chicken",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F413",
+  "char": "🐓",
+  "name": "rooster",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F423",
+  "char": "🐣",
+  "name": "hatching chick",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F424",
+  "char": "🐤",
+  "name": "baby chick",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F425",
+  "char": "🐥",
+  "name": "front-facing baby chick",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F426",
+  "char": "🐦",
+  "name": "bird",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F427",
+  "char": "🐧",
+  "name": "penguin",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F54A",
+  "char": "🕊️",
+  "name": "dove",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F985",
+  "char": "🦅",
+  "name": "eagle",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F986",
+  "char": "🦆",
+  "name": "duck",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9A2",
+  "char": "🦢",
+  "name": "swan",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F989",
+  "char": "🦉",
+  "name": "owl",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99A",
+  "char": "🦚",
+  "name": "peacock",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99C",
+  "char": "🦜",
+  "name": "parrot",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bird",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F438",
+  "char": "🐸",
+  "name": "frog",
+  "group": "Animals & Nature",
+  "subgroup": "animal-amphibian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40A",
+  "char": "🐊",
+  "name": "crocodile",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F422",
+  "char": "🐢",
+  "name": "turtle",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98E",
+  "char": "🦎",
+  "name": "lizard",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40D",
+  "char": "🐍",
+  "name": "snake",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F432",
+  "char": "🐲",
+  "name": "dragon face",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F409",
+  "char": "🐉",
+  "name": "dragon",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F995",
+  "char": "🦕",
+  "name": "sauropod",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F996",
+  "char": "🦖",
+  "name": "T-Rex",
+  "group": "Animals & Nature",
+  "subgroup": "animal-reptile",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F433",
+  "char": "🐳",
+  "name": "spouting whale",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40B",
+  "char": "🐋",
+  "name": "whale",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F42C",
+  "char": "🐬",
+  "name": "dolphin",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41F",
+  "char": "🐟",
+  "name": "fish",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F420",
+  "char": "🐠",
+  "name": "tropical fish",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F421",
+  "char": "🐡",
+  "name": "blowfish",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F988",
+  "char": "🦈",
+  "name": "shark",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F419",
+  "char": "🐙",
+  "name": "octopus",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41A",
+  "char": "🐚",
+  "name": "spiral shell",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F980",
+  "char": "🦀",
+  "name": "crab",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99E",
+  "char": "🦞",
+  "name": "lobster",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F990",
+  "char": "🦐",
+  "name": "shrimp",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F991",
+  "char": "🦑",
+  "name": "squid",
+  "group": "Animals & Nature",
+  "subgroup": "animal-marine",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F40C",
+  "char": "🐌",
+  "name": "snail",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F98B",
+  "char": "🦋",
+  "name": "butterfly",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41B",
+  "char": "🐛",
+  "name": "bug",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41C",
+  "char": "🐜",
+  "name": "ant",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41D",
+  "char": "🐝",
+  "name": "honeybee",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F41E",
+  "char": "🐞",
+  "name": "lady beetle",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F997",
+  "char": "🦗",
+  "name": "cricket",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F577",
+  "char": "🕷️",
+  "name": "spider",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F578",
+  "char": "🕸️",
+  "name": "spider web",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F982",
+  "char": "🦂",
+  "name": "scorpion",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F99F",
+  "char": "🦟",
+  "name": "mosquito",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9A0",
+  "char": "🦠",
+  "name": "microbe",
+  "group": "Animals & Nature",
+  "subgroup": "animal-bug",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F490",
+  "char": "💐",
+  "name": "bouquet",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F338",
+  "char": "🌸",
+  "name": "cherry blossom",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4AE",
+  "char": "💮",
+  "name": "white flower",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3F5",
+  "char": "🏵️",
+  "name": "rosette",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F339",
+  "char": "🌹",
+  "name": "rose",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F940",
+  "char": "🥀",
+  "name": "wilted flower",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33A",
+  "char": "🌺",
+  "name": "hibiscus",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33B",
+  "char": "🌻",
+  "name": "sunflower",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33C",
+  "char": "🌼",
+  "name": "blossom",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F337",
+  "char": "🌷",
+  "name": "tulip",
+  "group": "Animals & Nature",
+  "subgroup": "plant-flower",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F331",
+  "char": "🌱",
+  "name": "seedling",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F332",
+  "char": "🌲",
+  "name": "evergreen tree",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F333",
+  "char": "🌳",
+  "name": "deciduous tree",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F334",
+  "char": "🌴",
+  "name": "palm tree",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F335",
+  "char": "🌵",
+  "name": "cactus",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33E",
+  "char": "🌾",
+  "name": "sheaf of rice",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33F",
+  "char": "🌿",
+  "name": "herb",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2618",
+  "char": "☘️",
+  "name": "shamrock",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F340",
+  "char": "🍀",
+  "name": "four leaf clover",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F341",
+  "char": "🍁",
+  "name": "maple leaf",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F342",
+  "char": "🍂",
+  "name": "fallen leaf",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F343",
+  "char": "🍃",
+  "name": "leaf fluttering in wind",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F344",
+  "char": "🍄",
+  "name": "mushroom",
+  "group": "Animals & Nature",
+  "subgroup": "plant-other",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F347",
+  "char": "🍇",
+  "name": "grapes",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F348",
+  "char": "🍈",
+  "name": "melon",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F349",
+  "char": "🍉",
+  "name": "watermelon",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34A",
+  "char": "🍊",
+  "name": "tangerine",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34B",
+  "char": "🍋",
+  "name": "lemon",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34C",
+  "char": "🍌",
+  "name": "banana",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34D",
+  "char": "🍍",
+  "name": "pineapple",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96D",
+  "char": "🥭",
+  "name": "mango",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34E",
+  "char": "🍎",
+  "name": "red apple",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F34F",
+  "char": "🍏",
+  "name": "green apple",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F350",
+  "char": "🍐",
+  "name": "pear",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F351",
+  "char": "🍑",
+  "name": "peach",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F352",
+  "char": "🍒",
+  "name": "cherries",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F353",
+  "char": "🍓",
+  "name": "strawberry",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95D",
+  "char": "🥝",
+  "name": "kiwi fruit",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F345",
+  "char": "🍅",
+  "name": "tomato",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F965",
+  "char": "🥥",
+  "name": "coconut",
+  "group": "Food & Drink",
+  "subgroup": "food-fruit",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F951",
+  "char": "🥑",
+  "name": "avocado",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F346",
+  "char": "🍆",
+  "name": "eggplant",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F954",
+  "char": "🥔",
+  "name": "potato",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F955",
+  "char": "🥕",
+  "name": "carrot",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F33D",
+  "char": "🌽",
+  "name": "ear of corn",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F336",
+  "char": "🌶️",
+  "name": "hot pepper",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F952",
+  "char": "🥒",
+  "name": "cucumber",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96C",
+  "char": "🥬",
+  "name": "leafy green",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F966",
+  "char": "🥦",
+  "name": "broccoli",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95C",
+  "char": "🥜",
+  "name": "peanuts",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F330",
+  "char": "🌰",
+  "name": "chestnut",
+  "group": "Food & Drink",
+  "subgroup": "food-vegetable",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35E",
+  "char": "🍞",
+  "name": "bread",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F950",
+  "char": "🥐",
+  "name": "croissant",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F956",
+  "char": "🥖",
+  "name": "baguette bread",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F968",
+  "char": "🥨",
+  "name": "pretzel",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96F",
+  "char": "🥯",
+  "name": "bagel",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95E",
+  "char": "🥞",
+  "name": "pancakes",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9C0",
+  "char": "🧀",
+  "name": "cheese wedge",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F356",
+  "char": "🍖",
+  "name": "meat on bone",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F357",
+  "char": "🍗",
+  "name": "poultry leg",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F969",
+  "char": "🥩",
+  "name": "cut of meat",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F953",
+  "char": "🥓",
+  "name": "bacon",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F354",
+  "char": "🍔",
+  "name": "hamburger",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35F",
+  "char": "🍟",
+  "name": "french fries",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F355",
+  "char": "🍕",
+  "name": "pizza",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F32D",
+  "char": "🌭",
+  "name": "hot dog",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96A",
+  "char": "🥪",
+  "name": "sandwich",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F32E",
+  "char": "🌮",
+  "name": "taco",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F32F",
+  "char": "🌯",
+  "name": "burrito",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F959",
+  "char": "🥙",
+  "name": "stuffed flatbread",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95A",
+  "char": "🥚",
+  "name": "egg",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F373",
+  "char": "🍳",
+  "name": "cooking",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F958",
+  "char": "🥘",
+  "name": "shallow pan of food",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F372",
+  "char": "🍲",
+  "name": "pot of food",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F963",
+  "char": "🥣",
+  "name": "bowl with spoon",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F957",
+  "char": "🥗",
+  "name": "green salad",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37F",
+  "char": "🍿",
+  "name": "popcorn",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9C2",
+  "char": "🧂",
+  "name": "salt",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96B",
+  "char": "🥫",
+  "name": "canned food",
+  "group": "Food & Drink",
+  "subgroup": "food-prepared",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F371",
+  "char": "🍱",
+  "name": "bento box",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F358",
+  "char": "🍘",
+  "name": "rice cracker",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F359",
+  "char": "🍙",
+  "name": "rice ball",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35A",
+  "char": "🍚",
+  "name": "cooked rice",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35B",
+  "char": "🍛",
+  "name": "curry rice",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35C",
+  "char": "🍜",
+  "name": "steaming bowl",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F35D",
+  "char": "🍝",
+  "name": "spaghetti",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F360",
+  "char": "🍠",
+  "name": "roasted sweet potato",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F362",
+  "char": "🍢",
+  "name": "oden",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F363",
+  "char": "🍣",
+  "name": "sushi",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F364",
+  "char": "🍤",
+  "name": "fried shrimp",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F365",
+  "char": "🍥",
+  "name": "fish cake with swirl",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F96E",
+  "char": "🥮",
+  "name": "moon cake",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F361",
+  "char": "🍡",
+  "name": "dango",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95F",
+  "char": "🥟",
+  "name": "dumpling",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F960",
+  "char": "🥠",
+  "name": "fortune cookie",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F961",
+  "char": "🥡",
+  "name": "takeout box",
+  "group": "Food & Drink",
+  "subgroup": "food-asian",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F366",
+  "char": "🍦",
+  "name": "soft ice cream",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F367",
+  "char": "🍧",
+  "name": "shaved ice",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F368",
+  "char": "🍨",
+  "name": "ice cream",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F369",
+  "char": "🍩",
+  "name": "doughnut",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36A",
+  "char": "🍪",
+  "name": "cookie",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F382",
+  "char": "🎂",
+  "name": "birthday cake",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F370",
+  "char": "🍰",
+  "name": "shortcake",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9C1",
+  "char": "🧁",
+  "name": "cupcake",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F967",
+  "char": "🥧",
+  "name": "pie",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36B",
+  "char": "🍫",
+  "name": "chocolate bar",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36C",
+  "char": "🍬",
+  "name": "candy",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36D",
+  "char": "🍭",
+  "name": "lollipop",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36E",
+  "char": "🍮",
+  "name": "custard",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F36F",
+  "char": "🍯",
+  "name": "honey pot",
+  "group": "Food & Drink",
+  "subgroup": "food-sweet",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37C",
+  "char": "🍼",
+  "name": "baby bottle",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F95B",
+  "char": "🥛",
+  "name": "glass of milk",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2615",
+  "char": "☕",
+  "name": "hot beverage",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F375",
+  "char": "🍵",
+  "name": "teacup without handle",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F376",
+  "char": "🍶",
+  "name": "sake",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37E",
+  "char": "🍾",
+  "name": "bottle with popping cork",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F377",
+  "char": "🍷",
+  "name": "wine glass",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F378",
+  "char": "🍸",
+  "name": "cocktail glass",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F379",
+  "char": "🍹",
+  "name": "tropical drink",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37A",
+  "char": "🍺",
+  "name": "beer mug",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37B",
+  "char": "🍻",
+  "name": "clinking beer mugs",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F942",
+  "char": "🥂",
+  "name": "clinking glasses",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F943",
+  "char": "🥃",
+  "name": "tumbler glass",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F964",
+  "char": "🥤",
+  "name": "cup with straw",
+  "group": "Food & Drink",
+  "subgroup": "drink",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F962",
+  "char": "🥢",
+  "name": "chopsticks",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F37D",
+  "char": "🍽️",
+  "name": "fork and knife with plate",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F374",
+  "char": "🍴",
+  "name": "fork and knife",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F944",
+  "char": "🥄",
+  "name": "spoon",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F52A",
+  "char": "🔪",
+  "name": "kitchen knife",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3FA",
+  "char": "🏺",
+  "name": "amphora",
+  "group": "Food & Drink",
+  "subgroup": "dishware",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F383",
+  "char": "🎃",
+  "name": "jack-o-lantern",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F384",
+  "char": "🎄",
+  "name": "Christmas tree",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F386",
+  "char": "🎆",
+  "name": "fireworks",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F387",
+  "char": "🎇",
+  "name": "sparkler",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E8",
+  "char": "🧨",
+  "name": "firecracker",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2728",
+  "char": "✨",
+  "name": "sparkles",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F388",
+  "char": "🎈",
+  "name": "balloon",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F389",
+  "char": "🎉",
+  "name": "party popper",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F38A",
+  "char": "🎊",
+  "name": "confetti ball",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F38B",
+  "char": "🎋",
+  "name": "tanabata tree",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F38D",
+  "char": "🎍",
+  "name": "pine decoration",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F38E",
+  "char": "🎎",
+  "name": "Japanese dolls",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F38F",
+  "char": "🎏",
+  "name": "carp streamer",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F390",
+  "char": "🎐",
+  "name": "wind chime",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F391",
+  "char": "🎑",
+  "name": "moon viewing ceremony",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E7",
+  "char": "🧧",
+  "name": "red envelope",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F380",
+  "char": "🎀",
+  "name": "ribbon",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F381",
+  "char": "🎁",
+  "name": "wrapped gift",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F397",
+  "char": "🎗️",
+  "name": "reminder ribbon",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F39F",
+  "char": "🎟️",
+  "name": "admission tickets",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3AB",
+  "char": "🎫",
+  "name": "ticket",
+  "group": "Activities",
+  "subgroup": "event",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F396",
+  "char": "🎖️",
+  "name": "military medal",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3C6",
+  "char": "🏆",
+  "name": "trophy",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3C5",
+  "char": "🏅",
+  "name": "sports medal",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F947",
+  "char": "🥇",
+  "name": "1st place medal",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F948",
+  "char": "🥈",
+  "name": "2nd place medal",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F949",
+  "char": "🥉",
+  "name": "3rd place medal",
+  "group": "Activities",
+  "subgroup": "award-medal",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26BD",
+  "char": "⚽",
+  "name": "soccer ball",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26BE",
+  "char": "⚾",
+  "name": "baseball",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94E",
+  "char": "🥎",
+  "name": "softball",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3C0",
+  "char": "🏀",
+  "name": "basketball",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3D0",
+  "char": "🏐",
+  "name": "volleyball",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3C8",
+  "char": "🏈",
+  "name": "american football",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3C9",
+  "char": "🏉",
+  "name": "rugby football",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BE",
+  "char": "🎾",
+  "name": "tennis",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94F",
+  "char": "🥏",
+  "name": "flying disc",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B3",
+  "char": "🎳",
+  "name": "bowling",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3CF",
+  "char": "🏏",
+  "name": "cricket game",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3D1",
+  "char": "🏑",
+  "name": "field hockey",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3D2",
+  "char": "🏒",
+  "name": "ice hockey",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94D",
+  "char": "🥍",
+  "name": "lacrosse",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3D3",
+  "char": "🏓",
+  "name": "ping pong",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3F8",
+  "char": "🏸",
+  "name": "badminton",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94A",
+  "char": "🥊",
+  "name": "boxing glove",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94B",
+  "char": "🥋",
+  "name": "martial arts uniform",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F945",
+  "char": "🥅",
+  "name": "goal net",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26F3",
+  "char": "⛳",
+  "name": "flag in hole",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26F8",
+  "char": "⛸️",
+  "name": "ice skate",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A3",
+  "char": "🎣",
+  "name": "fishing pole",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BD",
+  "char": "🎽",
+  "name": "running shirt",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BF",
+  "char": "🎿",
+  "name": "skis",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6F7",
+  "char": "🛷",
+  "name": "sled",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F94C",
+  "char": "🥌",
+  "name": "curling stone",
+  "group": "Activities",
+  "subgroup": "sport",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3AF",
+  "char": "🎯",
+  "name": "bullseye",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F52B",
+  "char": "🔫",
+  "name": "water pistol",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B1",
+  "char": "🎱",
+  "name": "pool 8 ball",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F52E",
+  "char": "🔮",
+  "name": "crystal ball",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3AE",
+  "char": "🎮",
+  "name": "video game",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F579",
+  "char": "🕹️",
+  "name": "joystick",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B0",
+  "char": "🎰",
+  "name": "slot machine",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B2",
+  "char": "🎲",
+  "name": "game die",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E9",
+  "char": "🧩",
+  "name": "puzzle piece",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F8",
+  "char": "🧸",
+  "name": "teddy bear",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2660",
+  "char": "♠️",
+  "name": "spade suit",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2665",
+  "char": "♥️",
+  "name": "heart suit",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2666",
+  "char": "♦️",
+  "name": "diamond suit",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2663",
+  "char": "♣️",
+  "name": "club suit",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "265F",
+  "char": "♟️",
+  "name": "chess pawn",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F0CF",
+  "char": "🃏",
+  "name": "joker",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F004",
+  "char": "🀄",
+  "name": "mahjong red dragon",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B4",
+  "char": "🎴",
+  "name": "flower playing cards",
+  "group": "Activities",
+  "subgroup": "game",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3AD",
+  "char": "🎭",
+  "name": "performing arts",
+  "group": "Activities",
+  "subgroup": "arts & crafts",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5BC",
+  "char": "🖼️",
+  "name": "framed picture",
+  "group": "Activities",
+  "subgroup": "arts & crafts",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A8",
+  "char": "🎨",
+  "name": "artist palette",
+  "group": "Activities",
+  "subgroup": "arts & crafts",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F5",
+  "char": "🧵",
+  "name": "thread",
+  "group": "Activities",
+  "subgroup": "arts & crafts",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F6",
+  "char": "🧶",
+  "name": "yarn",
+  "group": "Activities",
+  "subgroup": "arts & crafts",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F453",
+  "char": "👓",
+  "name": "glasses",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F576",
+  "char": "🕶️",
+  "name": "sunglasses",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F97D",
+  "char": "🥽",
+  "name": "goggles",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F97C",
+  "char": "🥼",
+  "name": "lab coat",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F454",
+  "char": "👔",
+  "name": "necktie",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F455",
+  "char": "👕",
+  "name": "t-shirt",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F456",
+  "char": "👖",
+  "name": "jeans",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E3",
+  "char": "🧣",
+  "name": "scarf",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E4",
+  "char": "🧤",
+  "name": "gloves",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E5",
+  "char": "🧥",
+  "name": "coat",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E6",
+  "char": "🧦",
+  "name": "socks",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F457",
+  "char": "👗",
+  "name": "dress",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F458",
+  "char": "👘",
+  "name": "kimono",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F459",
+  "char": "👙",
+  "name": "bikini",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45A",
+  "char": "👚",
+  "name": "woman’s clothes",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45B",
+  "char": "👛",
+  "name": "purse",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45C",
+  "char": "👜",
+  "name": "handbag",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45D",
+  "char": "👝",
+  "name": "clutch bag",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6CD",
+  "char": "🛍️",
+  "name": "shopping bags",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F392",
+  "char": "🎒",
+  "name": "backpack",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45E",
+  "char": "👞",
+  "name": "man’s shoe",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F45F",
+  "char": "👟",
+  "name": "running shoe",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F97E",
+  "char": "🥾",
+  "name": "hiking boot",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F97F",
+  "char": "🥿",
+  "name": "flat shoe",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F460",
+  "char": "👠",
+  "name": "high-heeled shoe",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F461",
+  "char": "👡",
+  "name": "woman’s sandal",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F462",
+  "char": "👢",
+  "name": "woman’s boot",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F451",
+  "char": "👑",
+  "name": "crown",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F452",
+  "char": "👒",
+  "name": "woman’s hat",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A9",
+  "char": "🎩",
+  "name": "top hat",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F393",
+  "char": "🎓",
+  "name": "graduation cap",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9E2",
+  "char": "🧢",
+  "name": "billed cap",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 5.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26D1",
+  "char": "⛑️",
+  "name": "rescue worker’s helmet",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4FF",
+  "char": "📿",
+  "name": "prayer beads",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F484",
+  "char": "💄",
+  "name": "lipstick",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F48D",
+  "char": "💍",
+  "name": "ring",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F48E",
+  "char": "💎",
+  "name": "gem stone",
+  "group": "Objects",
+  "subgroup": "clothing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F507",
+  "char": "🔇",
+  "name": "muted speaker",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F508",
+  "char": "🔈",
+  "name": "speaker low volume",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F509",
+  "char": "🔉",
+  "name": "speaker medium volume",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50A",
+  "char": "🔊",
+  "name": "speaker high volume",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E2",
+  "char": "📢",
+  "name": "loudspeaker",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E3",
+  "char": "📣",
+  "name": "megaphone",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4EF",
+  "char": "📯",
+  "name": "postal horn",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F514",
+  "char": "🔔",
+  "name": "bell",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F515",
+  "char": "🔕",
+  "name": "bell with slash",
+  "group": "Objects",
+  "subgroup": "sound",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BC",
+  "char": "🎼",
+  "name": "musical score",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B5",
+  "char": "🎵",
+  "name": "musical note",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B6",
+  "char": "🎶",
+  "name": "musical notes",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F399",
+  "char": "🎙️",
+  "name": "studio microphone",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F39A",
+  "char": "🎚️",
+  "name": "level slider",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F39B",
+  "char": "🎛️",
+  "name": "control knobs",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A4",
+  "char": "🎤",
+  "name": "microphone",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A7",
+  "char": "🎧",
+  "name": "headphone",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4FB",
+  "char": "📻",
+  "name": "radio",
+  "group": "Objects",
+  "subgroup": "music",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B7",
+  "char": "🎷",
+  "name": "saxophone",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BA",
+  "char": "🎺",
+  "name": "trumpet",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B8",
+  "char": "🎸",
+  "name": "guitar",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3B9",
+  "char": "🎹",
+  "name": "musical keyboard",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3BB",
+  "char": "🎻",
+  "name": "violin",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F941",
+  "char": "🥁",
+  "name": "drum",
+  "group": "Objects",
+  "subgroup": "musical-instrument",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F1",
+  "char": "📱",
+  "name": "mobile phone",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F2",
+  "char": "📲",
+  "name": "mobile phone with arrow",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "260E",
+  "char": "☎️",
+  "name": "telephone",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4DE",
+  "char": "📞",
+  "name": "telephone receiver",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4DF",
+  "char": "📟",
+  "name": "pager",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E0",
+  "char": "📠",
+  "name": "fax machine",
+  "group": "Objects",
+  "subgroup": "phone",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50B",
+  "char": "🔋",
+  "name": "battery",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50C",
+  "char": "🔌",
+  "name": "electric plug",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4BB",
+  "char": "💻",
+  "name": "laptop",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5A5",
+  "char": "🖥️",
+  "name": "desktop computer",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5A8",
+  "char": "🖨️",
+  "name": "printer",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2328",
+  "char": "⌨️",
+  "name": "keyboard",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5B1",
+  "char": "🖱️",
+  "name": "computer mouse",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5B2",
+  "char": "🖲️",
+  "name": "trackball",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4BD",
+  "char": "💽",
+  "name": "computer disk",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4BE",
+  "char": "💾",
+  "name": "floppy disk",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4BF",
+  "char": "💿",
+  "name": "optical disk",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C0",
+  "char": "📀",
+  "name": "dvd",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9EE",
+  "char": "🧮",
+  "name": "abacus",
+  "group": "Objects",
+  "subgroup": "computer",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3A5",
+  "char": "🎥",
+  "name": "movie camera",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F39E",
+  "char": "🎞️",
+  "name": "film frames",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4FD",
+  "char": "📽️",
+  "name": "film projector",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3AC",
+  "char": "🎬",
+  "name": "clapper board",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4FA",
+  "char": "📺",
+  "name": "television",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F7",
+  "char": "📷",
+  "name": "camera",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F8",
+  "char": "📸",
+  "name": "camera with flash",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F9",
+  "char": "📹",
+  "name": "video camera",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4FC",
+  "char": "📼",
+  "name": "videocassette",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50D",
+  "char": "🔍",
+  "name": "magnifying glass tilted left",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50E",
+  "char": "🔎",
+  "name": "magnifying glass tilted right",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F56F",
+  "char": "🕯️",
+  "name": "candle",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4A1",
+  "char": "💡",
+  "name": "light bulb",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F526",
+  "char": "🔦",
+  "name": "flashlight",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3EE",
+  "char": "🏮",
+  "name": "red paper lantern",
+  "group": "Objects",
+  "subgroup": "light & video",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D4",
+  "char": "📔",
+  "name": "notebook with decorative cover",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D5",
+  "char": "📕",
+  "name": "closed book",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D6",
+  "char": "📖",
+  "name": "open book",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D7",
+  "char": "📗",
+  "name": "green book",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D8",
+  "char": "📘",
+  "name": "blue book",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D9",
+  "char": "📙",
+  "name": "orange book",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4DA",
+  "char": "📚",
+  "name": "books",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D3",
+  "char": "📓",
+  "name": "notebook",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D2",
+  "char": "📒",
+  "name": "ledger",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C3",
+  "char": "📃",
+  "name": "page with curl",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4DC",
+  "char": "📜",
+  "name": "scroll",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C4",
+  "char": "📄",
+  "name": "page facing up",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4F0",
+  "char": "📰",
+  "name": "newspaper",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5DE",
+  "char": "🗞️",
+  "name": "rolled-up newspaper",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D1",
+  "char": "📑",
+  "name": "bookmark tabs",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F516",
+  "char": "🔖",
+  "name": "bookmark",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3F7",
+  "char": "🏷️",
+  "name": "label",
+  "group": "Objects",
+  "subgroup": "book-paper",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B0",
+  "char": "💰",
+  "name": "money bag",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B4",
+  "char": "💴",
+  "name": "yen banknote",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B5",
+  "char": "💵",
+  "name": "dollar banknote",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B6",
+  "char": "💶",
+  "name": "euro banknote",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B7",
+  "char": "💷",
+  "name": "pound banknote",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B8",
+  "char": "💸",
+  "name": "money with wings",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B3",
+  "char": "💳",
+  "name": "credit card",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FE",
+  "char": "🧾",
+  "name": "receipt",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4B9",
+  "char": "💹",
+  "name": "chart increasing with yen",
+  "group": "Objects",
+  "subgroup": "money",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2709",
+  "char": "✉️",
+  "name": "envelope",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E7",
+  "char": "📧",
+  "name": "e-mail",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E8",
+  "char": "📨",
+  "name": "incoming envelope",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E9",
+  "char": "📩",
+  "name": "envelope with arrow",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E4",
+  "char": "📤",
+  "name": "outbox tray",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E5",
+  "char": "📥",
+  "name": "inbox tray",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E6",
+  "char": "📦",
+  "name": "package",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4EB",
+  "char": "📫",
+  "name": "closed mailbox with raised flag",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4EA",
+  "char": "📪",
+  "name": "closed mailbox with lowered flag",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4EC",
+  "char": "📬",
+  "name": "open mailbox with raised flag",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4ED",
+  "char": "📭",
+  "name": "open mailbox with lowered flag",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4EE",
+  "char": "📮",
+  "name": "postbox",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5F3",
+  "char": "🗳️",
+  "name": "ballot box with ballot",
+  "group": "Objects",
+  "subgroup": "mail",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "270F",
+  "char": "✏️",
+  "name": "pencil",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2712",
+  "char": "✒️",
+  "name": "black nib",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F58B",
+  "char": "🖋️",
+  "name": "fountain pen",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F58A",
+  "char": "🖊️",
+  "name": "pen",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F58C",
+  "char": "🖌️",
+  "name": "paintbrush",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F58D",
+  "char": "🖍️",
+  "name": "crayon",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4DD",
+  "char": "📝",
+  "name": "memo",
+  "group": "Objects",
+  "subgroup": "writing",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4BC",
+  "char": "💼",
+  "name": "briefcase",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C1",
+  "char": "📁",
+  "name": "file folder",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C2",
+  "char": "📂",
+  "name": "open file folder",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5C2",
+  "char": "🗂️",
+  "name": "card index dividers",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C5",
+  "char": "📅",
+  "name": "calendar",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C6",
+  "char": "📆",
+  "name": "tear-off calendar",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5D2",
+  "char": "🗒️",
+  "name": "spiral notepad",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5D3",
+  "char": "🗓️",
+  "name": "spiral calendar",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C7",
+  "char": "📇",
+  "name": "card index",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C8",
+  "char": "📈",
+  "name": "chart increasing",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4C9",
+  "char": "📉",
+  "name": "chart decreasing",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CA",
+  "char": "📊",
+  "name": "bar chart",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CB",
+  "char": "📋",
+  "name": "clipboard",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CC",
+  "char": "📌",
+  "name": "pushpin",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CD",
+  "char": "📍",
+  "name": "round pushpin",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CE",
+  "char": "📎",
+  "name": "paperclip",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F587",
+  "char": "🖇️",
+  "name": "linked paperclips",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4CF",
+  "char": "📏",
+  "name": "straight ruler",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4D0",
+  "char": "📐",
+  "name": "triangular ruler",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2702",
+  "char": "✂️",
+  "name": "scissors",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5C3",
+  "char": "🗃️",
+  "name": "card file box",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5C4",
+  "char": "🗄️",
+  "name": "file cabinet",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5D1",
+  "char": "🗑️",
+  "name": "wastebasket",
+  "group": "Objects",
+  "subgroup": "office",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F512",
+  "char": "🔒",
+  "name": "locked",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F513",
+  "char": "🔓",
+  "name": "unlocked",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F50F",
+  "char": "🔏",
+  "name": "locked with pen",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F510",
+  "char": "🔐",
+  "name": "locked with key",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F511",
+  "char": "🔑",
+  "name": "key",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5DD",
+  "char": "🗝️",
+  "name": "old key",
+  "group": "Objects",
+  "subgroup": "lock",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F528",
+  "char": "🔨",
+  "name": "hammer",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26CF",
+  "char": "⛏️",
+  "name": "pick",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2692",
+  "char": "⚒️",
+  "name": "hammer and pick",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6E0",
+  "char": "🛠️",
+  "name": "hammer and wrench",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5E1",
+  "char": "🗡️",
+  "name": "dagger",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2694",
+  "char": "⚔️",
+  "name": "crossed swords",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4A3",
+  "char": "💣",
+  "name": "bomb",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F3F9",
+  "char": "🏹",
+  "name": "bow and arrow",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6E1",
+  "char": "🛡️",
+  "name": "shield",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F527",
+  "char": "🔧",
+  "name": "wrench",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F529",
+  "char": "🔩",
+  "name": "nut and bolt",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2699",
+  "char": "⚙️",
+  "name": "gear",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5DC",
+  "char": "🗜️",
+  "name": "clamp",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2696",
+  "char": "⚖️",
+  "name": "balance scale",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F517",
+  "char": "🔗",
+  "name": "link",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26D3",
+  "char": "⛓️",
+  "name": "chains",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F0",
+  "char": "🧰",
+  "name": "toolbox",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F2",
+  "char": "🧲",
+  "name": "magnet",
+  "group": "Objects",
+  "subgroup": "tool",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "2697",
+  "char": "⚗️",
+  "name": "alembic",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9EA",
+  "char": "🧪",
+  "name": "test tube",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9EB",
+  "char": "🧫",
+  "name": "petri dish",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9EC",
+  "char": "🧬",
+  "name": "dna",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F52C",
+  "char": "🔬",
+  "name": "microscope",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F52D",
+  "char": "🔭",
+  "name": "telescope",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F4E1",
+  "char": "📡",
+  "name": "satellite antenna",
+  "group": "Objects",
+  "subgroup": "science",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F489",
+  "char": "💉",
+  "name": "syringe",
+  "group": "Objects",
+  "subgroup": "medical",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F48A",
+  "char": "💊",
+  "name": "pill",
+  "group": "Objects",
+  "subgroup": "medical",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6AA",
+  "char": "🚪",
+  "name": "door",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6CF",
+  "char": "🛏️",
+  "name": "bed",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6CB",
+  "char": "🛋️",
+  "name": "couch and lamp",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 0.7,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6BD",
+  "char": "🚽",
+  "name": "toilet",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6BF",
+  "char": "🚿",
+  "name": "shower",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6C1",
+  "char": "🛁",
+  "name": "bathtub",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F4",
+  "char": "🧴",
+  "name": "lotion bottle",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F7",
+  "char": "🧷",
+  "name": "safety pin",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9F9",
+  "char": "🧹",
+  "name": "broom",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FA",
+  "char": "🧺",
+  "name": "basket",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FB",
+  "char": "🧻",
+  "name": "roll of paper",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FC",
+  "char": "🧼",
+  "name": "soap",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FD",
+  "char": "🧽",
+  "name": "sponge",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9EF",
+  "char": "🧯",
+  "name": "fire extinguisher",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6D2",
+  "char": "🛒",
+  "name": "shopping cart",
+  "group": "Objects",
+  "subgroup": "household",
+  "version": 3.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F6AC",
+  "char": "🚬",
+  "name": "cigarette",
+  "group": "Objects",
+  "subgroup": "other-object",
+  "version": 0.6,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26B0",
+  "char": "⚰️",
+  "name": "coffin",
+  "group": "Objects",
+  "subgroup": "other-object",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "26B1",
+  "char": "⚱️",
+  "name": "funeral urn",
+  "group": "Objects",
+  "subgroup": "other-object",
+  "version": 1.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F9FF",
+  "char": "🧿",
+  "name": "nazar amulet",
+  "group": "Objects",
+  "subgroup": "other-object",
+  "version": 11.0,
+  "has_noto3d": true
+ },
+ {
+  "cp": "1F5FF",
+  "char": "🗿",
+  "name": "moai",
+  "group": "Objects",
+  "subgroup": "other-object",
+  "version": 0.6,
+  "has_noto3d": true
+ }
+]

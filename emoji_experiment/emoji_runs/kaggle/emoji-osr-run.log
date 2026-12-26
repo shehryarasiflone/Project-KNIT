@@ -1,0 +1,956 @@
+[{"stream_name":"stdout","time":1.690326433,"data":"code /kaggle/input/datasets/khizaryy/emoji-osr/emoji_osr/board_osr.py | pool /kaggle/input/datasets/khizaryy/emoji-osr/emoji_data/meta/pool.json\n"}
+,{"stream_name":"stdout","time":1.8689716870000002,"data":"=== running quick\n"}
+,{"stream_name":"stdout","time":12.100393123,"data":"[      0s] device cuda | seed 0: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":12.100645802,"data":"[      0s]   known 🐒🐶🐆🐮🐽🐪🐓🐣🐥🕊️🦢🦉🐊🐢🦎🐍🦕🦖🐬🐡🐙🐚🦐🦑🦋🐞🦗🕷️🦂🦟🍱🍚🍛🍠🥟🥡⚾🥎🏐🥏⛳🥌🎯🔫🎲♦️♟️🃏🎷🎺🎸🥁🎥📽️📺🔍🔎🔦\n"}
+,{"stream_name":"stdout","time":12.100724016,"data":"[      0s]   near  🦒🐁🐔🦜🐲🐉🐠🦈🐌🐜🍝🥠🏈🎽🕹️🧩🎹🎻🎞️📸\n"}
+,{"stream_name":"stdout","time":12.100796901,"data":"[      0s]   far   🌼🍈🥑🥦🌮🥗🍭🥃🥢🍴🎇🎋🎏🎗️📿💾📙💶🧾🖍️\n"}
+,{"stream_name":"stdout","time":15.876644069,"data":"[      4s]   rendered 150 training boards\n"}
+,{"stream_name":"stdout","time":24.69787056,"data":"[     13s]   step 0/9 loss 4.145\n"}
+,{"stream_name":"stdout","time":25.382430575,"data":"[     14s]   step 8/9 loss 2.873\n"}
+,{"stream_name":"stdout","time":28.573121242,"data":"[     17s]   near clean         acc 0.000 | WIN maxlogit 0.445 knn 0.530 L1 0.441 ml+L1 0.434 | oracle ml+L1 0.687\n"}
+,{"stream_name":"stdout","time":30.4655308,"data":"[     19s]   near inT3          acc 0.000 | WIN maxlogit 0.471 knn 0.417 L1 0.461 ml+L1 0.452 | oracle ml+L1 0.759\n"}
+,{"stream_name":"stdout","time":35.817649673,"data":"[     24s]   near twemoji       acc 0.000 | WIN maxlogit 0.438 knn 0.466 L1 0.434 ml+L1 0.424 | oracle ml+L1 0.545\n"}
+,{"stream_name":"stdout","time":38.333957372,"data":"[     27s]   far  clean         acc 0.000 | WIN maxlogit 0.524 knn 0.608 L1 0.544 ml+L1 0.510 | oracle ml+L1 0.771\n"}
+,{"stream_name":"stdout","time":40.418713967,"data":"[     29s]   far  inT3          acc 0.000 | WIN maxlogit 0.491 knn 0.523 L1 0.566 ml+L1 0.537 | oracle ml+L1 0.767\n"}
+,{"stream_name":"stdout","time":43.885370139,"data":"[     32s]   far  twemoji       acc 0.000 | WIN maxlogit 0.503 knn 0.526 L1 0.541 ml+L1 0.501 | oracle ml+L1 0.643\n"}
+,{"stream_name":"stdout","time":44.346302826,"data":"[     33s] \n"}
+,{"stream_name":"stdout","time":44.346329042,"data":"=== PRIMARY: WIN (far unknowns), mean±std over seeds [0] ===\n"}
+,{"stream_name":"stdout","time":44.346336045,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":44.346341721,"data":"clean           0.000        0.524±0.000        0.608±0.000        0.525±0.000        0.544±0.000        0.510±0.000        0.551±0.000        0.499±0.000        0.771±0.000\n"}
+,{"stream_name":"stdout","time":44.346347481,"data":"inT3            0.000        0.491±0.000        0.523±0.000        0.491±0.000        0.566±0.000        0.537±0.000        0.549±0.000        0.523±0.000        0.767±0.000\n"}
+,{"stream_name":"stdout","time":44.346352342,"data":"twemoji         0.000        0.503±0.000        0.526±0.000        0.504±0.000        0.541±0.000        0.501±0.000        0.532±0.000        0.537±0.000        0.643±0.000\n"}
+,{"stream_name":"stdout","time":44.346357027,"data":"\n"}
+,{"stream_name":"stdout","time":44.346360996,"data":"--- auroc (far) ---\n"}
+,{"stream_name":"stdout","time":44.346365148,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346387014,"data":"clean               0.504±0.000      0.593±0.000      0.533±0.000      0.582±0.000      0.640±0.000      0.502±0.000      0.524±0.000      0.566±0.000\n"}
+,{"stream_name":"stdout","time":44.346390132,"data":"inT3                0.495±0.000      0.505±0.000      0.526±0.000      0.577±0.000      0.612±0.000      0.508±0.000      0.530±0.000      0.572±0.000\n"}
+,{"stream_name":"stdout","time":44.346392613,"data":"twemoji             0.480±0.000      0.523±0.000      0.522±0.000      0.541±0.000      0.586±0.000      0.488±0.000      0.502±0.000      0.553±0.000\n"}
+,{"stream_name":"stdout","time":44.346395154,"data":"\n"}
+,{"stream_name":"stdout","time":44.346397287,"data":"--- fpr95 (far) ---\n"}
+,{"stream_name":"stdout","time":44.346399442,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346401852,"data":"clean               0.768±0.000      0.937±0.000      0.915±0.000      0.990±0.000      0.913±0.000      0.855±0.000      0.973±0.000      0.935±0.000\n"}
+,{"stream_name":"stdout","time":44.346404382,"data":"inT3                0.946±0.000      0.924±0.000      0.977±0.000      0.980±0.000      0.974±0.000      0.970±0.000      0.994±0.000      0.983±0.000\n"}
+,{"stream_name":"stdout","time":44.346407927,"data":"twemoji             0.889±0.000      0.967±0.000      0.962±0.000      0.951±0.000      0.932±0.000      0.943±0.000      0.967±0.000      0.948±0.000\n"}
+,{"stream_name":"stdout","time":44.346410547,"data":"\n"}
+,{"stream_name":"stdout","time":44.346413699,"data":"--- board_auroc (far) ---\n"}
+,{"stream_name":"stdout","time":44.346430478,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346434754,"data":"clean               0.313±0.000      0.349±0.000      0.497±0.000      0.500±0.000      0.478±0.000      0.349±0.000      0.297±0.000      0.409±0.000\n"}
+,{"stream_name":"stdout","time":44.346439239,"data":"inT3                0.508±0.000      0.536±0.000      0.368±0.000      0.451±0.000      0.593±0.000      0.401±0.000      0.453±0.000      0.569±0.000\n"}
+,{"stream_name":"stdout","time":44.346443484,"data":"twemoji             0.404±0.000      0.488±0.000      0.324±0.000      0.371±0.000      0.516±0.000      0.404±0.000      0.404±0.000      0.442±0.000\n"}
+,{"stream_name":"stdout","time":44.346447719,"data":"\n"}
+,{"stream_name":"stdout","time":44.346450822,"data":"--- WIN by distance (far) ---\n"}
+,{"stream_name":"stdout","time":44.346454045,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":44.346457559,"data":"clean               0.544±0.000      0.611±0.000      0.650±0.000      0.510±0.000      0.547±0.000      0.571±0.000      0.600±0.000\n"}
+,{"stream_name":"stdout","time":44.346461178,"data":"inT3                0.566±0.000      0.586±0.000      0.626±0.000      0.537±0.000      0.540±0.000      0.573±0.000      0.571±0.000\n"}
+,{"stream_name":"stdout","time":44.346464712,"data":"twemoji             0.541±0.000      0.575±0.000      0.596±0.000      0.501±0.000      0.522±0.000      0.570±0.000      0.558±0.000\n"}
+,{"stream_name":"stdout","time":44.346468411,"data":"\n"}
+,{"stream_name":"stdout","time":44.346471547,"data":"--- family sweep, WIN of L1 (far); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":44.346474893999996,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":44.346490503,"data":"inT3              0.552±0.000    0.562±0.000    0.555±0.000    0.566±0.000\n"}
+,{"stream_name":"stdout","time":44.346502242,"data":"\n"}
+,{"stream_name":"stdout","time":44.346504467,"data":"=== PRIMARY: WIN (near unknowns), mean±std over seeds [0] ===\n"}
+,{"stream_name":"stdout","time":44.346506835,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":44.346509411,"data":"clean           0.000        0.445±0.000        0.530±0.000        0.446±0.000        0.441±0.000        0.434±0.000        0.457±0.000        0.503±0.000        0.687±0.000\n"}
+,{"stream_name":"stdout","time":44.346513297,"data":"inT3            0.000        0.471±0.000        0.417±0.000        0.468±0.000        0.461±0.000        0.452±0.000        0.426±0.000        0.521±0.000        0.759±0.000\n"}
+,{"stream_name":"stdout","time":44.346528219,"data":"twemoji         0.000        0.438±0.000        0.466±0.000        0.436±0.000        0.434±0.000        0.424±0.000        0.437±0.000        0.456±0.000        0.545±0.000\n"}
+,{"stream_name":"stdout","time":44.346532698,"data":"\n"}
+,{"stream_name":"stdout","time":44.346536004,"data":"--- auroc (near) ---\n"}
+,{"stream_name":"stdout","time":44.346539222,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346542556,"data":"clean               0.440±0.000      0.538±0.000      0.432±0.000      0.528±0.000      0.584±0.000      0.416±0.000      0.459±0.000      0.505±0.000\n"}
+,{"stream_name":"stdout","time":44.346546866,"data":"inT3                0.472±0.000      0.398±0.000      0.456±0.000      0.534±0.000      0.579±0.000      0.450±0.000      0.488±0.000      0.526±0.000\n"}
+,{"stream_name":"stdout","time":44.346551214,"data":"twemoji             0.447±0.000      0.460±0.000      0.445±0.000      0.505±0.000      0.564±0.000      0.434±0.000      0.471±0.000      0.514±0.000\n"}
+,{"stream_name":"stdout","time":44.346555434,"data":"\n"}
+,{"stream_name":"stdout","time":44.346558691,"data":"--- fpr95 (near) ---\n"}
+,{"stream_name":"stdout","time":44.346561897,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346565521,"data":"clean               0.956±0.000      0.941±0.000      0.951±0.000      0.878±0.000      0.828±0.000      0.820±0.000      0.893±0.000      0.919±0.000\n"}
+,{"stream_name":"stdout","time":44.346569167,"data":"inT3                0.903±0.000      0.919±0.000      0.948±0.000      0.880±0.000      0.813±0.000      0.885±0.000      0.815±0.000      0.862±0.000\n"}
+,{"stream_name":"stdout","time":44.346572816,"data":"twemoji             0.933±0.000      1.000±0.000      0.886±0.000      0.899±0.000      0.864±0.000      0.898±0.000      0.957±0.000      0.892±0.000\n"}
+,{"stream_name":"stdout","time":44.346576403,"data":"\n"}
+,{"stream_name":"stdout","time":44.346579519,"data":"--- board_auroc (near) ---\n"}
+,{"stream_name":"stdout","time":44.346582747,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":44.346586307,"data":"clean               0.496±0.000      0.523±0.000      0.434±0.000      0.464±0.000      0.672±0.000      0.576±0.000      0.571±0.000      0.612±0.000\n"}
+,{"stream_name":"stdout","time":44.34659333,"data":"inT3                0.546±0.000      0.511±0.000      0.431±0.000      0.381±0.000      0.571±0.000      0.521±0.000      0.501±0.000      0.569±0.000\n"}
+,{"stream_name":"stdout","time":44.346597582,"data":"twemoji             0.496±0.000      0.442±0.000      0.373±0.000      0.521±0.000      0.459±0.000      0.551±0.000      0.554±0.000      0.381±0.000\n"}
+,{"stream_name":"stdout","time":44.346601238,"data":"\n"}
+,{"stream_name":"stdout","time":44.346604298,"data":"--- WIN by distance (near) ---\n"}
+,{"stream_name":"stdout","time":44.3466075,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":44.346616284,"data":"clean               0.441±0.000      0.536±0.000      0.605±0.000      0.434±0.000      0.470±0.000      0.518±0.000      0.520±0.000\n"}
+,{"stream_name":"stdout","time":44.346619736,"data":"inT3                0.461±0.000      0.540±0.000      0.582±0.000      0.452±0.000      0.502±0.000      0.538±0.000      0.492±0.000\n"}
+,{"stream_name":"stdout","time":44.346633414,"data":"twemoji             0.434±0.000      0.497±0.000      0.555±0.000      0.424±0.000      0.455±0.000      0.500±0.000      0.472±0.000\n"}
+,{"stream_name":"stdout","time":44.346638263,"data":"\n"}
+,{"stream_name":"stdout","time":44.346641897,"data":"--- family sweep, WIN of L1 (near); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":44.346646112,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":44.346650122,"data":"inT3              0.461±0.000    0.441±0.000    0.463±0.000    0.461±0.000\n"}
+,{"stream_name":"stdout","time":44.346653699,"data":"[     33s] done\n"}
+,{"stream_name":"stdout","time":48.451215609,"data":"=== finished quick exit 0\n"}
+,{"stream_name":"stdout","time":48.452698443,"data":"=== running main\n"}
+,{"stream_name":"stdout","time":51.579079934,"data":"[      0s] device cuda | seed 0: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":51.57926158,"data":"[      0s]   known 🐒🐶🐆🐮🐽🐪🐓🐣🐥🕊️🦢🦉🐊🐢🦎🐍🦕🦖🐬🐡🐙🐚🦐🦑🦋🐞🦗🕷️🦂🦟🍱🍚🍛🍠🥟🥡⚾🥎🏐🥏⛳🥌🎯🔫🎲♦️♟️🃏🎷🎺🎸🥁🎥📽️📺🔍🔎🔦\n"}
+,{"stream_name":"stdout","time":51.579342694,"data":"[      0s]   near  🦒🐁🐔🦜🐲🐉🐠🦈🐌🐜🍝🥠🏈🎽🕹️🧩🎹🎻🎞️📸\n"}
+,{"stream_name":"stdout","time":51.579387344,"data":"[      0s]   far   🌼🍈🥑🥦🌮🥗🍭🥃🥢🍴🎇🎋🎏🎗️📿💾📙💶🧾🖍️\n"}
+,{"stream_name":"stdout","time":55.645353825,"data":"[      4s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":57.248106665,"data":"[      6s]   step 0/500 loss 4.132\n"}
+,{"stream_name":"stdout","time":73.060311617,"data":"[     22s]   step 200/500 loss 0.018\n"}
+,{"stream_name":"stdout","time":89.462383507,"data":"[     38s]   step 400/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":97.828410093,"data":"[     47s]   step 499/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":112.001823835,"data":"[     61s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.908 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":121.935412341,"data":"[     71s]   near inT1          acc 1.000 | WIN maxlogit 1.000 knn 0.999 L1 0.904 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":137.059973768,"data":"[     86s]   near inT3          acc 0.857 | WIN maxlogit 0.897 knn 0.874 L1 0.855 ml+L1 0.921 | oracle ml+L1 0.940\n"}
+,{"stream_name":"stdout","time":147.227059134,"data":"[     96s]   near inT5          acc 0.545 | WIN maxlogit 0.703 knn 0.668 L1 0.733 ml+L1 0.748 | oracle ml+L1 0.815\n"}
+,{"stream_name":"stdout","time":163.273972251,"data":"[    112s]   near outT3         acc 0.816 | WIN maxlogit 0.879 knn 0.871 L1 0.806 ml+L1 0.881 | oracle ml+L1 0.886\n"}
+,{"stream_name":"stdout","time":177.909658103,"data":"[    127s]   near noto3d        acc 0.941 | WIN maxlogit 0.922 knn 0.935 L1 0.810 ml+L1 0.921 | oracle ml+L1 0.937\n"}
+,{"stream_name":"stdout","time":193.999311094,"data":"[    143s]   near twemoji       acc 0.410 | WIN maxlogit 0.663 knn 0.647 L1 0.538 ml+L1 0.651 | oracle ml+L1 0.647\n"}
+,{"stream_name":"stdout","time":208.066729825,"data":"[    157s]   near openmoji      acc 0.155 | WIN maxlogit 0.496 knn 0.515 L1 0.577 ml+L1 0.551 | oracle ml+L1 0.500\n"}
+,{"stream_name":"stdout","time":218.263770738,"data":"[    167s]   near twemoji+inT3  acc 0.265 | WIN maxlogit 0.634 knn 0.598 L1 0.547 ml+L1 0.637 | oracle ml+L1 0.645\n"}
+,{"stream_name":"stdout","time":228.021052637,"data":"[    177s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.936 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":237.639926124,"data":"[    186s]   far  inT1          acc 0.999 | WIN maxlogit 0.999 knn 0.999 L1 0.928 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":252.28263787,"data":"[    201s]   far  inT3          acc 0.857 | WIN maxlogit 0.893 knn 0.879 L1 0.875 ml+L1 0.919 | oracle ml+L1 0.937\n"}
+,{"stream_name":"stdout","time":262.884261803,"data":"[    212s]   far  inT5          acc 0.546 | WIN maxlogit 0.693 knn 0.699 L1 0.763 ml+L1 0.752 | oracle ml+L1 0.821\n"}
+,{"stream_name":"stdout","time":278.283712164,"data":"[    227s]   far  outT3         acc 0.825 | WIN maxlogit 0.874 knn 0.868 L1 0.832 ml+L1 0.892 | oracle ml+L1 0.895\n"}
+,{"stream_name":"stdout","time":288.830785751,"data":"[    238s]   far  noto3d        acc 0.936 | WIN maxlogit 0.922 knn 0.949 L1 0.850 ml+L1 0.927 | oracle ml+L1 0.944\n"}
+,{"stream_name":"stdout","time":303.526766388,"data":"[    252s]   far  twemoji       acc 0.414 | WIN maxlogit 0.758 knn 0.707 L1 0.654 ml+L1 0.763 | oracle ml+L1 0.755\n"}
+,{"stream_name":"stdout","time":314.670832821,"data":"[    263s]   far  openmoji      acc 0.150 | WIN maxlogit 0.450 knn 0.522 L1 0.487 ml+L1 0.448 | oracle ml+L1 0.408\n"}
+,{"stream_name":"stdout","time":324.034076422,"data":"[    273s]   far  twemoji+inT3  acc 0.269 | WIN maxlogit 0.658 knn 0.597 L1 0.622 ml+L1 0.677 | oracle ml+L1 0.686\n"}
+,{"stream_name":"stdout","time":324.041444142,"data":"[    273s] device cuda | seed 1: 55 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":324.041535875,"data":"[    273s]   known 🦍🐆🐃🐐🦒🐨🦃🐔🐥🦅🦚🦜🐳🐠🦈🐙🦐🦑🐌🦋🐞🦗🕸️🦟🍼🍵🍹🥂🥃🥤🎖️🏆🏅🥉🔒🔓🔏🔑⛏️⚒️🛠️💣🔩🧲🧪🧬🔬🔭📡🛋️🚽🛁🧴🧹🛒\n"}
+,{"stream_name":"stdout","time":324.041648375,"data":"[    273s]   near  🐴🦘🐧🕊️🐬🐟🐝🦂☕🍻🥇🥈🔐🗝️🏹⚖️⚗️🧫🛏️🧽\n"}
+,{"stream_name":"stdout","time":324.041738367,"data":"[    273s]   far   💮🏵️🍍🍏🥯🍨🎍🎽🔮🎭🧵🔔🎶📻📠💽📗📬✒️💼\n"}
+,{"stream_name":"stdout","time":329.790059321,"data":"[    278s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":329.92748204,"data":"[    279s]   step 0/500 loss 4.030\n"}
+,{"stream_name":"stdout","time":347.646864758,"data":"[    296s]   step 200/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":366.847731763,"data":"[    316s]   step 400/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":376.17940968,"data":"[    325s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":390.837783858,"data":"[    340s]   near clean         acc 1.000 | WIN maxlogit 0.999 knn 0.998 L1 0.916 ml+L1 0.996 | oracle ml+L1 0.996\n"}
+,{"stream_name":"stdout","time":400.445726741,"data":"[    349s]   near inT1          acc 1.000 | WIN maxlogit 0.985 knn 0.964 L1 0.910 ml+L1 0.980 | oracle ml+L1 0.980\n"}
+,{"stream_name":"stdout","time":415.21072447,"data":"[    364s]   near inT3          acc 0.936 | WIN maxlogit 0.924 knn 0.904 L1 0.878 ml+L1 0.940 | oracle ml+L1 0.946\n"}
+,{"stream_name":"stdout","time":424.949654269,"data":"[    374s]   near inT5          acc 0.682 | WIN maxlogit 0.751 knn 0.717 L1 0.769 ml+L1 0.783 | oracle ml+L1 0.842\n"}
+,{"stream_name":"stdout","time":440.409206801,"data":"[    389s]   near outT3         acc 0.849 | WIN maxlogit 0.891 knn 0.876 L1 0.823 ml+L1 0.898 | oracle ml+L1 0.898\n"}
+,{"stream_name":"stdout","time":453.273180619,"data":"[    402s]   near noto3d        acc 0.948 | WIN maxlogit 0.923 knn 0.932 L1 0.874 ml+L1 0.934 | oracle ml+L1 0.926\n"}
+,{"stream_name":"stdout","time":470.547108849,"data":"[    419s]   near twemoji       acc 0.512 | WIN maxlogit 0.573 knn 0.595 L1 0.679 ml+L1 0.629 | oracle ml+L1 0.615\n"}
+,{"stream_name":"stdout","time":482.887842503,"data":"[    432s]   near openmoji      acc 0.168 | WIN maxlogit 0.550 knn 0.569 L1 0.701 ml+L1 0.609 | oracle ml+L1 0.536\n"}
+,{"stream_name":"stdout","time":492.481526274,"data":"[    441s]   near twemoji+inT3  acc 0.370 | WIN maxlogit 0.538 knn 0.553 L1 0.644 ml+L1 0.587 | oracle ml+L1 0.584\n"}
+,{"stream_name":"stdout","time":502.933972431,"data":"[    452s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.949 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":512.336035459,"data":"[    461s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.947 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":526.745398639,"data":"[    475s]   far  inT3          acc 0.938 | WIN maxlogit 0.954 knn 0.944 L1 0.919 ml+L1 0.974 | oracle ml+L1 0.980\n"}
+,{"stream_name":"stdout","time":536.153860948,"data":"[    485s]   far  inT5          acc 0.672 | WIN maxlogit 0.781 knn 0.788 L1 0.829 ml+L1 0.826 | oracle ml+L1 0.870\n"}
+,{"stream_name":"stdout","time":551.584443501,"data":"[    500s]   far  outT3         acc 0.855 | WIN maxlogit 0.934 knn 0.930 L1 0.885 ml+L1 0.941 | oracle ml+L1 0.942\n"}
+,{"stream_name":"stdout","time":562.382054917,"data":"[    511s]   far  noto3d        acc 0.943 | WIN maxlogit 0.948 knn 0.954 L1 0.961 ml+L1 0.970 | oracle ml+L1 0.963\n"}
+,{"stream_name":"stdout","time":578.376771417,"data":"[    527s]   far  twemoji       acc 0.516 | WIN maxlogit 0.595 knn 0.638 L1 0.734 ml+L1 0.661 | oracle ml+L1 0.648\n"}
+,{"stream_name":"stdout","time":589.167830587,"data":"[    538s]   far  openmoji      acc 0.167 | WIN maxlogit 0.411 knn 0.407 L1 0.622 ml+L1 0.453 | oracle ml+L1 0.397\n"}
+,{"stream_name":"stdout","time":598.91587672,"data":"[    548s]   far  twemoji+inT3  acc 0.372 | WIN maxlogit 0.568 knn 0.596 L1 0.670 ml+L1 0.616 | oracle ml+L1 0.619\n"}
+,{"stream_name":"stdout","time":598.928988145,"data":"[    548s] device cuda | seed 2: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":598.929150233,"data":"[    548s]   known 🦌🐘🐁🐿️🦔🐾🦋🐝🐞🦗🕷️🦠🎃🧨✨🎎🎑🧧🏐🏒🥍⛸️🎽🎿🔫🎱🕹️🎰🧸♟️👓🧣👘👞📿💍🔇🔉🔊📣📯🔔🎼🎶🎛️🎤🎧📻🎷🎸🎹🥁💻🖱️🖲️💽💾🧮\n"}
+,{"stream_name":"stdout","time":598.929173651,"data":"[    548s]   near  🦝🦙🦂🦟🎆🎟️🎣🥌🎮♥️👗⛑️🔈🔕🎵🎚️🎺🎻🔋⌨️\n"}
+,{"stream_name":"stdout","time":598.929272155,"data":"[    548s]   far   🌾🍞🥖🥞🍳🥘🍢🍣🧁🍴💰💴📝🔒🔐⛏️🔗🧲🧷🧹\n"}
+,{"stream_name":"stdout","time":604.536010722,"data":"[    553s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":604.675047656,"data":"[    553s]   step 0/500 loss 4.156\n"}
+,{"stream_name":"stdout","time":622.811581152,"data":"[    571s]   step 200/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":641.518055404,"data":"[    590s]   step 400/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":650.527726364,"data":"[    599s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":664.933518836,"data":"[    614s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.857 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":674.402502768,"data":"[    623s]   near inT1          acc 1.000 | WIN maxlogit 0.999 knn 0.999 L1 0.864 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":688.858496611,"data":"[    638s]   near inT3          acc 0.914 | WIN maxlogit 0.890 knn 0.882 L1 0.818 ml+L1 0.919 | oracle ml+L1 0.933\n"}
+,{"stream_name":"stdout","time":698.235938192,"data":"[    647s]   near inT5          acc 0.618 | WIN maxlogit 0.667 knn 0.664 L1 0.703 ml+L1 0.717 | oracle ml+L1 0.777\n"}
+,{"stream_name":"stdout","time":713.447519201,"data":"[    662s]   near outT3         acc 0.807 | WIN maxlogit 0.805 knn 0.807 L1 0.762 ml+L1 0.824 | oracle ml+L1 0.828\n"}
+,{"stream_name":"stdout","time":725.771301584,"data":"[    674s]   near noto3d        acc 0.920 | WIN maxlogit 0.924 knn 0.909 L1 0.777 ml+L1 0.933 | oracle ml+L1 0.928\n"}
+,{"stream_name":"stdout","time":743.049018058,"data":"[    692s]   near twemoji       acc 0.525 | WIN maxlogit 0.576 knn 0.581 L1 0.559 ml+L1 0.583 | oracle ml+L1 0.589\n"}
+,{"stream_name":"stdout","time":755.028311914,"data":"[    704s]   near openmoji      acc 0.320 | WIN maxlogit 0.548 knn 0.531 L1 0.517 ml+L1 0.524 | oracle ml+L1 0.509\n"}
+,{"stream_name":"stdout","time":764.571033843,"data":"[    713s]   near twemoji+inT3  acc 0.391 | WIN maxlogit 0.549 knn 0.557 L1 0.571 ml+L1 0.563 | oracle ml+L1 0.580\n"}
+,{"stream_name":"stdout","time":775.336024775,"data":"[    724s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.944 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":785.283359634,"data":"[    734s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.927 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":800.299083154,"data":"[    749s]   far  inT3          acc 0.921 | WIN maxlogit 0.919 knn 0.892 L1 0.890 ml+L1 0.941 | oracle ml+L1 0.951\n"}
+,{"stream_name":"stdout","time":810.125482072,"data":"[    759s]   far  inT5          acc 0.623 | WIN maxlogit 0.729 knn 0.695 L1 0.752 ml+L1 0.768 | oracle ml+L1 0.833\n"}
+,{"stream_name":"stdout","time":826.047117423,"data":"[    775s]   far  outT3         acc 0.811 | WIN maxlogit 0.890 knn 0.866 L1 0.877 ml+L1 0.919 | oracle ml+L1 0.924\n"}
+,{"stream_name":"stdout","time":836.980329637,"data":"[    786s]   far  noto3d        acc 0.924 | WIN maxlogit 0.946 knn 0.940 L1 0.874 ml+L1 0.957 | oracle ml+L1 0.951\n"}
+,{"stream_name":"stdout","time":853.179471736,"data":"[    802s]   far  twemoji       acc 0.530 | WIN maxlogit 0.593 knn 0.645 L1 0.650 ml+L1 0.638 | oracle ml+L1 0.646\n"}
+,{"stream_name":"stdout","time":864.182745067,"data":"[    813s]   far  openmoji      acc 0.321 | WIN maxlogit 0.632 knn 0.628 L1 0.509 ml+L1 0.604 | oracle ml+L1 0.585\n"}
+,{"stream_name":"stdout","time":874.361966621,"data":"[    823s]   far  twemoji+inT3  acc 0.394 | WIN maxlogit 0.635 knn 0.635 L1 0.622 ml+L1 0.659 | oracle ml+L1 0.678\n"}
+,{"stream_name":"stdout","time":874.407697702,"data":"[    823s] \n"}
+,{"stream_name":"stdout","time":874.407715151,"data":"=== PRIMARY: WIN (far unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":874.407718801,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":874.40772163,"data":"clean           1.000        1.000±0.000        1.000±0.000        1.000±0.000        0.943±0.005        1.000±0.000        1.000±0.000        0.920±0.002        1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407724214,"data":"inT1            1.000        1.000±0.000        1.000±0.000        1.000±0.000        0.934±0.009        1.000±0.000        1.000±0.000        0.910±0.008        1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407726707,"data":"inT3            0.906        0.922±0.025        0.905±0.028        0.917±0.025        0.895±0.018        0.945±0.023        0.908±0.027        0.880±0.013        0.956±0.018\n"}
+,{"stream_name":"stdout","time":874.407729264,"data":"inT5            0.614        0.735±0.036        0.727±0.043        0.729±0.036        0.781±0.034        0.782±0.032        0.734±0.043        0.798±0.024        0.841±0.021\n"}
+,{"stream_name":"stdout","time":874.40773173,"data":"outT3           0.830        0.899±0.025        0.888±0.030        0.891±0.030        0.865±0.024        0.918±0.020        0.890±0.030        0.843±0.021        0.921±0.019\n"}
+,{"stream_name":"stdout","time":874.407734313,"data":"noto3d          0.934        0.938±0.012        0.948±0.006        0.938±0.014        0.895±0.048        0.952±0.018        0.949±0.006        0.876±0.043        0.953±0.008\n"}
+,{"stream_name":"stdout","time":874.407736785,"data":"twemoji         0.487        0.649±0.077        0.663±0.031        0.641±0.069        0.679±0.039        0.687±0.054        0.667±0.030        0.672±0.035        0.683±0.051\n"}
+,{"stream_name":"stdout","time":874.407739986,"data":"openmoji        0.213        0.497±0.096        0.519±0.090        0.498±0.084        0.539±0.059        0.502±0.072        0.520±0.089        0.531±0.051        0.463±0.086\n"}
+,{"stream_name":"stdout","time":874.407755428,"data":"twemoji+inT3    0.345        0.620±0.038        0.609±0.018        0.612±0.034        0.638±0.023        0.651±0.025        0.612±0.018        0.637±0.032        0.661±0.030\n"}
+,{"stream_name":"stdout","time":874.407759836,"data":"\n"}
+,{"stream_name":"stdout","time":874.407763909,"data":"--- auroc (far) ---\n"}
+,{"stream_name":"stdout","time":874.407768506,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.40777289,"data":"clean               1.000±0.000      1.000±0.000      0.945±0.004      0.920±0.012      0.981±0.002      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407776896,"data":"inT1                0.999±0.000      0.999±0.001      0.932±0.005      0.917±0.012      0.978±0.001      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407780615,"data":"inT3                0.907±0.033      0.891±0.037      0.889±0.015      0.890±0.026      0.948±0.012      0.939±0.026      0.934±0.028      0.948±0.020\n"}
+,{"stream_name":"stdout","time":874.407784376,"data":"inT5                0.728±0.040      0.714±0.041      0.770±0.037      0.779±0.032      0.821±0.016      0.779±0.040      0.773±0.039      0.794±0.026\n"}
+,{"stream_name":"stdout","time":874.407788182,"data":"outT3               0.899±0.025      0.889±0.029      0.863±0.022      0.875±0.021      0.917±0.009      0.917±0.020      0.921±0.019      0.927±0.012\n"}
+,{"stream_name":"stdout","time":874.407805486,"data":"noto3d              0.938±0.014      0.946±0.009      0.896±0.046      0.890±0.033      0.945±0.018      0.951±0.019      0.950±0.016      0.958±0.011\n"}
+,{"stream_name":"stdout","time":874.407808453,"data":"twemoji             0.648±0.077      0.667±0.033      0.681±0.038      0.668±0.042      0.679±0.041      0.687±0.055      0.678±0.061      0.680±0.058\n"}
+,{"stream_name":"stdout","time":874.407810986,"data":"openmoji            0.494±0.103      0.520±0.094      0.537±0.057      0.528±0.076      0.550±0.092      0.499±0.077      0.499±0.073      0.500±0.077\n"}
+,{"stream_name":"stdout","time":874.407813425,"data":"twemoji+inT3        0.618±0.035      0.606±0.016      0.631±0.023      0.635±0.038      0.644±0.040      0.648±0.021      0.643±0.022      0.647±0.023\n"}
+,{"stream_name":"stdout","time":874.407815873,"data":"\n"}
+,{"stream_name":"stdout","time":874.40781806,"data":"--- fpr95 (far) ---\n"}
+,{"stream_name":"stdout","time":874.407820233,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.407822756,"data":"clean               0.000±0.000      0.000±0.000      0.273±0.056      0.292±0.015      0.123±0.006      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407825207,"data":"inT1                0.002±0.002      0.004±0.003      0.332±0.053      0.327±0.025      0.127±0.021      0.001±0.001      0.001±0.001      0.001±0.000\n"}
+,{"stream_name":"stdout","time":874.407828041,"data":"inT3                0.291±0.081      0.277±0.092      0.420±0.029      0.375±0.043      0.181±0.043      0.211±0.066      0.223±0.081      0.162±0.047\n"}
+,{"stream_name":"stdout","time":874.407830536,"data":"inT5                0.688±0.059      0.640±0.081      0.656±0.028      0.588±0.023      0.485±0.055      0.627±0.022      0.625±0.040      0.577±0.018\n"}
+,{"stream_name":"stdout","time":874.40783308,"data":"outT3               0.320±0.105      0.303±0.083      0.483±0.072      0.418±0.051      0.263±0.035      0.278±0.078      0.264±0.081      0.245±0.067\n"}
+,{"stream_name":"stdout","time":874.40783553,"data":"noto3d              0.178±0.054      0.148±0.011      0.317±0.082      0.342±0.023      0.237±0.010      0.131±0.048      0.136±0.046      0.104±0.023\n"}
+,{"stream_name":"stdout","time":874.407838125,"data":"twemoji             0.755±0.059      0.752±0.059      0.762±0.080      0.808±0.026      0.782±0.037      0.729±0.053      0.724±0.044      0.692±0.054\n"}
+,{"stream_name":"stdout","time":874.40784056,"data":"openmoji            0.930±0.050      0.919±0.062      0.894±0.034      0.909±0.032      0.917±0.029      0.923±0.032      0.923±0.046      0.916±0.049\n"}
+,{"stream_name":"stdout","time":874.407842991,"data":"twemoji+inT3        0.861±0.042      0.849±0.041      0.861±0.043      0.814±0.055      0.802±0.050      0.846±0.036      0.835±0.035      0.812±0.045\n"}
+,{"stream_name":"stdout","time":874.407845445,"data":"\n"}
+,{"stream_name":"stdout","time":874.407847561,"data":"--- board_auroc (far) ---\n"}
+,{"stream_name":"stdout","time":874.407849748,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.407852143,"data":"clean               1.000±0.000      1.000±0.000      0.859±0.068      0.793±0.062      0.987±0.005      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407856921,"data":"inT1                0.998±0.002      0.998±0.002      0.840±0.067      0.775±0.061      0.982±0.003      0.999±0.001      0.999±0.001      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407859436,"data":"inT3                0.744±0.084      0.651±0.070      0.709±0.070      0.718±0.073      0.834±0.038      0.813±0.075      0.793±0.085      0.811±0.072\n"}
+,{"stream_name":"stdout","time":874.407861875,"data":"inT5                0.589±0.043      0.525±0.007      0.550±0.033      0.569±0.035      0.576±0.027      0.579±0.059      0.595±0.061      0.605±0.048\n"}
+,{"stream_name":"stdout","time":874.407864301,"data":"outT3               0.724±0.019      0.702±0.007      0.694±0.019      0.671±0.078      0.702±0.071      0.743±0.024      0.749±0.010      0.755±0.019\n"}
+,{"stream_name":"stdout","time":874.407867051,"data":"noto3d              0.709±0.031      0.765±0.063      0.703±0.188      0.659±0.137      0.778±0.166      0.730±0.158      0.719±0.109      0.713±0.125\n"}
+,{"stream_name":"stdout","time":874.40786953,"data":"twemoji             0.554±0.052      0.557±0.016      0.513±0.010      0.498±0.016      0.540±0.083      0.540±0.038      0.525±0.030      0.523±0.039\n"}
+,{"stream_name":"stdout","time":874.407871979,"data":"openmoji            0.494±0.069      0.507±0.036      0.530±0.046      0.573±0.025      0.564±0.055      0.518±0.029      0.513±0.015      0.504±0.004\n"}
+,{"stream_name":"stdout","time":874.40787442,"data":"twemoji+inT3        0.498±0.027      0.484±0.029      0.520±0.044      0.510±0.029      0.523±0.018      0.527±0.031      0.496±0.032      0.505±0.026\n"}
+,{"stream_name":"stdout","time":874.407876858,"data":"\n"}
+,{"stream_name":"stdout","time":874.407878981,"data":"--- WIN by distance (far) ---\n"}
+,{"stream_name":"stdout","time":874.407881158,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":874.407883536,"data":"clean               0.943±0.005      0.917±0.012      0.981±0.002      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407885961,"data":"inT1                0.934±0.009      0.915±0.013      0.976±0.001      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.407888391,"data":"inT3                0.895±0.018      0.892±0.026      0.948±0.015      0.945±0.023      0.946±0.023      0.957±0.015      0.907±0.028\n"}
+,{"stream_name":"stdout","time":874.407890891,"data":"inT5                0.781±0.034      0.792±0.029      0.830±0.017      0.782±0.032      0.784±0.030      0.805±0.019      0.732±0.043\n"}
+,{"stream_name":"stdout","time":874.407893345,"data":"outT3               0.865±0.024      0.874±0.023      0.918±0.008      0.918±0.020      0.920±0.021      0.928±0.013      0.890±0.029\n"}
+,{"stream_name":"stdout","time":874.407895736,"data":"noto3d              0.895±0.048      0.893±0.031      0.945±0.018      0.952±0.018      0.951±0.013      0.959±0.007      0.949±0.005\n"}
+,{"stream_name":"stdout","time":874.4078982,"data":"twemoji             0.679±0.039      0.664±0.043      0.672±0.041      0.687±0.054      0.678±0.060      0.678±0.055      0.667±0.031\n"}
+,{"stream_name":"stdout","time":874.407900606,"data":"openmoji            0.539±0.059      0.533±0.081      0.547±0.094      0.502±0.072      0.501±0.068      0.502±0.075      0.519±0.089\n"}
+,{"stream_name":"stdout","time":874.407903011,"data":"twemoji+inT3        0.638±0.023      0.637±0.036      0.639±0.038      0.651±0.025      0.647±0.027      0.651±0.025      0.612±0.018\n"}
+,{"stream_name":"stdout","time":874.407907231,"data":"\n"}
+,{"stream_name":"stdout","time":874.407909626,"data":"--- family sweep, WIN of L1 (far); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":874.407911939,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":874.407914237,"data":"inT3              0.706±0.014    0.703±0.010    0.763±0.023    0.895±0.018\n"}
+,{"stream_name":"stdout","time":874.40791656,"data":"outT3             0.792±0.023    0.810±0.027    0.845±0.029    0.865±0.024\n"}
+,{"stream_name":"stdout","time":874.40791887,"data":"twemoji           0.673±0.047    0.673±0.039    0.673±0.039    0.679±0.039\n"}
+,{"stream_name":"stdout","time":874.407921295,"data":"\n"}
+,{"stream_name":"stdout","time":874.407923431,"data":"=== PRIMARY: WIN (near unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":874.407925771,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":874.407928228,"data":"clean           1.000        1.000±0.000        0.999±0.001        1.000±0.000        0.894±0.026        0.998±0.001        0.998±0.002        0.873±0.028        0.998±0.002\n"}
+,{"stream_name":"stdout","time":874.407930771,"data":"inT1            1.000        0.994±0.007        0.987±0.016        0.994±0.006        0.893±0.021        0.993±0.009        0.987±0.016        0.864±0.031        0.993±0.009\n"}
+,{"stream_name":"stdout","time":874.407933256,"data":"inT3            0.903        0.904±0.015        0.887±0.013        0.898±0.016        0.850±0.025        0.927±0.009        0.891±0.011        0.835±0.027        0.939±0.005\n"}
+,{"stream_name":"stdout","time":874.407935724,"data":"inT5            0.615        0.707±0.034        0.683±0.024        0.702±0.038        0.735±0.027        0.749±0.027        0.689±0.022        0.757±0.033        0.811±0.026\n"}
+,{"stream_name":"stdout","time":874.407938181,"data":"outT3           0.824        0.858±0.038        0.851±0.032        0.853±0.044        0.797±0.026        0.867±0.032        0.853±0.031        0.780±0.028        0.871±0.031\n"}
+,{"stream_name":"stdout","time":874.407940644,"data":"noto3d          0.937        0.923±0.001        0.926±0.012        0.922±0.007        0.820±0.040        0.929±0.006        0.927±0.011        0.802±0.043        0.930±0.005\n"}
+,{"stream_name":"stdout","time":874.407943101,"data":"twemoji         0.482        0.604±0.042        0.608±0.028        0.606±0.048        0.592±0.062        0.621±0.028        0.609±0.028        0.599±0.053        0.617±0.023\n"}
+,{"stream_name":"stdout","time":874.407945561,"data":"openmoji        0.214        0.531±0.025        0.538±0.023        0.523±0.026        0.598±0.076        0.562±0.035        0.541±0.024        0.582±0.083        0.515±0.015\n"}
+,{"stream_name":"stdout","time":874.407948282,"data":"twemoji+inT3    0.342        0.573±0.043        0.569±0.020        0.567±0.046        0.587±0.041        0.596±0.031        0.570±0.021        0.584±0.042        0.603±0.030\n"}
+,{"stream_name":"stdout","time":874.407950781,"data":"\n"}
+,{"stream_name":"stdout","time":874.407952896,"data":"--- auroc (near) ---\n"}
+,{"stream_name":"stdout","time":874.407955096,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.407957496,"data":"clean               1.000±0.000      0.999±0.001      0.901±0.025      0.874±0.027      0.949±0.022      0.998±0.001      0.998±0.002      0.999±0.002\n"}
+,{"stream_name":"stdout","time":874.407962131,"data":"inT1                0.995±0.007      0.988±0.016      0.897±0.022      0.880±0.030      0.955±0.021      0.994±0.008      0.993±0.009      0.994±0.008\n"}
+,{"stream_name":"stdout","time":874.407964657,"data":"inT3                0.900±0.016      0.879±0.015      0.848±0.025      0.837±0.035      0.917±0.021      0.926±0.011      0.919±0.016      0.932±0.012\n"}
+,{"stream_name":"stdout","time":874.407967105,"data":"inT5                0.713±0.043      0.683±0.027      0.733±0.029      0.732±0.042      0.793±0.033      0.755±0.038      0.746±0.046      0.768±0.042\n"}
+,{"stream_name":"stdout","time":874.407969533,"data":"outT3               0.856±0.038      0.848±0.031      0.798±0.029      0.819±0.035      0.884±0.041      0.867±0.032      0.873±0.035      0.884±0.035\n"}
+,{"stream_name":"stdout","time":874.407971973,"data":"noto3d              0.923±0.004      0.924±0.015      0.829±0.037      0.812±0.025      0.892±0.024      0.931±0.006      0.929±0.003      0.934±0.003\n"}
+,{"stream_name":"stdout","time":874.407974406,"data":"twemoji             0.607±0.034      0.608±0.028      0.596±0.061      0.569±0.053      0.607±0.067      0.626±0.027      0.613±0.029      0.621±0.034\n"}
+,{"stream_name":"stdout","time":874.407976836,"data":"openmoji            0.528±0.023      0.535±0.016      0.596±0.076      0.578±0.100      0.618±0.091      0.561±0.030      0.545±0.029      0.560±0.031\n"}
+,{"stream_name":"stdout","time":874.407979284,"data":"twemoji+inT3        0.574±0.040      0.570±0.022      0.580±0.034      0.569±0.037      0.579±0.035      0.594±0.027      0.587±0.033      0.592±0.034\n"}
+,{"stream_name":"stdout","time":874.407981722,"data":"\n"}
+,{"stream_name":"stdout","time":874.407983838,"data":"--- fpr95 (near) ---\n"}
+,{"stream_name":"stdout","time":874.407988856,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.407991503,"data":"clean               0.000±0.000      0.000±0.000      0.441±0.045      0.427±0.078      0.304±0.106      0.001±0.002      0.001±0.001      0.000±0.001\n"}
+,{"stream_name":"stdout","time":874.407993991,"data":"inT1                0.016±0.018      0.090±0.117      0.422±0.044      0.387±0.075      0.241±0.096      0.015±0.017      0.011±0.012      0.012±0.015\n"}
+,{"stream_name":"stdout","time":874.407996438,"data":"inT3                0.363±0.019      0.379±0.011      0.554±0.050      0.472±0.075      0.366±0.088      0.275±0.047      0.282±0.052      0.251±0.048\n"}
+,{"stream_name":"stdout","time":874.407998866,"data":"inT5                0.755±0.068      0.705±0.044      0.752±0.039      0.644±0.063      0.556±0.049      0.706±0.089      0.681±0.079      0.637±0.058\n"}
+,{"stream_name":"stdout","time":874.408001309,"data":"outT3               0.483±0.085      0.407±0.048      0.613±0.102      0.464±0.045      0.328±0.074      0.432±0.065      0.414±0.071      0.394±0.074\n"}
+,{"stream_name":"stdout","time":874.40800376,"data":"noto3d              0.301±0.134      0.292±0.144      0.605±0.100      0.602±0.050      0.478±0.090      0.255±0.126      0.265±0.140      0.252±0.136\n"}
+,{"stream_name":"stdout","time":874.40800719,"data":"twemoji             0.845±0.054      0.861±0.072      0.906±0.059      0.907±0.035      0.833±0.061      0.863±0.012      0.856±0.020      0.831±0.023\n"}
+,{"stream_name":"stdout","time":874.4080114,"data":"openmoji            0.890±0.036      0.878±0.005      0.853±0.072      0.875±0.049      0.817±0.073      0.871±0.020      0.881±0.027      0.869±0.018\n"}
+,{"stream_name":"stdout","time":874.408016342,"data":"twemoji+inT3        0.878±0.022      0.861±0.017      0.899±0.031      0.902±0.016      0.863±0.017      0.877±0.019      0.889±0.017      0.877±0.012\n"}
+,{"stream_name":"stdout","time":874.408019102,"data":"\n"}
+,{"stream_name":"stdout","time":874.408021305,"data":"--- board_auroc (near) ---\n"}
+,{"stream_name":"stdout","time":874.408023501,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":874.408025915,"data":"clean               1.000±0.000      1.000±0.000      0.826±0.075      0.712±0.037      0.946±0.035      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":874.408028366,"data":"inT1                0.998±0.003      0.996±0.004      0.815±0.078      0.719±0.038      0.952±0.035      0.998±0.003      0.999±0.002      0.998±0.003\n"}
+,{"stream_name":"stdout","time":874.40803083,"data":"inT3                0.778±0.043      0.694±0.040      0.700±0.038      0.666±0.045      0.789±0.041      0.814±0.035      0.801±0.034      0.813±0.031\n"}
+,{"stream_name":"stdout","time":874.408033501,"data":"inT5                0.564±0.045      0.528±0.010      0.543±0.009      0.567±0.024      0.614±0.039      0.561±0.018      0.598±0.030      0.617±0.020\n"}
+,{"stream_name":"stdout","time":874.408036009,"data":"outT3               0.601±0.031      0.578±0.023      0.598±0.035      0.599±0.026      0.648±0.084      0.616±0.038      0.636±0.031      0.643±0.055\n"}
+,{"stream_name":"stdout","time":874.408038484,"data":"noto3d              0.686±0.084      0.718±0.107      0.680±0.135      0.638±0.084      0.702±0.080      0.683±0.103      0.670±0.068      0.669±0.079\n"}
+,{"stream_name":"stdout","time":874.408041032,"data":"twemoji             0.532±0.062      0.540±0.046      0.525±0.062      0.533±0.050      0.490±0.063      0.522±0.048      0.537±0.035      0.524±0.059\n"}
+,{"stream_name":"stdout","time":874.408043464,"data":"openmoji            0.508±0.021      0.507±0.060      0.524±0.006      0.552±0.018      0.523±0.032      0.512±0.033      0.537±0.023      0.527±0.034\n"}
+,{"stream_name":"stdout","time":874.408045905,"data":"twemoji+inT3        0.553±0.040      0.511±0.013      0.501±0.023      0.499±0.020      0.532±0.024      0.525±0.031      0.554±0.037      0.566±0.029\n"}
+,{"stream_name":"stdout","time":874.408048439,"data":"\n"}
+,{"stream_name":"stdout","time":874.408050558,"data":"--- WIN by distance (near) ---\n"}
+,{"stream_name":"stdout","time":874.408052847,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":874.408055226,"data":"clean               0.894±0.026      0.867±0.028      0.945±0.021      0.998±0.001      0.998±0.002      0.999±0.002      0.998±0.003\n"}
+,{"stream_name":"stdout","time":874.408057647,"data":"inT1                0.893±0.021      0.877±0.028      0.953±0.020      0.993±0.009      0.992±0.010      0.993±0.009      0.987±0.017\n"}
+,{"stream_name":"stdout","time":874.408060146,"data":"inT3                0.850±0.025      0.839±0.034      0.917±0.017      0.927±0.009      0.923±0.014      0.935±0.009      0.889±0.013\n"}
+,{"stream_name":"stdout","time":874.408062569,"data":"inT5                0.735±0.027      0.740±0.038      0.795±0.027      0.749±0.027      0.743±0.033      0.764±0.031      0.687±0.023\n"}
+,{"stream_name":"stdout","time":874.408064995,"data":"outT3               0.797±0.026      0.814±0.037      0.882±0.043      0.867±0.032      0.874±0.036      0.885±0.036      0.853±0.032\n"}
+,{"stream_name":"stdout","time":874.408069433,"data":"noto3d              0.820±0.040      0.806±0.026      0.889±0.025      0.929±0.006      0.927±0.004      0.934±0.004      0.926±0.011\n"}
+,{"stream_name":"stdout","time":874.408071945,"data":"twemoji             0.592±0.062      0.565±0.053      0.604±0.067      0.621±0.028      0.609±0.030      0.617±0.036      0.609±0.028\n"}
+,{"stream_name":"stdout","time":874.408074628,"data":"openmoji            0.598±0.076      0.581±0.103      0.615±0.095      0.562±0.035      0.546±0.035      0.560±0.036      0.539±0.024\n"}
+,{"stream_name":"stdout","time":874.408077086,"data":"twemoji+inT3        0.587±0.041      0.570±0.038      0.579±0.036      0.596±0.031      0.590±0.039      0.593±0.039      0.570±0.021\n"}
+,{"stream_name":"stdout","time":874.408079558,"data":"\n"}
+,{"stream_name":"stdout","time":874.408081679,"data":"--- family sweep, WIN of L1 (near); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":874.408083954,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":874.408086325,"data":"inT3              0.672±0.009    0.667±0.014    0.715±0.024    0.850±0.025\n"}
+,{"stream_name":"stdout","time":874.408088679,"data":"outT3             0.727±0.021    0.745±0.023    0.770±0.028    0.797±0.026\n"}
+,{"stream_name":"stdout","time":874.40809101,"data":"twemoji           0.595±0.059    0.586±0.062    0.587±0.063    0.592±0.062\n"}
+,{"stream_name":"stdout","time":874.40809333,"data":"[    823s] done\n"}
+,{"stream_name":"stdout","time":875.591993148,"data":"=== finished main exit 0\n"}
+,{"stream_name":"stdout","time":875.687248681,"data":"=== running strong_aug\n"}
+,{"stream_name":"stdout","time":878.747640298,"data":"[      0s] device cuda | seed 0: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":878.747853167,"data":"[      0s]   known 🐒🐶🐆🐮🐽🐪🐓🐣🐥🕊️🦢🦉🐊🐢🦎🐍🦕🦖🐬🐡🐙🐚🦐🦑🦋🐞🦗🕷️🦂🦟🍱🍚🍛🍠🥟🥡⚾🥎🏐🥏⛳🥌🎯🔫🎲♦️♟️🃏🎷🎺🎸🥁🎥📽️📺🔍🔎🔦\n"}
+,{"stream_name":"stdout","time":878.74788733,"data":"[      0s]   near  🦒🐁🐔🦜🐲🐉🐠🦈🐌🐜🍝🥠🏈🎽🕹️🧩🎹🎻🎞️📸\n"}
+,{"stream_name":"stdout","time":878.748006765,"data":"[      0s]   far   🌼🍈🥑🥦🌮🥗🍭🥃🥢🍴🎇🎋🎏🎗️📿💾📙💶🧾🖍️\n"}
+,{"stream_name":"stdout","time":882.823733866,"data":"[      4s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":884.394809636,"data":"[      6s]   step 0/500 loss 4.136\n"}
+,{"stream_name":"stdout","time":902.485789087,"data":"[     24s]   step 200/500 loss 0.084\n"}
+,{"stream_name":"stdout","time":922.221629088,"data":"[     44s]   step 400/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":931.378853076,"data":"[     53s]   step 499/500 loss 0.022\n"}
+,{"stream_name":"stdout","time":945.802645324,"data":"[     67s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.909 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":955.910491554,"data":"[     77s]   near inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.905 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":971.408286955,"data":"[     93s]   near inT3          acc 1.000 | WIN maxlogit 0.999 knn 1.000 L1 0.890 ml+L1 0.997 | oracle ml+L1 0.997\n"}
+,{"stream_name":"stdout","time":981.389181204,"data":"[    103s]   near inT5          acc 1.000 | WIN maxlogit 0.995 knn 0.998 L1 0.860 ml+L1 0.989 | oracle ml+L1 0.989\n"}
+,{"stream_name":"stdout","time":997.698090473,"data":"[    119s]   near outT3         acc 0.989 | WIN maxlogit 0.988 knn 0.980 L1 0.815 ml+L1 0.979 | oracle ml+L1 0.980\n"}
+,{"stream_name":"stdout","time":1008.712639022,"data":"[    130s]   near noto3d        acc 0.977 | WIN maxlogit 0.967 knn 0.970 L1 0.851 ml+L1 0.966 | oracle ml+L1 0.968\n"}
+,{"stream_name":"stdout","time":1024.806715509,"data":"[    146s]   near twemoji       acc 0.493 | WIN maxlogit 0.642 knn 0.650 L1 0.561 ml+L1 0.635 | oracle ml+L1 0.628\n"}
+,{"stream_name":"stdout","time":1035.410177813,"data":"[    157s]   near openmoji      acc 0.222 | WIN maxlogit 0.659 knn 0.678 L1 0.584 ml+L1 0.668 | oracle ml+L1 0.618\n"}
+,{"stream_name":"stdout","time":1045.503486334,"data":"[    167s]   near twemoji+inT3  acc 0.472 | WIN maxlogit 0.617 knn 0.617 L1 0.557 ml+L1 0.622 | oracle ml+L1 0.614\n"}
+,{"stream_name":"stdout","time":1054.99583115,"data":"[    177s]   far  clean         acc 1.000 | WIN maxlogit 0.999 knn 1.000 L1 0.941 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":1064.290144874,"data":"[    186s]   far  inT1          acc 1.000 | WIN maxlogit 0.997 knn 1.000 L1 0.934 ml+L1 0.998 | oracle ml+L1 0.998\n"}
+,{"stream_name":"stdout","time":1078.78137181,"data":"[    200s]   far  inT3          acc 1.000 | WIN maxlogit 0.993 knn 0.999 L1 0.914 ml+L1 0.995 | oracle ml+L1 0.995\n"}
+,{"stream_name":"stdout","time":1089.38759191,"data":"[    211s]   far  inT5          acc 0.999 | WIN maxlogit 0.978 knn 0.995 L1 0.874 ml+L1 0.979 | oracle ml+L1 0.980\n"}
+,{"stream_name":"stdout","time":1104.911714071,"data":"[    226s]   far  outT3         acc 0.989 | WIN maxlogit 0.936 knn 0.931 L1 0.848 ml+L1 0.952 | oracle ml+L1 0.953\n"}
+,{"stream_name":"stdout","time":1114.549887151,"data":"[    236s]   far  noto3d        acc 0.976 | WIN maxlogit 0.932 knn 0.958 L1 0.888 ml+L1 0.955 | oracle ml+L1 0.958\n"}
+,{"stream_name":"stdout","time":1129.146122238,"data":"[    251s]   far  twemoji       acc 0.495 | WIN maxlogit 0.645 knn 0.645 L1 0.652 ml+L1 0.670 | oracle ml+L1 0.667\n"}
+,{"stream_name":"stdout","time":1139.306787179,"data":"[    261s]   far  openmoji      acc 0.213 | WIN maxlogit 0.489 knn 0.542 L1 0.505 ml+L1 0.492 | oracle ml+L1 0.423\n"}
+,{"stream_name":"stdout","time":1148.621312734,"data":"[    270s]   far  twemoji+inT3  acc 0.476 | WIN maxlogit 0.633 knn 0.624 L1 0.613 ml+L1 0.649 | oracle ml+L1 0.647\n"}
+,{"stream_name":"stdout","time":1148.628377053,"data":"[    270s] device cuda | seed 1: 55 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":1148.628409419,"data":"[    270s]   known 🦍🐆🐃🐐🦒🐨🦃🐔🐥🦅🦚🦜🐳🐠🦈🐙🦐🦑🐌🦋🐞🦗🕸️🦟🍼🍵🍹🥂🥃🥤🎖️🏆🏅🥉🔒🔓🔏🔑⛏️⚒️🛠️💣🔩🧲🧪🧬🔬🔭📡🛋️🚽🛁🧴🧹🛒\n"}
+,{"stream_name":"stdout","time":1148.62854939,"data":"[    270s]   near  🐴🦘🐧🕊️🐬🐟🐝🦂☕🍻🥇🥈🔐🗝️🏹⚖️⚗️🧫🛏️🧽\n"}
+,{"stream_name":"stdout","time":1148.628621235,"data":"[    270s]   far   💮🏵️🍍🍏🥯🍨🎍🎽🔮🎭🧵🔔🎶📻📠💽📗📬✒️💼\n"}
+,{"stream_name":"stdout","time":1152.531986937,"data":"[    274s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":1152.670918744,"data":"[    274s]   step 0/500 loss 4.025\n"}
+,{"stream_name":"stdout","time":1170.767786338,"data":"[    292s]   step 200/500 loss 0.060\n"}
+,{"stream_name":"stdout","time":1189.440857558,"data":"[    311s]   step 400/500 loss 0.009\n"}
+,{"stream_name":"stdout","time":1198.412400424,"data":"[    320s]   step 499/500 loss 0.007\n"}
+,{"stream_name":"stdout","time":1212.230138163,"data":"[    334s]   near clean         acc 1.000 | WIN maxlogit 0.997 knn 0.998 L1 0.917 ml+L1 0.994 | oracle ml+L1 0.993\n"}
+,{"stream_name":"stdout","time":1221.751264089,"data":"[    343s]   near inT1          acc 1.000 | WIN maxlogit 0.998 knn 0.999 L1 0.912 ml+L1 0.995 | oracle ml+L1 0.995\n"}
+,{"stream_name":"stdout","time":1236.486194962,"data":"[    358s]   near inT3          acc 1.000 | WIN maxlogit 0.998 knn 0.997 L1 0.887 ml+L1 0.995 | oracle ml+L1 0.995\n"}
+,{"stream_name":"stdout","time":1246.151742948,"data":"[    368s]   near inT5          acc 0.999 | WIN maxlogit 0.991 knn 0.992 L1 0.858 ml+L1 0.985 | oracle ml+L1 0.985\n"}
+,{"stream_name":"stdout","time":1261.830428164,"data":"[    383s]   near outT3         acc 0.980 | WIN maxlogit 0.966 knn 0.958 L1 0.847 ml+L1 0.966 | oracle ml+L1 0.967\n"}
+,{"stream_name":"stdout","time":1272.230131522,"data":"[    394s]   near noto3d        acc 0.917 | WIN maxlogit 0.950 knn 0.939 L1 0.879 ml+L1 0.960 | oracle ml+L1 0.954\n"}
+,{"stream_name":"stdout","time":1287.696686775,"data":"[    409s]   near twemoji       acc 0.477 | WIN maxlogit 0.658 knn 0.674 L1 0.645 ml+L1 0.680 | oracle ml+L1 0.666\n"}
+,{"stream_name":"stdout","time":1297.734323213,"data":"[    419s]   near openmoji      acc 0.203 | WIN maxlogit 0.524 knn 0.483 L1 0.647 ml+L1 0.584 | oracle ml+L1 0.508\n"}
+,{"stream_name":"stdout","time":1307.612855181,"data":"[    429s]   near twemoji+inT3  acc 0.472 | WIN maxlogit 0.627 knn 0.643 L1 0.634 ml+L1 0.655 | oracle ml+L1 0.633\n"}
+,{"stream_name":"stdout","time":1317.600905297,"data":"[    439s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.942 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1327.42044303,"data":"[    449s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.933 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1342.611249675,"data":"[    464s]   far  inT3          acc 1.000 | WIN maxlogit 0.999 knn 0.999 L1 0.916 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1352.401544783,"data":"[    474s]   far  inT5          acc 0.999 | WIN maxlogit 0.990 knn 0.993 L1 0.881 ml+L1 0.990 | oracle ml+L1 0.990\n"}
+,{"stream_name":"stdout","time":1368.283196847,"data":"[    490s]   far  outT3         acc 0.984 | WIN maxlogit 0.977 knn 0.965 L1 0.886 ml+L1 0.986 | oracle ml+L1 0.987\n"}
+,{"stream_name":"stdout","time":1378.459256587,"data":"[    500s]   far  noto3d        acc 0.912 | WIN maxlogit 0.947 knn 0.944 L1 0.919 ml+L1 0.971 | oracle ml+L1 0.967\n"}
+,{"stream_name":"stdout","time":1393.396870934,"data":"[    515s]   far  twemoji       acc 0.470 | WIN maxlogit 0.606 knn 0.600 L1 0.690 ml+L1 0.661 | oracle ml+L1 0.654\n"}
+,{"stream_name":"stdout","time":1403.23115406,"data":"[    525s]   far  openmoji      acc 0.195 | WIN maxlogit 0.548 knn 0.534 L1 0.604 ml+L1 0.574 | oracle ml+L1 0.490\n"}
+,{"stream_name":"stdout","time":1412.65225145,"data":"[    534s]   far  twemoji+inT3  acc 0.470 | WIN maxlogit 0.622 knn 0.590 L1 0.668 ml+L1 0.660 | oracle ml+L1 0.652\n"}
+,{"stream_name":"stdout","time":1412.664890976,"data":"[    534s] device cuda | seed 2: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":1412.664928448,"data":"[    534s]   known 🦌🐘🐁🐿️🦔🐾🦋🐝🐞🦗🕷️🦠🎃🧨✨🎎🎑🧧🏐🏒🥍⛸️🎽🎿🔫🎱🕹️🎰🧸♟️👓🧣👘👞📿💍🔇🔉🔊📣📯🔔🎼🎶🎛️🎤🎧📻🎷🎸🎹🥁💻🖱️🖲️💽💾🧮\n"}
+,{"stream_name":"stdout","time":1412.665025761,"data":"[    534s]   near  🦝🦙🦂🦟🎆🎟️🎣🥌🎮♥️👗⛑️🔈🔕🎵🎚️🎺🎻🔋⌨️\n"}
+,{"stream_name":"stdout","time":1412.665050601,"data":"[    534s]   far   🌾🍞🥖🥞🍳🥘🍢🍣🧁🍴💰💴📝🔒🔐⛏️🔗🧲🧷🧹\n"}
+,{"stream_name":"stdout","time":1416.542881867,"data":"[    538s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":1416.680648298,"data":"[    538s]   step 0/500 loss 4.164\n"}
+,{"stream_name":"stdout","time":1435.037255543,"data":"[    557s]   step 200/500 loss 0.041\n"}
+,{"stream_name":"stdout","time":1453.857428672,"data":"[    575s]   step 400/500 loss 0.012\n"}
+,{"stream_name":"stdout","time":1462.750692345,"data":"[    584s]   step 499/500 loss 0.007\n"}
+,{"stream_name":"stdout","time":1476.645769304,"data":"[    598s]   near clean         acc 1.000 | WIN maxlogit 0.999 knn 1.000 L1 0.860 ml+L1 0.998 | oracle ml+L1 0.998\n"}
+,{"stream_name":"stdout","time":1486.274000812,"data":"[    608s]   near inT1          acc 1.000 | WIN maxlogit 0.999 knn 0.999 L1 0.855 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":1501.082063817,"data":"[    623s]   near inT3          acc 1.000 | WIN maxlogit 0.998 knn 0.997 L1 0.841 ml+L1 0.997 | oracle ml+L1 0.997\n"}
+,{"stream_name":"stdout","time":1510.574372238,"data":"[    632s]   near inT5          acc 0.998 | WIN maxlogit 0.987 knn 0.991 L1 0.811 ml+L1 0.985 | oracle ml+L1 0.985\n"}
+,{"stream_name":"stdout","time":1526.387877927,"data":"[    648s]   near outT3         acc 0.953 | WIN maxlogit 0.876 knn 0.852 L1 0.771 ml+L1 0.898 | oracle ml+L1 0.905\n"}
+,{"stream_name":"stdout","time":1536.54296113,"data":"[    658s]   near noto3d        acc 0.942 | WIN maxlogit 0.951 knn 0.962 L1 0.787 ml+L1 0.953 | oracle ml+L1 0.943\n"}
+,{"stream_name":"stdout","time":1551.680196851,"data":"[    673s]   near twemoji       acc 0.508 | WIN maxlogit 0.627 knn 0.613 L1 0.579 ml+L1 0.631 | oracle ml+L1 0.648\n"}
+,{"stream_name":"stdout","time":1561.640608941,"data":"[    683s]   near openmoji      acc 0.347 | WIN maxlogit 0.669 knn 0.609 L1 0.455 ml+L1 0.600 | oracle ml+L1 0.571\n"}
+,{"stream_name":"stdout","time":1571.221656507,"data":"[    693s]   near twemoji+inT3  acc 0.511 | WIN maxlogit 0.589 knn 0.574 L1 0.576 ml+L1 0.607 | oracle ml+L1 0.623\n"}
+,{"stream_name":"stdout","time":1581.385704702,"data":"[    703s]   far  clean         acc 1.000 | WIN maxlogit 0.950 knn 1.000 L1 0.928 ml+L1 0.972 | oracle ml+L1 0.973\n"}
+,{"stream_name":"stdout","time":1591.474803786,"data":"[    713s]   far  inT1          acc 1.000 | WIN maxlogit 0.946 knn 1.000 L1 0.922 ml+L1 0.968 | oracle ml+L1 0.968\n"}
+,{"stream_name":"stdout","time":1606.828028068,"data":"[    728s]   far  inT3          acc 1.000 | WIN maxlogit 0.945 knn 0.999 L1 0.897 ml+L1 0.962 | oracle ml+L1 0.962\n"}
+,{"stream_name":"stdout","time":1616.935560292,"data":"[    738s]   far  inT5          acc 0.998 | WIN maxlogit 0.942 knn 0.991 L1 0.861 ml+L1 0.950 | oracle ml+L1 0.950\n"}
+,{"stream_name":"stdout","time":1633.295861336,"data":"[    755s]   far  outT3         acc 0.950 | WIN maxlogit 0.911 knn 0.938 L1 0.867 ml+L1 0.944 | oracle ml+L1 0.948\n"}
+,{"stream_name":"stdout","time":1643.516888953,"data":"[    765s]   far  noto3d        acc 0.944 | WIN maxlogit 0.902 knn 0.965 L1 0.848 ml+L1 0.919 | oracle ml+L1 0.909\n"}
+,{"stream_name":"stdout","time":1658.72496347,"data":"[    780s]   far  twemoji       acc 0.519 | WIN maxlogit 0.614 knn 0.718 L1 0.636 ml+L1 0.657 | oracle ml+L1 0.672\n"}
+,{"stream_name":"stdout","time":1668.780814679,"data":"[    790s]   far  openmoji      acc 0.352 | WIN maxlogit 0.583 knn 0.581 L1 0.460 ml+L1 0.538 | oracle ml+L1 0.509\n"}
+,{"stream_name":"stdout","time":1678.760142574,"data":"[    800s]   far  twemoji+inT3  acc 0.531 | WIN maxlogit 0.606 knn 0.686 L1 0.604 ml+L1 0.641 | oracle ml+L1 0.655\n"}
+,{"stream_name":"stdout","time":1678.807365888,"data":"[    800s] \n"}
+,{"stream_name":"stdout","time":1678.80738989,"data":"=== PRIMARY: WIN (far unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":1678.807395656,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":1678.807416206,"data":"clean           1.000        0.983±0.023        1.000±0.000        0.983±0.023        0.937±0.006        0.991±0.013        1.000±0.000        0.912±0.003        0.991±0.013\n"}
+,{"stream_name":"stdout","time":1678.807419596,"data":"inT1            1.000        0.981±0.025        1.000±0.000        0.981±0.025        0.930±0.006        0.989±0.015        1.000±0.000        0.908±0.009        0.989±0.015\n"}
+,{"stream_name":"stdout","time":1678.807422192,"data":"inT3            1.000        0.979±0.024        0.999±0.000        0.979±0.024        0.909±0.008        0.986±0.017        1.000±0.000        0.884±0.010        0.986±0.017\n"}
+,{"stream_name":"stdout","time":1678.807424725,"data":"inT5            0.999        0.970±0.020        0.993±0.002        0.969±0.021        0.872±0.008        0.973±0.017        0.994±0.002        0.845±0.010        0.973±0.017\n"}
+,{"stream_name":"stdout","time":1678.807427292,"data":"outT3           0.974        0.941±0.027        0.945±0.015        0.935±0.031        0.867±0.015        0.961±0.018        0.951±0.015        0.841±0.017        0.962±0.017\n"}
+,{"stream_name":"stdout","time":1678.807429788,"data":"noto3d          0.944        0.927±0.019        0.956±0.009        0.926±0.020        0.885±0.029        0.948±0.022        0.960±0.007        0.854±0.039        0.945±0.026\n"}
+,{"stream_name":"stdout","time":1678.807432345,"data":"twemoji         0.495        0.622±0.017        0.654±0.049        0.617±0.023        0.659±0.023        0.663±0.006        0.664±0.046        0.660±0.036        0.664±0.008\n"}
+,{"stream_name":"stdout","time":1678.807434832,"data":"openmoji        0.253        0.540±0.039        0.552±0.020        0.551±0.043        0.523±0.060        0.534±0.034        0.554±0.013        0.521±0.056        0.474±0.037\n"}
+,{"stream_name":"stdout","time":1678.807437388,"data":"twemoji+inT3    0.493        0.620±0.011        0.633±0.040        0.618±0.017        0.628±0.028        0.650±0.008        0.638±0.040        0.638±0.043        0.651±0.003\n"}
+,{"stream_name":"stdout","time":1678.807439903,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807442104,"data":"--- auroc (far) ---\n"}
+,{"stream_name":"stdout","time":1678.807445285,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.807447904,"data":"clean               0.983±0.023      1.000±0.000      0.937±0.007      0.906±0.005      0.973±0.001      0.990±0.013      0.990±0.012      0.998±0.002\n"}
+,{"stream_name":"stdout","time":1678.807451489,"data":"inT1                0.981±0.026      1.000±0.000      0.928±0.006      0.904±0.008      0.970±0.002      0.989±0.015      0.989±0.014      0.997±0.003\n"}
+,{"stream_name":"stdout","time":1678.807478567,"data":"inT3                0.979±0.024      0.999±0.000      0.902±0.011      0.899±0.004      0.964±0.003      0.985±0.018      0.986±0.016      0.994±0.006\n"}
+,{"stream_name":"stdout","time":1678.807482811,"data":"inT5                0.971±0.020      0.992±0.002      0.859±0.011      0.885±0.003      0.951±0.003      0.973±0.018      0.981±0.017      0.987±0.008\n"}
+,{"stream_name":"stdout","time":1678.807487051,"data":"outT3               0.941±0.029      0.945±0.013      0.866±0.014      0.905±0.011      0.959±0.007      0.959±0.018      0.964±0.018      0.971±0.012\n"}
+,{"stream_name":"stdout","time":1678.807490711,"data":"noto3d              0.929±0.020      0.955±0.007      0.883±0.026      0.873±0.015      0.940±0.008      0.949±0.023      0.945±0.018      0.958±0.007\n"}
+,{"stream_name":"stdout","time":1678.807499475,"data":"twemoji             0.623±0.011      0.659±0.042      0.665±0.026      0.648±0.032      0.654±0.049      0.664±0.004      0.656±0.005      0.654±0.016\n"}
+,{"stream_name":"stdout","time":1678.807504177,"data":"openmoji            0.542±0.044      0.559±0.021      0.527±0.063      0.535±0.049      0.583±0.067      0.541±0.038      0.549±0.037      0.568±0.057\n"}
+,{"stream_name":"stdout","time":1678.807508391,"data":"twemoji+inT3        0.625±0.007      0.638±0.040      0.629±0.027      0.627±0.029      0.647±0.054      0.653±0.009      0.651±0.007      0.651±0.018\n"}
+,{"stream_name":"stdout","time":1678.807512104,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807515212,"data":"--- fpr95 (far) ---\n"}
+,{"stream_name":"stdout","time":1678.80751841,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.80752205,"data":"clean               0.204±0.286      0.000±0.000      0.253±0.055      0.326±0.042      0.152±0.008      0.083±0.115      0.077±0.102      0.006±0.006\n"}
+,{"stream_name":"stdout","time":1678.807525771,"data":"inT1                0.238±0.335      0.000±0.000      0.317±0.072      0.324±0.032      0.148±0.012      0.085±0.116      0.089±0.121      0.013±0.017\n"}
+,{"stream_name":"stdout","time":1678.807529819,"data":"inT3                0.211±0.284      0.002±0.001      0.398±0.093      0.361±0.042      0.173±0.011      0.117±0.150      0.089±0.109      0.022±0.018\n"}
+,{"stream_name":"stdout","time":1678.807535038,"data":"inT5                0.266±0.285      0.035±0.008      0.520±0.079      0.405±0.036      0.243±0.006      0.164±0.163      0.142±0.147      0.060±0.041\n"}
+,{"stream_name":"stdout","time":1678.80754212,"data":"outT3               0.257±0.098      0.232±0.056      0.496±0.066      0.349±0.039      0.192±0.016      0.178±0.075      0.170±0.085      0.128±0.062\n"}
+,{"stream_name":"stdout","time":1678.807544733,"data":"noto3d              0.403±0.261      0.160±0.047      0.391±0.052      0.429±0.023      0.223±0.025      0.263±0.201      0.268±0.156      0.182±0.067\n"}
+,{"stream_name":"stdout","time":1678.807547208,"data":"twemoji             0.849±0.043      0.745±0.072      0.823±0.022      0.802±0.022      0.776±0.027      0.827±0.082      0.824±0.086      0.776±0.088\n"}
+,{"stream_name":"stdout","time":1678.807549656,"data":"openmoji            0.922±0.081      0.920±0.060      0.963±0.030      0.975±0.018      0.955±0.021      0.926±0.065      0.927±0.065      0.912±0.068\n"}
+,{"stream_name":"stdout","time":1678.807552209,"data":"twemoji+inT3        0.823±0.047      0.763±0.058      0.862±0.035      0.808±0.024      0.768±0.046      0.817±0.046      0.814±0.060      0.778±0.080\n"}
+,{"stream_name":"stdout","time":1678.807554679,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807556929,"data":"--- board_auroc (far) ---\n"}
+,{"stream_name":"stdout","time":1678.807559234,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.807561689,"data":"clean               1.000±0.000      1.000±0.000      0.864±0.074      0.779±0.033      0.961±0.013      0.999±0.001      0.999±0.001      1.000±0.000\n"}
+,{"stream_name":"stdout","time":1678.807564143,"data":"inT1                1.000±0.000      1.000±0.000      0.849±0.062      0.764±0.017      0.962±0.005      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":1678.807566707,"data":"inT3                0.999±0.002      1.000±0.000      0.768±0.061      0.745±0.018      0.959±0.003      0.995±0.004      0.999±0.002      1.000±0.001\n"}
+,{"stream_name":"stdout","time":1678.807572053,"data":"inT5                0.977±0.006      0.989±0.001      0.666±0.033      0.731±0.018      0.927±0.015      0.933±0.006      0.991±0.003      0.990±0.006\n"}
+,{"stream_name":"stdout","time":1678.807588137,"data":"outT3               0.848±0.122      0.833±0.102      0.643±0.088      0.780±0.013      0.898±0.039      0.889±0.068      0.913±0.072      0.914±0.069\n"}
+,{"stream_name":"stdout","time":1678.807593032,"data":"noto3d              0.709±0.017      0.739±0.043      0.820±0.084      0.739±0.040      0.856±0.058      0.834±0.053      0.792±0.045      0.820±0.067\n"}
+,{"stream_name":"stdout","time":1678.807597197,"data":"twemoji             0.552±0.060      0.562±0.023      0.520±0.001      0.527±0.032      0.571±0.051      0.573±0.036      0.560±0.039      0.589±0.027\n"}
+,{"stream_name":"stdout","time":1678.807601386,"data":"openmoji            0.555±0.037      0.568±0.026      0.498±0.028      0.540±0.011      0.582±0.064      0.515±0.024      0.529±0.029      0.575±0.028\n"}
+,{"stream_name":"stdout","time":1678.807605817,"data":"twemoji+inT3        0.526±0.025      0.529±0.034      0.544±0.031      0.524±0.023      0.557±0.035      0.573±0.028      0.563±0.010      0.583±0.035\n"}
+,{"stream_name":"stdout","time":1678.807609519,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807612611,"data":"--- WIN by distance (far) ---\n"}
+,{"stream_name":"stdout","time":1678.807615824,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":1678.807619461,"data":"clean               0.937±0.006      0.905±0.008      0.972±0.003      0.991±0.013      0.990±0.012      0.998±0.001      1.000±0.000\n"}
+,{"stream_name":"stdout","time":1678.807623075,"data":"inT1                0.930±0.006      0.904±0.009      0.968±0.004      0.989±0.015      0.990±0.013      0.997±0.003      1.000±0.000\n"}
+,{"stream_name":"stdout","time":1678.807626707,"data":"inT3                0.909±0.008      0.900±0.008      0.964±0.003      0.986±0.017      0.986±0.016      0.993±0.006      0.999±0.000\n"}
+,{"stream_name":"stdout","time":1678.807630295,"data":"inT5                0.872±0.008      0.892±0.009      0.952±0.005      0.973±0.017      0.981±0.015      0.986±0.008      0.994±0.001\n"}
+,{"stream_name":"stdout","time":1678.807633882,"data":"outT3               0.867±0.015      0.903±0.014      0.957±0.009      0.961±0.018      0.966±0.015      0.972±0.011      0.951±0.014\n"}
+,{"stream_name":"stdout","time":1678.807637529,"data":"noto3d              0.885±0.029      0.871±0.017      0.938±0.009      0.948±0.022      0.944±0.017      0.957±0.006      0.959±0.008\n"}
+,{"stream_name":"stdout","time":1678.807641117,"data":"twemoji             0.659±0.023      0.645±0.030      0.644±0.048      0.663±0.006      0.654±0.005      0.651±0.010      0.661±0.047\n"}
+,{"stream_name":"stdout","time":1678.807644809,"data":"openmoji            0.523±0.060      0.536±0.050      0.582±0.068      0.534±0.034      0.544±0.033      0.563±0.056      0.554±0.014\n"}
+,{"stream_name":"stdout","time":1678.807653442,"data":"twemoji+inT3        0.628±0.028      0.624±0.028      0.635±0.056      0.650±0.008      0.646±0.006      0.645±0.019      0.638±0.040\n"}
+,{"stream_name":"stdout","time":1678.80766251,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807665617,"data":"--- family sweep, WIN of L1 (far); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":1678.807668193,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":1678.807686936,"data":"inT3              0.724±0.011    0.711±0.007    0.770±0.011    0.909±0.008\n"}
+,{"stream_name":"stdout","time":1678.807691593,"data":"outT3             0.787±0.019    0.802±0.021    0.847±0.023    0.867±0.015\n"}
+,{"stream_name":"stdout","time":1678.807695206,"data":"twemoji           0.653±0.034    0.654±0.022    0.653±0.023    0.659±0.023\n"}
+,{"stream_name":"stdout","time":1678.807699344,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807702923,"data":"=== PRIMARY: WIN (near unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":1678.807706386,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":1678.807710096,"data":"clean           1.000        0.999±0.001        0.999±0.001        0.999±0.001        0.895±0.025        0.997±0.003        0.999±0.001        0.864±0.029        0.997±0.003\n"}
+,{"stream_name":"stdout","time":1678.807713897,"data":"inT1            1.000        0.999±0.001        0.999±0.001        0.999±0.001        0.891±0.025        0.998±0.002        0.999±0.001        0.859±0.029        0.998±0.002\n"}
+,{"stream_name":"stdout","time":1678.807717686,"data":"inT3            1.000        0.998±0.000        0.998±0.001        0.998±0.000        0.873±0.022        0.996±0.001        0.998±0.001        0.837±0.029        0.996±0.001\n"}
+,{"stream_name":"stdout","time":1678.807721437,"data":"inT5            0.999        0.991±0.003        0.993±0.003        0.990±0.003        0.843±0.023        0.986±0.002        0.994±0.002        0.805±0.030        0.986±0.002\n"}
+,{"stream_name":"stdout","time":1678.807725174,"data":"outT3           0.974        0.944±0.048        0.930±0.056        0.941±0.049        0.811±0.031        0.948±0.035        0.933±0.053        0.788±0.031        0.951±0.033\n"}
+,{"stream_name":"stdout","time":1678.807728904,"data":"noto3d          0.945        0.956±0.008        0.957±0.013        0.954±0.008        0.839±0.039        0.960±0.005        0.958±0.012        0.801±0.047        0.955±0.010\n"}
+,{"stream_name":"stdout","time":1678.807732884,"data":"twemoji         0.493        0.642±0.013        0.646±0.025        0.628±0.016        0.595±0.036        0.649±0.022        0.650±0.027        0.597±0.040        0.648±0.016\n"}
+,{"stream_name":"stdout","time":1678.807736639,"data":"openmoji        0.257        0.617±0.066        0.590±0.081        0.613±0.065        0.562±0.080        0.617±0.036        0.597±0.077        0.545±0.064        0.565±0.045\n"}
+,{"stream_name":"stdout","time":1678.807740734,"data":"twemoji+inT3    0.485        0.611±0.016        0.612±0.029        0.604±0.016        0.589±0.033        0.628±0.020        0.616±0.028        0.592±0.040        0.623±0.007\n"}
+,{"stream_name":"stdout","time":1678.80774449,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807747531,"data":"--- auroc (near) ---\n"}
+,{"stream_name":"stdout","time":1678.807750696,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.807754277,"data":"clean               0.999±0.001      0.999±0.001      0.900±0.024      0.857±0.027      0.948±0.024      0.998±0.002      0.997±0.003      0.997±0.003\n"}
+,{"stream_name":"stdout","time":1678.807759566,"data":"inT1                0.999±0.001      0.999±0.001      0.893±0.026      0.854±0.034      0.946±0.026      0.998±0.001      0.998±0.002      0.998±0.002\n"}
+,{"stream_name":"stdout","time":1678.807767377,"data":"inT3                0.998±0.001      0.998±0.002      0.867±0.026      0.849±0.041      0.937±0.036      0.996±0.001      0.998±0.001      0.998±0.001\n"}
+,{"stream_name":"stdout","time":1678.807786459,"data":"inT5                0.991±0.003      0.992±0.004      0.825±0.026      0.836±0.043      0.922±0.038      0.984±0.004      0.993±0.003      0.994±0.003\n"}
+,{"stream_name":"stdout","time":1678.807790725,"data":"outT3               0.945±0.048      0.931±0.058      0.811±0.034      0.862±0.037      0.934±0.038      0.950±0.034      0.959±0.037      0.963±0.034\n"}
+,{"stream_name":"stdout","time":1678.807795052,"data":"noto3d              0.955±0.009      0.957±0.012      0.844±0.037      0.811±0.033      0.895±0.037      0.959±0.005      0.957±0.009      0.964±0.012\n"}
+,{"stream_name":"stdout","time":1678.807799227,"data":"twemoji             0.645±0.016      0.647±0.029      0.599±0.034      0.569±0.046      0.591±0.048      0.656±0.024      0.645±0.031      0.644±0.031\n"}
+,{"stream_name":"stdout","time":1678.807802849,"data":"openmoji            0.616±0.068      0.592±0.081      0.564±0.071      0.537±0.064      0.571±0.061      0.618±0.040      0.612±0.041      0.620±0.039\n"}
+,{"stream_name":"stdout","time":1678.807806464,"data":"twemoji+inT3        0.615±0.017      0.612±0.028      0.587±0.031      0.575±0.040      0.585±0.050      0.630±0.022      0.624±0.028      0.620±0.036\n"}
+,{"stream_name":"stdout","time":1678.807810153,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807813246,"data":"--- fpr95 (near) ---\n"}
+,{"stream_name":"stdout","time":1678.807816427,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.807820334,"data":"clean               0.001±0.001      0.000±0.000      0.442±0.057      0.471±0.041      0.242±0.067      0.005±0.004      0.002±0.001      0.003±0.002\n"}
+,{"stream_name":"stdout","time":1678.807823986,"data":"inT1                0.000±0.000      0.000±0.000      0.428±0.042      0.465±0.052      0.251±0.100      0.004±0.003      0.003±0.003      0.002±0.002\n"}
+,{"stream_name":"stdout","time":1678.807827587,"data":"inT3                0.002±0.001      0.002±0.002      0.496±0.042      0.484±0.084      0.284±0.129      0.016±0.006      0.006±0.005      0.005±0.006\n"}
+,{"stream_name":"stdout","time":1678.807831221,"data":"inT5                0.037±0.014      0.026±0.015      0.592±0.032      0.515±0.078      0.345±0.129      0.057±0.013      0.032±0.012      0.026±0.015\n"}
+,{"stream_name":"stdout","time":1678.807834867,"data":"outT3               0.210±0.139      0.235±0.185      0.618±0.078      0.441±0.040      0.271±0.118      0.197±0.096      0.149±0.109      0.144±0.132\n"}
+,{"stream_name":"stdout","time":1678.807838469,"data":"noto3d              0.132±0.024      0.149±0.053      0.573±0.073      0.620±0.038      0.481±0.106      0.151±0.039      0.134±0.028      0.110±0.023\n"}
+,{"stream_name":"stdout","time":1678.807842072,"data":"twemoji             0.758±0.050      0.777±0.075      0.919±0.056      0.888±0.049      0.854±0.071      0.766±0.054      0.765±0.031      0.735±0.052\n"}
+,{"stream_name":"stdout","time":1678.807845746,"data":"openmoji            0.894±0.065      0.919±0.044      0.895±0.058      0.945±0.026      0.903±0.017      0.901±0.059      0.886±0.080      0.871±0.093\n"}
+,{"stream_name":"stdout","time":1678.807849471,"data":"twemoji+inT3        0.808±0.024      0.784±0.063      0.917±0.037      0.885±0.034      0.861±0.044      0.836±0.039      0.823±0.027      0.801±0.030\n"}
+,{"stream_name":"stdout","time":1678.807854736,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807862469,"data":"--- board_auroc (near) ---\n"}
+,{"stream_name":"stdout","time":1678.807879807,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":1678.80788442,"data":"clean               1.000±0.000      1.000±0.000      0.836±0.085      0.706±0.062      0.913±0.058      0.999±0.002      0.999±0.001      0.999±0.001\n"}
+,{"stream_name":"stdout","time":1678.807888964,"data":"inT1                1.000±0.000      1.000±0.001      0.829±0.075      0.710±0.057      0.913±0.064      0.998±0.002      0.998±0.003      0.999±0.002\n"}
+,{"stream_name":"stdout","time":1678.807893115,"data":"inT3                0.999±0.002      1.000±0.001      0.727±0.058      0.693±0.065      0.898±0.077      0.993±0.003      0.999±0.001      0.999±0.001\n"}
+,{"stream_name":"stdout","time":1678.807897638,"data":"inT5                0.972±0.016      0.979±0.013      0.619±0.042      0.687±0.057      0.854±0.075      0.910±0.021      0.984±0.010      0.985±0.010\n"}
+,{"stream_name":"stdout","time":1678.807901282,"data":"outT3               0.855±0.167      0.839±0.150      0.630±0.014      0.693±0.066      0.839±0.101      0.896±0.090      0.896±0.117      0.898±0.105\n"}
+,{"stream_name":"stdout","time":1678.807904977,"data":"noto3d              0.703±0.108      0.703±0.080      0.758±0.101      0.668±0.061      0.792±0.108      0.764±0.103      0.721±0.110      0.764±0.135\n"}
+,{"stream_name":"stdout","time":1678.80790861,"data":"twemoji             0.498±0.008      0.530±0.077      0.542±0.062      0.521±0.034      0.519±0.033      0.517±0.047      0.487±0.013      0.512±0.017\n"}
+,{"stream_name":"stdout","time":1678.807912281,"data":"openmoji            0.550±0.029      0.542±0.005      0.528±0.028      0.556±0.049      0.522±0.032      0.567±0.042      0.581±0.051      0.552±0.032\n"}
+,{"stream_name":"stdout","time":1678.80791595,"data":"twemoji+inT3        0.497±0.040      0.522±0.039      0.507±0.066      0.523±0.041      0.515±0.041      0.509±0.050      0.479±0.011      0.469±0.023\n"}
+,{"stream_name":"stdout","time":1678.807919654,"data":"\n"}
+,{"stream_name":"stdout","time":1678.80792275,"data":"--- WIN by distance (near) ---\n"}
+,{"stream_name":"stdout","time":1678.807925952,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":1678.807929522,"data":"clean               0.895±0.025      0.850±0.029      0.945±0.023      0.997±0.003      0.996±0.004      0.996±0.004      0.998±0.002\n"}
+,{"stream_name":"stdout","time":1678.807933145,"data":"inT1                0.891±0.025      0.848±0.034      0.944±0.025      0.998±0.002      0.997±0.003      0.997±0.002      0.998±0.002\n"}
+,{"stream_name":"stdout","time":1678.807936634,"data":"inT3                0.873±0.022      0.845±0.040      0.937±0.033      0.996±0.001      0.997±0.002      0.997±0.002      0.998±0.001\n"}
+,{"stream_name":"stdout","time":1678.807940259,"data":"inT5                0.843±0.023      0.841±0.038      0.926±0.033      0.986±0.002      0.993±0.003      0.994±0.003      0.995±0.003\n"}
+,{"stream_name":"stdout","time":1678.807943746,"data":"outT3               0.811±0.031      0.855±0.038      0.931±0.037      0.948±0.035      0.957±0.036      0.962±0.034      0.932±0.055\n"}
+,{"stream_name":"stdout","time":1678.807947249,"data":"noto3d              0.839±0.039      0.805±0.035      0.895±0.035      0.960±0.005      0.958±0.008      0.964±0.013      0.958±0.013\n"}
+,{"stream_name":"stdout","time":1678.807952413,"data":"twemoji             0.595±0.036      0.566±0.044      0.586±0.045      0.649±0.022      0.641±0.024      0.639±0.026      0.647±0.026\n"}
+,{"stream_name":"stdout","time":1678.807975979,"data":"openmoji            0.562±0.080      0.537±0.067      0.568±0.062      0.617±0.036      0.613±0.036      0.619±0.034      0.594±0.077\n"}
+,{"stream_name":"stdout","time":1678.807980429,"data":"twemoji+inT3        0.589±0.033      0.571±0.038      0.580±0.047      0.628±0.020      0.620±0.021      0.616±0.031      0.613±0.029\n"}
+,{"stream_name":"stdout","time":1678.807992507,"data":"\n"}
+,{"stream_name":"stdout","time":1678.807996146,"data":"--- family sweep, WIN of L1 (near); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":1678.807999492,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":1678.808002821,"data":"inT3              0.706±0.017    0.686±0.017    0.736±0.023    0.873±0.022\n"}
+,{"stream_name":"stdout","time":1678.808006201,"data":"outT3             0.731±0.026    0.746±0.025    0.785±0.039    0.811±0.031\n"}
+,{"stream_name":"stdout","time":1678.808009572,"data":"twemoji           0.582±0.026    0.587±0.037    0.588±0.038    0.595±0.036\n"}
+,{"stream_name":"stdout","time":1678.808012953,"data":"[    800s] done\n"}
+,{"stream_name":"stdout","time":1679.984292264,"data":"=== finished strong_aug exit 0\n"}
+,{"stream_name":"stdout","time":1680.112189575,"data":"=== running no_jitter\n"}
+,{"stream_name":"stdout","time":1683.261532443,"data":"[      0s] device cuda | seed 0: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":1683.261718119,"data":"[      0s]   known 🐒🐶🐆🐮🐽🐪🐓🐣🐥🕊️🦢🦉🐊🐢🦎🐍🦕🦖🐬🐡🐙🐚🦐🦑🦋🐞🦗🕷️🦂🦟🍱🍚🍛🍠🥟🥡⚾🥎🏐🥏⛳🥌🎯🔫🎲♦️♟️🃏🎷🎺🎸🥁🎥📽️📺🔍🔎🔦\n"}
+,{"stream_name":"stdout","time":1683.262403177,"data":"[      0s]   near  🦒🐁🐔🦜🐲🐉🐠🦈🐌🐜🍝🥠🏈🎽🕹️🧩🎹🎻🎞️📸\n"}
+,{"stream_name":"stdout","time":1683.262417665,"data":"[      0s]   far   🌼🍈🥑🥦🌮🥗🍭🥃🥢🍴🎇🎋🎏🎗️📿💾📙💶🧾🖍️\n"}
+,{"stream_name":"stdout","time":1686.77614868,"data":"[      4s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":1688.338294237,"data":"[      5s]   step 0/500 loss 4.128\n"}
+,{"stream_name":"stdout","time":1706.438627251,"data":"[     23s]   step 200/500 loss 0.015\n"}
+,{"stream_name":"stdout","time":1726.139848656,"data":"[     43s]   step 400/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":1735.27216431,"data":"[     52s]   step 499/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":1749.255666852,"data":"[     66s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1759.13926703,"data":"[     76s]   near inT1          acc 0.999 | WIN maxlogit 1.000 knn 0.999 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1774.661337431,"data":"[     92s]   near inT3          acc 0.862 | WIN maxlogit 0.919 knn 0.895 L1 0.948 ml+L1 0.950 | oracle ml+L1 0.992\n"}
+,{"stream_name":"stdout","time":1784.80393422,"data":"[    102s]   near inT5          acc 0.546 | WIN maxlogit 0.745 knn 0.709 L1 0.807 ml+L1 0.808 | oracle ml+L1 0.968\n"}
+,{"stream_name":"stdout","time":1801.371271034,"data":"[    118s]   near outT3         acc 0.852 | WIN maxlogit 0.931 knn 0.922 L1 0.884 ml+L1 0.889 | oracle ml+L1 0.888\n"}
+,{"stream_name":"stdout","time":1811.987138266,"data":"[    129s]   near noto3d        acc 0.966 | WIN maxlogit 0.977 knn 0.978 L1 0.959 ml+L1 0.968 | oracle ml+L1 0.979\n"}
+,{"stream_name":"stdout","time":1827.912720689,"data":"[    145s]   near twemoji       acc 0.437 | WIN maxlogit 0.685 knn 0.607 L1 0.567 ml+L1 0.577 | oracle ml+L1 0.579\n"}
+,{"stream_name":"stdout","time":1838.367012394,"data":"[    155s]   near openmoji      acc 0.188 | WIN maxlogit 0.595 knn 0.599 L1 0.579 ml+L1 0.584 | oracle ml+L1 0.520\n"}
+,{"stream_name":"stdout","time":1848.70959319,"data":"[    166s]   near twemoji+inT3  acc 0.292 | WIN maxlogit 0.652 knn 0.616 L1 0.561 ml+L1 0.572 | oracle ml+L1 0.616\n"}
+,{"stream_name":"stdout","time":1858.296476365,"data":"[    175s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1867.916717434,"data":"[    185s]   far  inT1          acc 0.999 | WIN maxlogit 0.999 knn 0.999 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":1882.621182517,"data":"[    200s]   far  inT3          acc 0.862 | WIN maxlogit 0.892 knn 0.887 L1 0.949 ml+L1 0.949 | oracle ml+L1 0.994\n"}
+,{"stream_name":"stdout","time":1893.174247609,"data":"[    210s]   far  inT5          acc 0.549 | WIN maxlogit 0.724 knn 0.702 L1 0.794 ml+L1 0.797 | oracle ml+L1 0.967\n"}
+,{"stream_name":"stdout","time":1908.5137116,"data":"[    226s]   far  outT3         acc 0.850 | WIN maxlogit 0.901 knn 0.872 L1 0.877 ml+L1 0.879 | oracle ml+L1 0.878\n"}
+,{"stream_name":"stdout","time":1917.954825556,"data":"[    235s]   far  noto3d        acc 0.961 | WIN maxlogit 0.963 knn 0.974 L1 0.975 ml+L1 0.978 | oracle ml+L1 0.994\n"}
+,{"stream_name":"stdout","time":1932.497537205,"data":"[    249s]   far  twemoji       acc 0.449 | WIN maxlogit 0.768 knn 0.636 L1 0.652 ml+L1 0.668 | oracle ml+L1 0.665\n"}
+,{"stream_name":"stdout","time":1942.591842752,"data":"[    260s]   far  openmoji      acc 0.185 | WIN maxlogit 0.536 knn 0.602 L1 0.506 ml+L1 0.504 | oracle ml+L1 0.411\n"}
+,{"stream_name":"stdout","time":1951.894251859,"data":"[    269s]   far  twemoji+inT3  acc 0.301 | WIN maxlogit 0.665 knn 0.606 L1 0.624 ml+L1 0.630 | oracle ml+L1 0.684\n"}
+,{"stream_name":"stdout","time":1951.900890076,"data":"[    269s] device cuda | seed 1: 55 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":1951.900967099,"data":"[    269s]   known 🦍🐆🐃🐐🦒🐨🦃🐔🐥🦅🦚🦜🐳🐠🦈🐙🦐🦑🐌🦋🐞🦗🕸️🦟🍼🍵🍹🥂🥃🥤🎖️🏆🏅🥉🔒🔓🔏🔑⛏️⚒️🛠️💣🔩🧲🧪🧬🔬🔭📡🛋️🚽🛁🧴🧹🛒\n"}
+,{"stream_name":"stdout","time":1951.901107549,"data":"[    269s]   near  🐴🦘🐧🕊️🐬🐟🐝🦂☕🍻🥇🥈🔐🗝️🏹⚖️⚗️🧫🛏️🧽\n"}
+,{"stream_name":"stdout","time":1951.901171607,"data":"[    269s]   far   💮🏵️🍍🍏🥯🍨🎍🎽🔮🎭🧵🔔🎶📻📠💽📗📬✒️💼\n"}
+,{"stream_name":"stdout","time":1955.503381052,"data":"[    272s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":1955.642123412,"data":"[    273s]   step 0/500 loss 4.032\n"}
+,{"stream_name":"stdout","time":1973.943953651,"data":"[    291s]   step 200/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":1992.579951118,"data":"[    310s]   step 400/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2001.512360969,"data":"[    319s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2015.245800394,"data":"[    332s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2024.907973931,"data":"[    342s]   near inT1          acc 1.000 | WIN maxlogit 0.982 knn 0.978 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2039.647692144,"data":"[    357s]   near inT3          acc 0.924 | WIN maxlogit 0.892 knn 0.882 L1 0.968 ml+L1 0.968 | oracle ml+L1 0.995\n"}
+,{"stream_name":"stdout","time":2049.296754603,"data":"[    366s]   near inT5          acc 0.666 | WIN maxlogit 0.698 knn 0.689 L1 0.816 ml+L1 0.815 | oracle ml+L1 0.968\n"}
+,{"stream_name":"stdout","time":2064.617657176,"data":"[    382s]   near outT3         acc 0.866 | WIN maxlogit 0.909 knn 0.902 L1 0.863 ml+L1 0.866 | oracle ml+L1 0.877\n"}
+,{"stream_name":"stdout","time":2074.268407038,"data":"[    391s]   near noto3d        acc 0.963 | WIN maxlogit 0.939 knn 0.945 L1 0.949 ml+L1 0.949 | oracle ml+L1 0.932\n"}
+,{"stream_name":"stdout","time":2089.060386867,"data":"[    406s]   near twemoji       acc 0.495 | WIN maxlogit 0.596 knn 0.638 L1 0.750 ml+L1 0.741 | oracle ml+L1 0.660\n"}
+,{"stream_name":"stdout","time":2098.830832907,"data":"[    416s]   near openmoji      acc 0.216 | WIN maxlogit 0.710 knn 0.765 L1 0.694 ml+L1 0.706 | oracle ml+L1 0.495\n"}
+,{"stream_name":"stdout","time":2108.689648983,"data":"[    426s]   near twemoji+inT3  acc 0.394 | WIN maxlogit 0.508 knn 0.533 L1 0.646 ml+L1 0.643 | oracle ml+L1 0.656\n"}
+,{"stream_name":"stdout","time":2118.350917801,"data":"[    435s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2127.902224106,"data":"[    445s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2142.441203731,"data":"[    459s]   far  inT3          acc 0.926 | WIN maxlogit 0.942 knn 0.937 L1 0.978 ml+L1 0.980 | oracle ml+L1 0.996\n"}
+,{"stream_name":"stdout","time":2152.377853119,"data":"[    469s]   far  inT5          acc 0.668 | WIN maxlogit 0.752 knn 0.748 L1 0.866 ml+L1 0.865 | oracle ml+L1 0.977\n"}
+,{"stream_name":"stdout","time":2168.658514585,"data":"[    486s]   far  outT3         acc 0.868 | WIN maxlogit 0.956 knn 0.950 L1 0.902 ml+L1 0.909 | oracle ml+L1 0.911\n"}
+,{"stream_name":"stdout","time":2178.800061488,"data":"[    496s]   far  noto3d        acc 0.961 | WIN maxlogit 0.958 knn 0.952 L1 0.988 ml+L1 0.988 | oracle ml+L1 0.977\n"}
+,{"stream_name":"stdout","time":2194.248502578,"data":"[    511s]   far  twemoji       acc 0.497 | WIN maxlogit 0.686 knn 0.709 L1 0.816 ml+L1 0.818 | oracle ml+L1 0.747\n"}
+,{"stream_name":"stdout","time":2204.34421772,"data":"[    521s]   far  openmoji      acc 0.214 | WIN maxlogit 0.486 knn 0.527 L1 0.584 ml+L1 0.593 | oracle ml+L1 0.371\n"}
+,{"stream_name":"stdout","time":2214.288460844,"data":"[    531s]   far  twemoji+inT3  acc 0.389 | WIN maxlogit 0.576 knn 0.596 L1 0.723 ml+L1 0.722 | oracle ml+L1 0.741\n"}
+,{"stream_name":"stdout","time":2214.301333435,"data":"[    531s] device cuda | seed 2: 58 known, 20 near, 20 far\n"}
+,{"stream_name":"stdout","time":2214.301434153,"data":"[    531s]   known 🦌🐘🐁🐿️🦔🐾🦋🐝🐞🦗🕷️🦠🎃🧨✨🎎🎑🧧🏐🏒🥍⛸️🎽🎿🔫🎱🕹️🎰🧸♟️👓🧣👘👞📿💍🔇🔉🔊📣📯🔔🎼🎶🎛️🎤🎧📻🎷🎸🎹🥁💻🖱️🖲️💽💾🧮\n"}
+,{"stream_name":"stdout","time":2214.301623195,"data":"[    531s]   near  🦝🦙🦂🦟🎆🎟️🎣🥌🎮♥️👗⛑️🔈🔕🎵🎚️🎺🎻🔋⌨️\n"}
+,{"stream_name":"stdout","time":2214.301648917,"data":"[    531s]   far   🌾🍞🥖🥞🍳🥘🍢🍣🧁🍴💰💴📝🔒🔐⛏️🔗🧲🧷🧹\n"}
+,{"stream_name":"stdout","time":2218.088668736,"data":"[    535s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":2218.229256327,"data":"[    535s]   step 0/500 loss 4.155\n"}
+,{"stream_name":"stdout","time":2236.478735805,"data":"[    553s]   step 200/500 loss 0.012\n"}
+,{"stream_name":"stdout","time":2255.357956728,"data":"[    572s]   step 400/500 loss 0.005\n"}
+,{"stream_name":"stdout","time":2264.267982279,"data":"[    581s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2278.011130698,"data":"[    595s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2287.677759304,"data":"[    605s]   near inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.999 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2302.46314034,"data":"[    619s]   near inT3          acc 0.925 | WIN maxlogit 0.917 knn 0.916 L1 0.961 ml+L1 0.962 | oracle ml+L1 0.989\n"}
+,{"stream_name":"stdout","time":2312.052010799,"data":"[    629s]   near inT5          acc 0.617 | WIN maxlogit 0.720 knn 0.711 L1 0.797 ml+L1 0.800 | oracle ml+L1 0.961\n"}
+,{"stream_name":"stdout","time":2327.57596924,"data":"[    645s]   near outT3         acc 0.856 | WIN maxlogit 0.848 knn 0.837 L1 0.832 ml+L1 0.841 | oracle ml+L1 0.851\n"}
+,{"stream_name":"stdout","time":2337.288102875,"data":"[    654s]   near noto3d        acc 0.949 | WIN maxlogit 0.953 knn 0.954 L1 0.937 ml+L1 0.950 | oracle ml+L1 0.944\n"}
+,{"stream_name":"stdout","time":2352.116492038,"data":"[    669s]   near twemoji       acc 0.549 | WIN maxlogit 0.652 knn 0.665 L1 0.604 ml+L1 0.619 | oracle ml+L1 0.632\n"}
+,{"stream_name":"stdout","time":2361.806764086,"data":"[    679s]   near openmoji      acc 0.308 | WIN maxlogit 0.514 knn 0.486 L1 0.492 ml+L1 0.498 | oracle ml+L1 0.413\n"}
+,{"stream_name":"stdout","time":2371.432808606,"data":"[    688s]   near twemoji+inT3  acc 0.380 | WIN maxlogit 0.561 knn 0.554 L1 0.584 ml+L1 0.589 | oracle ml+L1 0.643\n"}
+,{"stream_name":"stdout","time":2381.545026044,"data":"[    699s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2391.914566958,"data":"[    709s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 1.000 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2407.364803132,"data":"[    724s]   far  inT3          acc 0.918 | WIN maxlogit 0.925 knn 0.917 L1 0.968 ml+L1 0.969 | oracle ml+L1 0.997\n"}
+,{"stream_name":"stdout","time":2417.606924316,"data":"[    735s]   far  inT5          acc 0.614 | WIN maxlogit 0.727 knn 0.703 L1 0.841 ml+L1 0.844 | oracle ml+L1 0.980\n"}
+,{"stream_name":"stdout","time":2433.61504631,"data":"[    751s]   far  outT3         acc 0.854 | WIN maxlogit 0.893 knn 0.877 L1 0.895 ml+L1 0.896 | oracle ml+L1 0.909\n"}
+,{"stream_name":"stdout","time":2443.651910285,"data":"[    761s]   far  noto3d        acc 0.951 | WIN maxlogit 0.967 knn 0.961 L1 0.982 ml+L1 0.983 | oracle ml+L1 0.967\n"}
+,{"stream_name":"stdout","time":2458.870500651,"data":"[    776s]   far  twemoji       acc 0.552 | WIN maxlogit 0.706 knn 0.757 L1 0.665 ml+L1 0.684 | oracle ml+L1 0.706\n"}
+,{"stream_name":"stdout","time":2468.808821682,"data":"[    786s]   far  openmoji      acc 0.314 | WIN maxlogit 0.628 knn 0.598 L1 0.561 ml+L1 0.571 | oracle ml+L1 0.507\n"}
+,{"stream_name":"stdout","time":2478.690894243,"data":"[    796s]   far  twemoji+inT3  acc 0.376 | WIN maxlogit 0.686 knn 0.664 L1 0.664 ml+L1 0.671 | oracle ml+L1 0.725\n"}
+,{"stream_name":"stdout","time":2478.732817398,"data":"[    796s] \n"}
+,{"stream_name":"stdout","time":2478.732839263,"data":"=== PRIMARY: WIN (far unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":2478.732844864,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":2478.732849578,"data":"clean           1.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732854243,"data":"inT1            1.000        1.000±0.001        1.000±0.000        0.999±0.001        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732873956,"data":"inT3            0.902        0.919±0.021        0.914±0.020        0.914±0.021        0.965±0.012        0.966±0.012        0.916±0.021        0.984±0.007        0.996±0.002\n"}
+,{"stream_name":"stdout","time":2478.732877154,"data":"inT5            0.610        0.735±0.013        0.718±0.021        0.723±0.015        0.834±0.030        0.836±0.028        0.720±0.022        0.885±0.023        0.975±0.006\n"}
+,{"stream_name":"stdout","time":2478.732879756,"data":"outT3           0.857        0.917±0.028        0.899±0.036        0.912±0.029        0.891±0.011        0.895±0.012        0.900±0.035        0.886±0.014        0.899±0.015\n"}
+,{"stream_name":"stdout","time":2478.732882891,"data":"noto3d          0.957        0.963±0.004        0.962±0.009        0.961±0.005        0.982±0.005        0.983±0.004        0.963±0.009        0.984±0.007        0.979±0.011\n"}
+,{"stream_name":"stdout","time":2478.732899279,"data":"twemoji         0.500        0.720±0.035        0.701±0.050        0.704±0.053        0.711±0.075        0.723±0.067        0.703±0.050        0.722±0.055        0.706±0.034\n"}
+,{"stream_name":"stdout","time":2478.732903492,"data":"openmoji        0.238        0.550±0.059        0.576±0.034        0.524±0.044        0.550±0.033        0.556±0.038        0.577±0.033        0.545±0.045        0.430±0.057\n"}
+,{"stream_name":"stdout","time":2478.732908168,"data":"twemoji+inT3    0.355        0.642±0.048        0.622±0.030        0.632±0.043        0.670±0.041        0.675±0.038        0.623±0.029        0.682±0.043        0.717±0.024\n"}
+,{"stream_name":"stdout","time":2478.73291301,"data":"\n"}
+,{"stream_name":"stdout","time":2478.732916688,"data":"--- auroc (far) ---\n"}
+,{"stream_name":"stdout","time":2478.732921624,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.732925979,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732929754,"data":"inT1                1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732933874,"data":"inT3                0.924±0.017      0.910±0.019      0.965±0.011      0.962±0.012      0.966±0.009      0.967±0.010      0.964±0.012      0.967±0.008\n"}
+,{"stream_name":"stdout","time":2478.732938234,"data":"inT5                0.748±0.009      0.728±0.026      0.840±0.032      0.827±0.032      0.836±0.017      0.843±0.030      0.831±0.031      0.839±0.016\n"}
+,{"stream_name":"stdout","time":2478.732942009,"data":"outT3               0.915±0.027      0.898±0.034      0.891±0.011      0.937±0.005      0.937±0.003      0.895±0.012      0.940±0.006      0.939±0.003\n"}
+,{"stream_name":"stdout","time":2478.732945698,"data":"noto3d              0.961±0.001      0.961±0.006      0.980±0.008      0.984±0.003      0.984±0.006      0.981±0.007      0.984±0.002      0.984±0.006\n"}
+,{"stream_name":"stdout","time":2478.732949377,"data":"twemoji             0.720±0.041      0.700±0.050      0.710±0.073      0.692±0.079      0.711±0.061      0.723±0.066      0.707±0.069      0.720±0.055\n"}
+,{"stream_name":"stdout","time":2478.732953068,"data":"openmoji            0.549±0.063      0.579±0.044      0.549±0.034      0.536±0.047      0.566±0.042      0.552±0.035      0.542±0.046      0.572±0.046\n"}
+,{"stream_name":"stdout","time":2478.73296119,"data":"twemoji+inT3        0.650±0.042      0.631±0.024      0.665±0.031      0.670±0.053      0.660±0.031      0.671±0.028      0.677±0.047      0.666±0.028\n"}
+,{"stream_name":"stdout","time":2478.73296496,"data":"\n"}
+,{"stream_name":"stdout","time":2478.732968094,"data":"--- fpr95 (far) ---\n"}
+,{"stream_name":"stdout","time":2478.732971277,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.732974894,"data":"clean               0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732978622,"data":"inT1                0.001±0.002      0.001±0.001      0.000±0.001      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.732982712,"data":"inT3                0.257±0.061      0.247±0.070      0.091±0.028      0.080±0.025      0.081±0.027      0.087±0.028      0.078±0.023      0.079±0.026\n"}
+,{"stream_name":"stdout","time":2478.732987023,"data":"inT5                0.717±0.050      0.601±0.041      0.386±0.064      0.348±0.049      0.349±0.060      0.378±0.052      0.343±0.046      0.349±0.061\n"}
+,{"stream_name":"stdout","time":2478.732991453,"data":"outT3               0.250±0.107      0.265±0.097      0.213±0.012      0.132±0.012      0.138±0.011      0.203±0.014      0.128±0.013      0.135±0.011\n"}
+,{"stream_name":"stdout","time":2478.732995742,"data":"noto3d              0.122±0.088      0.134±0.028      0.068±0.036      0.046±0.018      0.053±0.002      0.062±0.033      0.046±0.017      0.048±0.006\n"}
+,{"stream_name":"stdout","time":2478.732999951,"data":"twemoji             0.689±0.112      0.650±0.048      0.786±0.082      0.716±0.068      0.649±0.128      0.756±0.074      0.662±0.088      0.635±0.116\n"}
+,{"stream_name":"stdout","time":2478.733004375,"data":"openmoji            0.895±0.027      0.906±0.057      0.968±0.013      0.967±0.012      0.918±0.028      0.957±0.017      0.964±0.013      0.923±0.034\n"}
+,{"stream_name":"stdout","time":2478.733008158,"data":"twemoji+inT3        0.836±0.075      0.825±0.042      0.820±0.058      0.754±0.076      0.780±0.036      0.813±0.066      0.745±0.072      0.773±0.040\n"}
+,{"stream_name":"stdout","time":2478.73301181,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733014896,"data":"--- board_auroc (far) ---\n"}
+,{"stream_name":"stdout","time":2478.733018175,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.733021776,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733025396,"data":"inT1                1.000±0.000      0.999±0.001      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733029098,"data":"inT3                0.811±0.039      0.709±0.016      0.799±0.045      0.806±0.048      0.832±0.013      0.802±0.045      0.812±0.046      0.840±0.014\n"}
+,{"stream_name":"stdout","time":2478.733032784,"data":"inT5                0.643±0.029      0.585±0.036      0.549±0.039      0.593±0.060      0.601±0.006      0.549±0.039      0.601±0.062      0.610±0.006\n"}
+,{"stream_name":"stdout","time":2478.733039669,"data":"outT3               0.706±0.060      0.630±0.072      0.598±0.033      0.671±0.045      0.732±0.037      0.600±0.033      0.673±0.052      0.734±0.037\n"}
+,{"stream_name":"stdout","time":2478.733044122,"data":"noto3d              0.794±0.096      0.768±0.066      0.896±0.047      0.887±0.013      0.928±0.048      0.903±0.040      0.893±0.015      0.923±0.050\n"}
+,{"stream_name":"stdout","time":2478.733047782,"data":"twemoji             0.556±0.064      0.481±0.045      0.551±0.082      0.617±0.062      0.537±0.062      0.562±0.084      0.605±0.055      0.536±0.061\n"}
+,{"stream_name":"stdout","time":2478.733051411,"data":"openmoji            0.587±0.019      0.502±0.014      0.545±0.027      0.616±0.064      0.596±0.101      0.547±0.028      0.612±0.059      0.599±0.104\n"}
+,{"stream_name":"stdout","time":2478.73305506,"data":"twemoji+inT3        0.538±0.041      0.516±0.002      0.517±0.023      0.534±0.006      0.534±0.039      0.517±0.023      0.539±0.007      0.538±0.042\n"}
+,{"stream_name":"stdout","time":2478.733058827,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733068003,"data":"--- WIN by distance (far) ---\n"}
+,{"stream_name":"stdout","time":2478.733071236,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":2478.733094954,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733099395,"data":"inT1                1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733103269,"data":"inT3                0.965±0.012      0.964±0.012      0.963±0.012      0.966±0.012      0.965±0.013      0.964±0.011      0.915±0.021\n"}
+,{"stream_name":"stdout","time":2478.733107556,"data":"inT5                0.834±0.030      0.835±0.025      0.836±0.018      0.836±0.028      0.837±0.025      0.837±0.018      0.720±0.022\n"}
+,{"stream_name":"stdout","time":2478.733111496,"data":"outT3               0.891±0.011      0.935±0.004      0.936±0.005      0.895±0.012      0.939±0.005      0.938±0.004      0.901±0.035\n"}
+,{"stream_name":"stdout","time":2478.733115142,"data":"noto3d              0.982±0.005      0.984±0.004      0.985±0.004      0.983±0.004      0.984±0.004      0.986±0.005      0.963±0.009\n"}
+,{"stream_name":"stdout","time":2478.733118749,"data":"twemoji             0.711±0.075      0.686±0.081      0.710±0.061      0.723±0.067      0.702±0.073      0.719±0.054      0.703±0.050\n"}
+,{"stream_name":"stdout","time":2478.733122433,"data":"openmoji            0.550±0.033      0.542±0.050      0.568±0.045      0.556±0.038      0.546±0.048      0.574±0.050      0.576±0.033\n"}
+,{"stream_name":"stdout","time":2478.733125989,"data":"twemoji+inT3        0.670±0.041      0.672±0.061      0.658±0.033      0.675±0.038      0.678±0.053      0.665±0.029      0.623±0.030\n"}
+,{"stream_name":"stdout","time":2478.733129543,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733133039,"data":"--- family sweep, WIN of L1 (far); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":2478.733136461,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":2478.733139893,"data":"inT3              0.733±0.013    0.738±0.014    0.808±0.015    0.965±0.012\n"}
+,{"stream_name":"stdout","time":2478.733143356,"data":"outT3             0.845±0.005    0.857±0.006    0.891±0.010    0.891±0.011\n"}
+,{"stream_name":"stdout","time":2478.733146805,"data":"twemoji           0.707±0.083    0.709±0.075    0.709±0.074    0.711±0.075\n"}
+,{"stream_name":"stdout","time":2478.733153779,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733156978,"data":"=== PRIMARY: WIN (near unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":2478.733162657,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":2478.733171407,"data":"clean           1.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000        1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733174821,"data":"inT1            1.000        0.994±0.008        0.992±0.010        0.994±0.008        1.000±0.000        1.000±0.000        0.993±0.009        0.999±0.000        1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733188734,"data":"inT3            0.904        0.909±0.012        0.898±0.014        0.903±0.017        0.959±0.008        0.960±0.008        0.901±0.012        0.975±0.005        0.992±0.002\n"}
+,{"stream_name":"stdout","time":2478.733193788,"data":"inT5            0.610        0.721±0.019        0.703±0.010        0.710±0.022        0.807±0.008        0.808±0.006        0.707±0.009        0.852±0.013        0.966±0.003\n"}
+,{"stream_name":"stdout","time":2478.733198169,"data":"outT3           0.858        0.896±0.035        0.887±0.036        0.888±0.036        0.860±0.021        0.865±0.019        0.887±0.036        0.856±0.021        0.872±0.016\n"}
+,{"stream_name":"stdout","time":2478.73320247,"data":"noto3d          0.959        0.956±0.016        0.959±0.014        0.954±0.015        0.948±0.009        0.956±0.009        0.959±0.014        0.945±0.018        0.952±0.020\n"}
+,{"stream_name":"stdout","time":2478.733206841,"data":"twemoji         0.494        0.644±0.037        0.636±0.023        0.631±0.051        0.641±0.079        0.646±0.070        0.639±0.022        0.651±0.059        0.624±0.033\n"}
+,{"stream_name":"stdout","time":2478.733210641,"data":"openmoji        0.237        0.606±0.081        0.617±0.114        0.589±0.045        0.588±0.082        0.596±0.085        0.619±0.115        0.565±0.087        0.476±0.045\n"}
+,{"stream_name":"stdout","time":2478.733214884,"data":"twemoji+inT3    0.355        0.574±0.059        0.567±0.035        0.557±0.067        0.597±0.036        0.601±0.030        0.569±0.035        0.611±0.035        0.638±0.017\n"}
+,{"stream_name":"stdout","time":2478.733218652,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733221714,"data":"--- auroc (near) ---\n"}
+,{"stream_name":"stdout","time":2478.733224861,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.733228511,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733250414,"data":"inT1                0.994±0.008      0.992±0.010      0.999±0.001      0.999±0.001      0.999±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733254906,"data":"inT3                0.915±0.008      0.894±0.002      0.957±0.006      0.946±0.006      0.952±0.004      0.958±0.005      0.949±0.006      0.954±0.004\n"}
+,{"stream_name":"stdout","time":2478.733258603,"data":"inT5                0.734±0.020      0.704±0.017      0.812±0.019      0.797±0.021      0.810±0.017      0.815±0.018      0.801±0.021      0.814±0.018\n"}
+,{"stream_name":"stdout","time":2478.733266336,"data":"outT3               0.896±0.035      0.882±0.033      0.862±0.021      0.904±0.021      0.907±0.031      0.868±0.019      0.912±0.017      0.914±0.028\n"}
+,{"stream_name":"stdout","time":2478.733270058,"data":"noto3d              0.955±0.015      0.957±0.015      0.948±0.009      0.948±0.025      0.949±0.024      0.956±0.007      0.954±0.022      0.955±0.020\n"}
+,{"stream_name":"stdout","time":2478.733273734,"data":"twemoji             0.648±0.033      0.634±0.023      0.643±0.078      0.629±0.059      0.652±0.028      0.648±0.070      0.640±0.053      0.655±0.028\n"}
+,{"stream_name":"stdout","time":2478.733277327,"data":"openmoji            0.603±0.080      0.617±0.114      0.591±0.083      0.561±0.119      0.617±0.075      0.598±0.088      0.569±0.128      0.619±0.082\n"}
+,{"stream_name":"stdout","time":2478.733280993,"data":"twemoji+inT3        0.578±0.062      0.565±0.039      0.606±0.033      0.591±0.035      0.604±0.004      0.610±0.029      0.596±0.030      0.606±0.009\n"}
+,{"stream_name":"stdout","time":2478.733284677,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733287759,"data":"--- fpr95 (near) ---\n"}
+,{"stream_name":"stdout","time":2478.733290913,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.733294809,"data":"clean               0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733298529,"data":"inT1                0.034±0.047      0.082±0.114      0.008±0.008      0.005±0.006      0.004±0.004      0.004±0.003      0.001±0.001      0.001±0.001\n"}
+,{"stream_name":"stdout","time":2478.733302204,"data":"inT3                0.285±0.014      0.290±0.013      0.129±0.012      0.167±0.041      0.156±0.040      0.121±0.006      0.151±0.045      0.165±0.060\n"}
+,{"stream_name":"stdout","time":2478.733311273,"data":"inT5                0.712±0.017      0.652±0.040      0.460±0.023      0.434±0.042      0.444±0.072      0.461±0.013      0.433±0.049      0.441±0.074\n"}
+,{"stream_name":"stdout","time":2478.733314387,"data":"outT3               0.338±0.054      0.357±0.104      0.299±0.073      0.285±0.193      0.347±0.196      0.284±0.060      0.224±0.091      0.292±0.131\n"}
+,{"stream_name":"stdout","time":2478.733330014,"data":"noto3d              0.243±0.107      0.231±0.196      0.352±0.147      0.324±0.197      0.329±0.242      0.304±0.185      0.304±0.207      0.302±0.267\n"}
+,{"stream_name":"stdout","time":2478.733334285,"data":"twemoji             0.940±0.048      0.845±0.078      0.830±0.090      0.839±0.058      0.790±0.058      0.833±0.088      0.844±0.066      0.809±0.065\n"}
+,{"stream_name":"stdout","time":2478.733338696,"data":"openmoji            0.791±0.139      0.745±0.162      0.836±0.083      0.879±0.028      0.846±0.022      0.823±0.090      0.858±0.056      0.830±0.027\n"}
+,{"stream_name":"stdout","time":2478.733342518,"data":"twemoji+inT3        0.893±0.013      0.879±0.048      0.893±0.054      0.876±0.024      0.830±0.015      0.880±0.061      0.864±0.028      0.822±0.011\n"}
+,{"stream_name":"stdout","time":2478.733346944,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733350191,"data":"--- board_auroc (near) ---\n"}
+,{"stream_name":"stdout","time":2478.733353338,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":2478.733356985,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733364311,"data":"inT1                0.999±0.002      0.998±0.002      0.999±0.000      0.999±0.001      0.999±0.000      0.999±0.001      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733368078,"data":"inT3                0.799±0.058      0.659±0.031      0.788±0.045      0.741±0.056      0.811±0.020      0.792±0.043      0.747±0.055      0.817±0.021\n"}
+,{"stream_name":"stdout","time":2478.733372894,"data":"inT5                0.589±0.104      0.508±0.062      0.598±0.014      0.546±0.054      0.603±0.034      0.598±0.015      0.546±0.056      0.606±0.041\n"}
+,{"stream_name":"stdout","time":2478.733376605,"data":"outT3               0.696±0.102      0.596±0.053      0.570±0.054      0.588±0.014      0.645±0.091      0.574±0.061      0.591±0.015      0.655±0.090\n"}
+,{"stream_name":"stdout","time":2478.733380262,"data":"noto3d              0.771±0.130      0.783±0.101      0.841±0.095      0.760±0.092      0.821±0.071      0.837±0.094      0.767±0.102      0.808±0.089\n"}
+,{"stream_name":"stdout","time":2478.733383898,"data":"twemoji             0.503±0.025      0.497±0.043      0.574±0.097      0.645±0.009      0.579±0.057      0.575±0.098      0.635±0.017      0.580±0.052\n"}
+,{"stream_name":"stdout","time":2478.733387578,"data":"openmoji            0.560±0.050      0.519±0.062      0.594±0.079      0.641±0.099      0.532±0.109      0.592±0.079      0.642±0.099      0.525±0.107\n"}
+,{"stream_name":"stdout","time":2478.733391231,"data":"twemoji+inT3        0.556±0.058      0.459±0.009      0.552±0.006      0.510±0.011      0.523±0.044      0.551±0.004      0.512±0.008      0.521±0.057\n"}
+,{"stream_name":"stdout","time":2478.733394954,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733398036,"data":"--- WIN by distance (near) ---\n"}
+,{"stream_name":"stdout","time":2478.733403088,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":2478.733406649,"data":"clean               1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":2478.733411826,"data":"inT1                1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000      0.993±0.009\n"}
+,{"stream_name":"stdout","time":2478.733415994,"data":"inT3                0.959±0.008      0.960±0.008      0.961±0.007      0.960±0.008      0.961±0.007      0.962±0.007      0.900±0.013\n"}
+,{"stream_name":"stdout","time":2478.73342018,"data":"inT5                0.807±0.008      0.815±0.008      0.822±0.007      0.808±0.006      0.817±0.007      0.824±0.007      0.705±0.008\n"}
+,{"stream_name":"stdout","time":2478.733424486,"data":"outT3               0.860±0.021      0.904±0.020      0.907±0.030      0.865±0.019      0.913±0.016      0.913±0.027      0.887±0.036\n"}
+,{"stream_name":"stdout","time":2478.733428738,"data":"noto3d              0.948±0.009      0.947±0.027      0.950±0.026      0.956±0.009      0.953±0.024      0.954±0.024      0.959±0.014\n"}
+,{"stream_name":"stdout","time":2478.733433404,"data":"twemoji             0.641±0.079      0.620±0.056      0.647±0.029      0.646±0.070      0.632±0.050      0.651±0.027      0.638±0.023\n"}
+,{"stream_name":"stdout","time":2478.733437677,"data":"openmoji            0.588±0.082      0.554±0.114      0.610±0.074      0.596±0.085      0.564±0.126      0.612±0.082      0.618±0.114\n"}
+,{"stream_name":"stdout","time":2478.733441978,"data":"twemoji+inT3        0.597±0.036      0.581±0.030      0.592±0.006      0.601±0.030      0.585±0.024      0.595±0.012      0.568±0.036\n"}
+,{"stream_name":"stdout","time":2478.733449229,"data":"\n"}
+,{"stream_name":"stdout","time":2478.733453006,"data":"--- family sweep, WIN of L1 (near); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":2478.73345657,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":2478.733460127,"data":"inT3              0.683±0.008    0.683±0.013    0.747±0.010    0.959±0.008\n"}
+,{"stream_name":"stdout","time":2478.733464443,"data":"outT3             0.825±0.016    0.834±0.017    0.860±0.022    0.860±0.021\n"}
+,{"stream_name":"stdout","time":2478.733468591,"data":"twemoji           0.629±0.072    0.638±0.078    0.638±0.079    0.641±0.079\n"}
+,{"stream_name":"stdout","time":2478.733484477,"data":"[    796s] done\n"}
+,{"stream_name":"stdout","time":2479.907476411,"data":"=== finished no_jitter exit 0\n"}
+,{"stream_name":"stdout","time":2479.955290005,"data":"=== running lab\n"}
+,{"stream_name":"stdout","time":2483.086573196,"data":"[      0s] device cuda | seed 0: 48 known, 10 near, 20 far\n"}
+,{"stream_name":"stdout","time":2483.086628071,"data":"[      0s]   known ⚗️🧪🧫🧬🔬🔭💉💊🥼🥽🧤🔋🔌💻🖥️⌨️🖱️🖨️🧮📓📒📖📄📋📌📎📏📐✂️🗑️✏️🖊️📝🔍💡🔦🧯🧴🧻🧼🧽🧹🔧🔩⚙️🧲⚖️🧰\n"}
+,{"stream_name":"stdout","time":2483.086712687,"data":"[      0s]   near  🔨🔑📕📘🖍️📦💾📷🔪🧷\n"}
+,{"stream_name":"stdout","time":2483.086821798,"data":"[      0s]   far   🐕🐈🐹☕🍔🍕🍩🍺📱🎮⚽🎸🌸🍎🧸🚬👟🎁🍦🐍\n"}
+,{"stream_name":"stdout","time":2488.687777114,"data":"[      6s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":2490.304073604,"data":"[      7s]   step 0/500 loss 3.935\n"}
+,{"stream_name":"stdout","time":2508.413176897,"data":"[     26s]   step 200/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":2528.165778231,"data":"[     45s]   step 400/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2537.26898724,"data":"[     54s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2551.943528528,"data":"[     69s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.911 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2562.083779966,"data":"[     79s]   near inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.901 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2577.468165234,"data":"[     95s]   near inT3          acc 0.936 | WIN maxlogit 0.889 knn 0.894 L1 0.856 ml+L1 0.914 | oracle ml+L1 0.922\n"}
+,{"stream_name":"stdout","time":2587.597061629,"data":"[    105s]   near inT5          acc 0.683 | WIN maxlogit 0.694 knn 0.716 L1 0.731 ml+L1 0.729 | oracle ml+L1 0.774\n"}
+,{"stream_name":"stdout","time":2603.746409618,"data":"[    121s]   near outT3         acc 0.875 | WIN maxlogit 0.894 knn 0.887 L1 0.810 ml+L1 0.895 | oracle ml+L1 0.896\n"}
+,{"stream_name":"stdout","time":2616.283452497,"data":"[    133s]   near noto3d        acc 0.869 | WIN maxlogit 0.858 knn 0.888 L1 0.792 ml+L1 0.869 | oracle ml+L1 0.872\n"}
+,{"stream_name":"stdout","time":2634.022538325,"data":"[    151s]   near twemoji       acc 0.559 | WIN maxlogit 0.607 knn 0.680 L1 0.559 ml+L1 0.602 | oracle ml+L1 0.601\n"}
+,{"stream_name":"stdout","time":2645.999705704,"data":"[    163s]   near openmoji      acc 0.240 | WIN maxlogit 0.478 knn 0.504 L1 0.511 ml+L1 0.482 | oracle ml+L1 0.438\n"}
+,{"stream_name":"stdout","time":2656.239688705,"data":"[    173s]   near twemoji+inT3  acc 0.436 | WIN maxlogit 0.547 knn 0.542 L1 0.552 ml+L1 0.552 | oracle ml+L1 0.567\n"}
+,{"stream_name":"stdout","time":2666.607885129,"data":"[    184s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.935 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2676.15421402,"data":"[    193s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.929 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2690.857920483,"data":"[    208s]   far  inT3          acc 0.924 | WIN maxlogit 0.914 knn 0.912 L1 0.888 ml+L1 0.935 | oracle ml+L1 0.947\n"}
+,{"stream_name":"stdout","time":2701.561225209,"data":"[    219s]   far  inT5          acc 0.689 | WIN maxlogit 0.718 knn 0.728 L1 0.788 ml+L1 0.768 | oracle ml+L1 0.812\n"}
+,{"stream_name":"stdout","time":2717.009555503,"data":"[    234s]   far  outT3         acc 0.872 | WIN maxlogit 0.923 knn 0.906 L1 0.865 ml+L1 0.925 | oracle ml+L1 0.928\n"}
+,{"stream_name":"stdout","time":2727.718941154,"data":"[    245s]   far  noto3d        acc 0.866 | WIN maxlogit 0.907 knn 0.896 L1 0.871 ml+L1 0.918 | oracle ml+L1 0.917\n"}
+,{"stream_name":"stdout","time":2743.216656408,"data":"[    260s]   far  twemoji       acc 0.552 | WIN maxlogit 0.767 knn 0.743 L1 0.674 ml+L1 0.771 | oracle ml+L1 0.775\n"}
+,{"stream_name":"stdout","time":2754.215478338,"data":"[    271s]   far  openmoji      acc 0.246 | WIN maxlogit 0.624 knn 0.611 L1 0.552 ml+L1 0.605 | oracle ml+L1 0.580\n"}
+,{"stream_name":"stdout","time":2763.697091377,"data":"[    281s]   far  twemoji+inT3  acc 0.427 | WIN maxlogit 0.616 knn 0.634 L1 0.635 ml+L1 0.634 | oracle ml+L1 0.661\n"}
+,{"stream_name":"stdout","time":2763.703978249,"data":"[    281s] device cuda | seed 1: 48 known, 10 near, 20 far\n"}
+,{"stream_name":"stdout","time":2763.704020773,"data":"[    281s]   known ⚗️🧪🧫🧬🔬🔭💉💊🥼🥽🧤🔋🔌💻🖥️⌨️🖱️🖨️🧮📓📒📖📄📋📌📎📏📐✂️🗑️✏️🖊️📝🔍💡🔦🧯🧴🧻🧼🧽🧹🔧🔩⚙️🧲⚖️🧰\n"}
+,{"stream_name":"stdout","time":2763.704156923,"data":"[    281s]   near  🔨🔑📕📘🖍️📦💾📷🔪🧷\n"}
+,{"stream_name":"stdout","time":2763.70422742,"data":"[    281s]   far   🐕🐈🐹☕🍔🍕🍩🍺📱🎮⚽🎸🌸🍎🧸🚬👟🎁🍦🐍\n"}
+,{"stream_name":"stdout","time":2767.342887934,"data":"[    285s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":2767.482246484,"data":"[    285s]   step 0/500 loss 3.890\n"}
+,{"stream_name":"stdout","time":2785.668988425,"data":"[    303s]   step 200/500 loss 0.013\n"}
+,{"stream_name":"stdout","time":2804.306432422,"data":"[    321s]   step 400/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2813.258853767,"data":"[    330s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":2827.057449666,"data":"[    344s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.921 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2836.765675979,"data":"[    354s]   near inT1          acc 1.000 | WIN maxlogit 1.000 knn 0.996 L1 0.919 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2851.74466229,"data":"[    369s]   near inT3          acc 0.946 | WIN maxlogit 0.900 knn 0.892 L1 0.880 ml+L1 0.933 | oracle ml+L1 0.941\n"}
+,{"stream_name":"stdout","time":2861.477522099,"data":"[    379s]   near inT5          acc 0.699 | WIN maxlogit 0.722 knn 0.720 L1 0.745 ml+L1 0.752 | oracle ml+L1 0.802\n"}
+,{"stream_name":"stdout","time":2877.040354598,"data":"[    394s]   near outT3         acc 0.862 | WIN maxlogit 0.888 knn 0.886 L1 0.831 ml+L1 0.895 | oracle ml+L1 0.899\n"}
+,{"stream_name":"stdout","time":2886.715182904,"data":"[    404s]   near noto3d        acc 0.890 | WIN maxlogit 0.841 knn 0.857 L1 0.821 ml+L1 0.862 | oracle ml+L1 0.859\n"}
+,{"stream_name":"stdout","time":2901.46881793,"data":"[    419s]   near twemoji       acc 0.507 | WIN maxlogit 0.542 knn 0.556 L1 0.575 ml+L1 0.562 | oracle ml+L1 0.557\n"}
+,{"stream_name":"stdout","time":2911.024961838,"data":"[    428s]   near openmoji      acc 0.228 | WIN maxlogit 0.350 knn 0.385 L1 0.433 ml+L1 0.332 | oracle ml+L1 0.305\n"}
+,{"stream_name":"stdout","time":2920.652831098,"data":"[    438s]   near twemoji+inT3  acc 0.413 | WIN maxlogit 0.523 knn 0.498 L1 0.546 ml+L1 0.533 | oracle ml+L1 0.556\n"}
+,{"stream_name":"stdout","time":2930.218857835,"data":"[    447s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.949 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2939.748743917,"data":"[    457s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 0.996 L1 0.947 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":2954.484876298,"data":"[    472s]   far  inT3          acc 0.939 | WIN maxlogit 0.907 knn 0.893 L1 0.905 ml+L1 0.936 | oracle ml+L1 0.943\n"}
+,{"stream_name":"stdout","time":2964.085443062,"data":"[    481s]   far  inT5          acc 0.690 | WIN maxlogit 0.732 knn 0.706 L1 0.780 ml+L1 0.771 | oracle ml+L1 0.822\n"}
+,{"stream_name":"stdout","time":2979.365657714,"data":"[    497s]   far  outT3         acc 0.865 | WIN maxlogit 0.903 knn 0.887 L1 0.853 ml+L1 0.910 | oracle ml+L1 0.912\n"}
+,{"stream_name":"stdout","time":2989.051652301,"data":"[    506s]   far  noto3d        acc 0.898 | WIN maxlogit 0.889 knn 0.878 L1 0.877 ml+L1 0.915 | oracle ml+L1 0.911\n"}
+,{"stream_name":"stdout","time":3003.980575208,"data":"[    521s]   far  twemoji       acc 0.511 | WIN maxlogit 0.661 knn 0.620 L1 0.655 ml+L1 0.677 | oracle ml+L1 0.674\n"}
+,{"stream_name":"stdout","time":3013.823419701,"data":"[    531s]   far  openmoji      acc 0.227 | WIN maxlogit 0.584 knn 0.564 L1 0.562 ml+L1 0.604 | oracle ml+L1 0.553\n"}
+,{"stream_name":"stdout","time":3023.474269621,"data":"[    541s]   far  twemoji+inT3  acc 0.427 | WIN maxlogit 0.575 knn 0.567 L1 0.607 ml+L1 0.598 | oracle ml+L1 0.618\n"}
+,{"stream_name":"stdout","time":3023.485911067,"data":"[    541s] device cuda | seed 2: 48 known, 10 near, 20 far\n"}
+,{"stream_name":"stdout","time":3023.485928311,"data":"[    541s]   known ⚗️🧪🧫🧬🔬🔭💉💊🥼🥽🧤🔋🔌💻🖥️⌨️🖱️🖨️🧮📓📒📖📄📋📌📎📏📐✂️🗑️✏️🖊️📝🔍💡🔦🧯🧴🧻🧼🧽🧹🔧🔩⚙️🧲⚖️🧰\n"}
+,{"stream_name":"stdout","time":3023.486361001,"data":"[    541s]   near  🔨🔑📕📘🖍️📦💾📷🔪🧷\n"}
+,{"stream_name":"stdout","time":3023.486376876,"data":"[    541s]   far   🐕🐈🐹☕🍔🍕🍩🍺📱🎮⚽🎸🌸🍎🧸🚬👟🎁🍦🐍\n"}
+,{"stream_name":"stdout","time":3027.123952302,"data":"[    544s]   rendered 2000 training boards\n"}
+,{"stream_name":"stdout","time":3027.26017732,"data":"[    544s]   step 0/500 loss 3.983\n"}
+,{"stream_name":"stdout","time":3045.366915041,"data":"[    563s]   step 200/500 loss 0.012\n"}
+,{"stream_name":"stdout","time":3064.281278073,"data":"[    581s]   step 400/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":3073.234146085,"data":"[    590s]   step 499/500 loss 0.004\n"}
+,{"stream_name":"stdout","time":3087.1551061,"data":"[    604s]   near clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.925 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":3096.783198912,"data":"[    614s]   near inT1          acc 1.000 | WIN maxlogit 0.998 knn 0.998 L1 0.911 ml+L1 0.999 | oracle ml+L1 0.999\n"}
+,{"stream_name":"stdout","time":3111.671684673,"data":"[    629s]   near inT3          acc 0.923 | WIN maxlogit 0.866 knn 0.873 L1 0.849 ml+L1 0.900 | oracle ml+L1 0.916\n"}
+,{"stream_name":"stdout","time":3121.550578309,"data":"[    639s]   near inT5          acc 0.657 | WIN maxlogit 0.665 knn 0.692 L1 0.711 ml+L1 0.706 | oracle ml+L1 0.778\n"}
+,{"stream_name":"stdout","time":3137.484690802,"data":"[    655s]   near outT3         acc 0.880 | WIN maxlogit 0.902 knn 0.901 L1 0.825 ml+L1 0.903 | oracle ml+L1 0.907\n"}
+,{"stream_name":"stdout","time":3147.561008227,"data":"[    665s]   near noto3d        acc 0.853 | WIN maxlogit 0.844 knn 0.853 L1 0.840 ml+L1 0.869 | oracle ml+L1 0.871\n"}
+,{"stream_name":"stdout","time":3163.096264779,"data":"[    680s]   near twemoji       acc 0.475 | WIN maxlogit 0.600 knn 0.596 L1 0.604 ml+L1 0.602 | oracle ml+L1 0.612\n"}
+,{"stream_name":"stdout","time":3173.195786225,"data":"[    690s]   near openmoji      acc 0.207 | WIN maxlogit 0.421 knn 0.515 L1 0.437 ml+L1 0.412 | oracle ml+L1 0.391\n"}
+,{"stream_name":"stdout","time":3183.342330697,"data":"[    701s]   near twemoji+inT3  acc 0.377 | WIN maxlogit 0.557 knn 0.545 L1 0.576 ml+L1 0.564 | oracle ml+L1 0.593\n"}
+,{"stream_name":"stdout","time":3193.906441917,"data":"[    711s]   far  clean         acc 1.000 | WIN maxlogit 1.000 knn 1.000 L1 0.944 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":3204.271802057,"data":"[    721s]   far  inT1          acc 1.000 | WIN maxlogit 1.000 knn 0.999 L1 0.931 ml+L1 1.000 | oracle ml+L1 1.000\n"}
+,{"stream_name":"stdout","time":3220.086433871,"data":"[    737s]   far  inT3          acc 0.934 | WIN maxlogit 0.920 knn 0.924 L1 0.873 ml+L1 0.940 | oracle ml+L1 0.950\n"}
+,{"stream_name":"stdout","time":3230.387707006,"data":"[    748s]   far  inT5          acc 0.669 | WIN maxlogit 0.744 knn 0.742 L1 0.744 ml+L1 0.772 | oracle ml+L1 0.829\n"}
+,{"stream_name":"stdout","time":3246.714329738,"data":"[    764s]   far  outT3         acc 0.887 | WIN maxlogit 0.904 knn 0.878 L1 0.843 ml+L1 0.907 | oracle ml+L1 0.909\n"}
+,{"stream_name":"stdout","time":3256.851095837,"data":"[    774s]   far  noto3d        acc 0.840 | WIN maxlogit 0.878 knn 0.858 L1 0.836 ml+L1 0.897 | oracle ml+L1 0.892\n"}
+,{"stream_name":"stdout","time":3272.476237012,"data":"[    790s]   far  twemoji       acc 0.476 | WIN maxlogit 0.681 knn 0.687 L1 0.652 ml+L1 0.706 | oracle ml+L1 0.715\n"}
+,{"stream_name":"stdout","time":3282.829668806,"data":"[    800s]   far  openmoji      acc 0.210 | WIN maxlogit 0.534 knn 0.493 L1 0.503 ml+L1 0.527 | oracle ml+L1 0.497\n"}
+,{"stream_name":"stdout","time":3293.065345789,"data":"[    810s]   far  twemoji+inT3  acc 0.373 | WIN maxlogit 0.624 knn 0.639 L1 0.595 ml+L1 0.627 | oracle ml+L1 0.656\n"}
+,{"stream_name":"stdout","time":3293.111781059,"data":"[    810s] \n"}
+,{"stream_name":"stdout","time":3293.111816118,"data":"=== PRIMARY: WIN (far unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":3293.111822743,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":3293.111828,"data":"clean           1.000        1.000±0.000        1.000±0.000        1.000±0.000        0.942±0.006        1.000±0.000        1.000±0.000        0.927±0.001        1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111833829,"data":"inT1            1.000        1.000±0.000        0.998±0.002        1.000±0.000        0.936±0.008        1.000±0.000        0.998±0.002        0.908±0.002        1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111838784,"data":"inT3            0.932        0.913±0.005        0.910±0.013        0.909±0.005        0.889±0.013        0.937±0.002        0.913±0.011        0.873±0.008        0.947±0.003\n"}
+,{"stream_name":"stdout","time":3293.111845176,"data":"inT5            0.683        0.731±0.011        0.725±0.015        0.722±0.015        0.771±0.019        0.771±0.002        0.728±0.013        0.784±0.014        0.821±0.007\n"}
+,{"stream_name":"stdout","time":3293.111861008,"data":"outT3           0.875        0.910±0.009        0.890±0.011        0.907±0.008        0.853±0.009        0.914±0.008        0.891±0.012        0.836±0.006        0.916±0.008\n"}
+,{"stream_name":"stdout","time":3293.111865993,"data":"noto3d          0.868        0.891±0.012        0.877±0.015        0.889±0.016        0.861±0.018        0.910±0.009        0.879±0.015        0.861±0.012        0.907±0.011\n"}
+,{"stream_name":"stdout","time":3293.111869933,"data":"twemoji         0.513        0.703±0.046        0.683±0.050        0.709±0.050        0.660±0.010        0.718±0.040        0.684±0.051        0.669±0.009        0.721±0.041\n"}
+,{"stream_name":"stdout","time":3293.1118789,"data":"openmoji        0.228        0.581±0.037        0.556±0.048        0.588±0.029        0.539±0.026        0.579±0.036        0.557±0.050        0.565±0.033        0.543±0.034\n"}
+,{"stream_name":"stdout","time":3293.111882023,"data":"twemoji+inT3    0.409        0.605±0.021        0.613±0.033        0.603±0.013        0.612±0.017        0.620±0.016        0.613±0.032        0.629±0.018        0.645±0.019\n"}
+,{"stream_name":"stdout","time":3293.111884543,"data":"\n"}
+,{"stream_name":"stdout","time":3293.111886664,"data":"--- auroc (far) ---\n"}
+,{"stream_name":"stdout","time":3293.111889883,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.111892639,"data":"clean               1.000±0.000      1.000±0.000      0.944±0.006      0.898±0.014      0.968±0.011      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111895169,"data":"inT1                0.999±0.000      0.998±0.002      0.933±0.007      0.896±0.013      0.966±0.012      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111897663,"data":"inT3                0.909±0.006      0.897±0.016      0.879±0.016      0.869±0.014      0.929±0.019      0.935±0.002      0.930±0.004      0.940±0.003\n"}
+,{"stream_name":"stdout","time":3293.111900133,"data":"inT5                0.726±0.009      0.709±0.013      0.754±0.026      0.776±0.016      0.811±0.023      0.765±0.005      0.765±0.005      0.781±0.005\n"}
+,{"stream_name":"stdout","time":3293.111902683,"data":"outT3               0.912±0.010      0.891±0.012      0.853±0.008      0.859±0.003      0.910±0.005      0.915±0.009      0.923±0.008      0.927±0.008\n"}
+,{"stream_name":"stdout","time":3293.111905162,"data":"noto3d              0.890±0.009      0.874±0.011      0.862±0.019      0.827±0.029      0.898±0.035      0.909±0.008      0.904±0.009      0.912±0.007\n"}
+,{"stream_name":"stdout","time":3293.111907625,"data":"twemoji             0.701±0.047      0.682±0.050      0.660±0.011      0.658±0.026      0.695±0.017      0.715±0.041      0.716±0.044      0.722±0.037\n"}
+,{"stream_name":"stdout","time":3293.111910085,"data":"openmoji            0.580±0.043      0.557±0.053      0.538±0.032      0.575±0.024      0.593±0.024      0.578±0.040      0.590±0.038      0.598±0.039\n"}
+,{"stream_name":"stdout","time":3293.111912625,"data":"twemoji+inT3        0.604±0.025      0.605±0.039      0.604±0.022      0.622±0.020      0.663±0.019      0.617±0.021      0.621±0.021      0.638±0.015\n"}
+,{"stream_name":"stdout","time":3293.111915097,"data":"\n"}
+,{"stream_name":"stdout","time":3293.111917236,"data":"--- fpr95 (far) ---\n"}
+,{"stream_name":"stdout","time":3293.111919471,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.111924961,"data":"clean               0.000±0.000      0.000±0.000      0.225±0.041      0.343±0.055      0.196±0.070      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111927629,"data":"inT1                0.004±0.002      0.010±0.010      0.257±0.044      0.373±0.070      0.221±0.078      0.002±0.001      0.002±0.001      0.001±0.001\n"}
+,{"stream_name":"stdout","time":3293.111930348,"data":"inT3                0.358±0.074      0.340±0.100      0.392±0.041      0.451±0.070      0.281±0.090      0.268±0.062      0.271±0.050      0.222±0.026\n"}
+,{"stream_name":"stdout","time":3293.11193286,"data":"inT5                0.740±0.023      0.691±0.072      0.670±0.037      0.619±0.033      0.494±0.062      0.679±0.017      0.677±0.019      0.643±0.019\n"}
+,{"stream_name":"stdout","time":3293.111935334,"data":"outT3               0.275±0.023      0.288±0.053      0.403±0.026      0.408±0.025      0.259±0.036      0.227±0.013      0.228±0.020      0.201±0.019\n"}
+,{"stream_name":"stdout","time":3293.11193779,"data":"noto3d              0.306±0.037      0.336±0.041      0.458±0.011      0.505±0.047      0.370±0.090      0.279±0.034      0.295±0.042      0.257±0.049\n"}
+,{"stream_name":"stdout","time":3293.111940251,"data":"twemoji             0.745±0.030      0.769±0.050      0.677±0.003      0.735±0.016      0.737±0.070      0.741±0.052      0.742±0.048      0.698±0.028\n"}
+,{"stream_name":"stdout","time":3293.111942714,"data":"openmoji            0.881±0.029      0.927±0.034      0.921±0.033      0.899±0.032      0.880±0.012      0.886±0.029      0.879±0.027      0.867±0.037\n"}
+,{"stream_name":"stdout","time":3293.111945263,"data":"twemoji+inT3        0.908±0.029      0.909±0.057      0.840±0.016      0.816±0.007      0.786±0.026      0.886±0.034      0.871±0.037      0.845±0.038\n"}
+,{"stream_name":"stdout","time":3293.111947732,"data":"\n"}
+,{"stream_name":"stdout","time":3293.111949864,"data":"--- board_auroc (far) ---\n"}
+,{"stream_name":"stdout","time":3293.111952078,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.111954526,"data":"clean               1.000±0.000      1.000±0.000      0.836±0.004      0.740±0.017      0.949±0.018      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111957021,"data":"inT1                0.999±0.001      0.997±0.003      0.793±0.027      0.742±0.021      0.954±0.013      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111959479,"data":"inT3                0.777±0.019      0.709±0.021      0.654±0.018      0.684±0.018      0.745±0.054      0.800±0.018      0.801±0.019      0.796±0.031\n"}
+,{"stream_name":"stdout","time":3293.111961938,"data":"inT5                0.561±0.053      0.539±0.027      0.543±0.014      0.548±0.024      0.573±0.034      0.582±0.027      0.587±0.046      0.579±0.054\n"}
+,{"stream_name":"stdout","time":3293.111964404,"data":"outT3               0.688±0.077      0.619±0.061      0.600±0.011      0.653±0.045      0.651±0.029      0.676±0.067      0.705±0.046      0.709±0.050\n"}
+,{"stream_name":"stdout","time":3293.111967191,"data":"noto3d              0.723±0.080      0.690±0.050      0.682±0.055      0.615±0.028      0.658±0.051      0.778±0.063      0.759±0.065      0.737±0.056\n"}
+,{"stream_name":"stdout","time":3293.111969715,"data":"twemoji             0.551±0.045      0.553±0.056      0.516±0.006      0.528±0.003      0.569±0.026      0.554±0.062      0.570±0.066      0.547±0.058\n"}
+,{"stream_name":"stdout","time":3293.11197439,"data":"openmoji            0.552±0.038      0.518±0.026      0.499±0.037      0.542±0.012      0.499±0.028      0.533±0.031      0.535±0.038      0.497±0.032\n"}
+,{"stream_name":"stdout","time":3293.111976942,"data":"twemoji+inT3        0.522±0.045      0.511±0.043      0.505±0.048      0.511±0.043      0.566±0.015      0.532±0.009      0.542±0.032      0.539±0.016\n"}
+,{"stream_name":"stdout","time":3293.111979444,"data":"\n"}
+,{"stream_name":"stdout","time":3293.111981587,"data":"--- WIN by distance (far) ---\n"}
+,{"stream_name":"stdout","time":3293.111983823,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":3293.111986216,"data":"clean               0.942±0.006      0.901±0.016      0.968±0.010      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.111988673,"data":"inT1                0.936±0.008      0.897±0.013      0.966±0.012      1.000±0.000      1.000±0.000      1.000±0.000      0.998±0.002\n"}
+,{"stream_name":"stdout","time":3293.111991104,"data":"inT3                0.889±0.013      0.875±0.015      0.933±0.015      0.937±0.002      0.933±0.003      0.943±0.002      0.912±0.011\n"}
+,{"stream_name":"stdout","time":3293.111993531,"data":"inT5                0.771±0.019      0.790±0.017      0.822±0.018      0.771±0.002      0.772±0.007      0.786±0.004      0.728±0.014\n"}
+,{"stream_name":"stdout","time":3293.111995963,"data":"outT3               0.853±0.009      0.860±0.004      0.906±0.007      0.914±0.008      0.922±0.007      0.924±0.008      0.892±0.011\n"}
+,{"stream_name":"stdout","time":3293.111998403,"data":"noto3d              0.861±0.018      0.831±0.030      0.894±0.034      0.910±0.009      0.904±0.010      0.912±0.007      0.878±0.016\n"}
+,{"stream_name":"stdout","time":3293.112000824,"data":"twemoji             0.660±0.010      0.660±0.020      0.698±0.014      0.718±0.040      0.721±0.044      0.729±0.037      0.684±0.051\n"}
+,{"stream_name":"stdout","time":3293.112003263,"data":"openmoji            0.539±0.026      0.580±0.019      0.599±0.017      0.579±0.036      0.592±0.035      0.602±0.036      0.558±0.049\n"}
+,{"stream_name":"stdout","time":3293.112005678,"data":"twemoji+inT3        0.612±0.017      0.627±0.016      0.667±0.011      0.620±0.016      0.625±0.016      0.643±0.013      0.613±0.033\n"}
+,{"stream_name":"stdout","time":3293.112008139,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112016989,"data":"--- family sweep, WIN of L1 (far); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":3293.112019548,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":3293.112021881,"data":"inT3              0.658±0.008    0.642±0.006    0.715±0.012    0.889±0.013\n"}
+,{"stream_name":"stdout","time":3293.112024216,"data":"outT3             0.786±0.007    0.800±0.004    0.831±0.008    0.853±0.009\n"}
+,{"stream_name":"stdout","time":3293.112026521,"data":"twemoji           0.652±0.010    0.652±0.011    0.652±0.012    0.660±0.010\n"}
+,{"stream_name":"stdout","time":3293.112028815,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112030919,"data":"=== PRIMARY: WIN (near unknowns), mean±std over seeds [0, 1, 2] ===\n"}
+,{"stream_name":"stdout","time":3293.112033278,"data":"condition         acc           maxlogit                knn             energy                 L1        maxlogit+L1             knn+L1            L1|top3 maxlogit+L1|oracle\n"}
+,{"stream_name":"stdout","time":3293.112035764,"data":"clean           1.000        1.000±0.000        1.000±0.000        1.000±0.000        0.919±0.006        1.000±0.000        1.000±0.000        0.890±0.007        1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.11204066,"data":"inT1            1.000        0.999±0.001        0.998±0.002        0.999±0.001        0.910±0.007        1.000±0.000        0.999±0.001        0.883±0.006        1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112043258,"data":"inT3            0.935        0.885±0.014        0.886±0.010        0.883±0.014        0.862±0.013        0.916±0.013        0.889±0.010        0.846±0.007        0.926±0.011\n"}
+,{"stream_name":"stdout","time":3293.112045808,"data":"inT5            0.680        0.693±0.023        0.710±0.012        0.690±0.024        0.729±0.014        0.729±0.019        0.712±0.013        0.759±0.014        0.785±0.012\n"}
+,{"stream_name":"stdout","time":3293.112048553,"data":"outT3           0.873        0.894±0.006        0.891±0.007        0.893±0.004        0.822±0.009        0.898±0.004        0.891±0.006        0.804±0.006        0.901±0.005\n"}
+,{"stream_name":"stdout","time":3293.112051035,"data":"noto3d          0.871        0.848±0.007        0.866±0.015        0.847±0.012        0.818±0.020        0.867±0.003        0.867±0.015        0.815±0.014        0.867±0.006\n"}
+,{"stream_name":"stdout","time":3293.112053556,"data":"twemoji         0.514        0.583±0.029        0.610±0.052        0.574±0.027        0.579±0.019        0.588±0.019        0.611±0.051        0.611±0.033        0.590±0.024\n"}
+,{"stream_name":"stdout","time":3293.112056053,"data":"openmoji        0.225        0.416±0.052        0.468±0.059        0.438±0.053        0.460±0.036        0.409±0.061        0.468±0.059        0.474±0.011        0.378±0.055\n"}
+,{"stream_name":"stdout","time":3293.112058799,"data":"twemoji+inT3    0.408        0.542±0.014        0.528±0.021        0.532±0.014        0.558±0.013        0.550±0.013        0.529±0.022        0.583±0.010        0.572±0.015\n"}
+,{"stream_name":"stdout","time":3293.112061311,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112063435,"data":"--- auroc (near) ---\n"}
+,{"stream_name":"stdout","time":3293.112065638,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.112068148,"data":"clean               1.000±0.000      1.000±0.000      0.920±0.003      0.860±0.009      0.969±0.011      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112070653,"data":"inT1                0.999±0.001      0.999±0.001      0.911±0.005      0.860±0.014      0.969±0.010      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112073124,"data":"inT3                0.891±0.020      0.890±0.014      0.854±0.008      0.831±0.008      0.936±0.011      0.920±0.013      0.911±0.016      0.931±0.015\n"}
+,{"stream_name":"stdout","time":3293.112075581,"data":"inT5                0.700±0.026      0.704±0.015      0.723±0.012      0.720±0.009      0.805±0.018      0.736±0.024      0.726±0.025      0.758±0.027\n"}
+,{"stream_name":"stdout","time":3293.112078113,"data":"outT3               0.895±0.007      0.892±0.007      0.825±0.006      0.828±0.014      0.917±0.009      0.897±0.006      0.903±0.007      0.915±0.005\n"}
+,{"stream_name":"stdout","time":3293.112080573,"data":"noto3d              0.849±0.005      0.867±0.011      0.819±0.015      0.796±0.005      0.896±0.013      0.868±0.002      0.864±0.001      0.880±0.002\n"}
+,{"stream_name":"stdout","time":3293.112083028,"data":"twemoji             0.587±0.031      0.614±0.051      0.583±0.021      0.554±0.015      0.611±0.019      0.591±0.026      0.585±0.027      0.598±0.019\n"}
+,{"stream_name":"stdout","time":3293.112087967,"data":"openmoji            0.415±0.056      0.463±0.062      0.461±0.035      0.493±0.028      0.580±0.018      0.411±0.063      0.415±0.060      0.460±0.057\n"}
+,{"stream_name":"stdout","time":3293.112090511,"data":"twemoji+inT3        0.547±0.020      0.531±0.022      0.558±0.013      0.531±0.008      0.577±0.006      0.554±0.020      0.545±0.020      0.559±0.015\n"}
+,{"stream_name":"stdout","time":3293.112092985,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112095113,"data":"--- fpr95 (near) ---\n"}
+,{"stream_name":"stdout","time":3293.1120973,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.112099921,"data":"clean               0.000±0.000      0.000±0.000      0.321±0.006      0.457±0.008      0.161±0.054      0.000±0.000      0.000±0.000      0.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112102394,"data":"inT1                0.004±0.004      0.003±0.001      0.344±0.020      0.444±0.017      0.164±0.057      0.002±0.000      0.002±0.001      0.001±0.001\n"}
+,{"stream_name":"stdout","time":3293.112104866,"data":"inT3                0.370±0.074      0.376±0.043      0.487±0.014      0.490±0.020      0.225±0.047      0.284±0.026      0.294±0.040      0.218±0.043\n"}
+,{"stream_name":"stdout","time":3293.112107336,"data":"inT5                0.728±0.050      0.701±0.015      0.719±0.004      0.622±0.020      0.422±0.022      0.693±0.019      0.672±0.030      0.600±0.040\n"}
+,{"stream_name":"stdout","time":3293.112109813,"data":"outT3               0.239±0.045      0.232±0.038      0.486±0.018      0.452±0.005      0.226±0.043      0.232±0.047      0.225±0.048      0.205±0.042\n"}
+,{"stream_name":"stdout","time":3293.112112272,"data":"noto3d              0.322±0.011      0.278±0.044      0.553±0.036      0.630±0.006      0.343±0.030      0.302±0.016      0.301±0.022      0.270±0.039\n"}
+,{"stream_name":"stdout","time":3293.112114732,"data":"twemoji             0.821±0.043      0.804±0.052      0.770±0.025      0.812±0.019      0.753±0.011      0.816±0.039      0.827±0.043      0.829±0.041\n"}
+,{"stream_name":"stdout","time":3293.112117181,"data":"openmoji            0.963±0.009      0.984±0.010      0.999±0.001      0.999±0.000      0.974±0.014      0.957±0.012      0.954±0.014      0.929±0.007\n"}
+,{"stream_name":"stdout","time":3293.11211964,"data":"twemoji+inT3        0.907±0.020      0.933±0.014      0.850±0.018      0.842±0.007      0.785±0.005      0.889±0.022      0.892±0.019      0.886±0.025\n"}
+,{"stream_name":"stdout","time":3293.112122095,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112124241,"data":"--- board_auroc (near) ---\n"}
+,{"stream_name":"stdout","time":3293.112126454,"data":"condition              maxlogit              knn               L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT\n"}
+,{"stream_name":"stdout","time":3293.112128861,"data":"clean               1.000±0.000      1.000±0.000      0.853±0.038      0.686±0.057      0.962±0.014      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112131313,"data":"inT1                0.998±0.000      0.999±0.000      0.814±0.028      0.676±0.047      0.957±0.012      0.999±0.000      0.998±0.000      0.999±0.000\n"}
+,{"stream_name":"stdout","time":3293.112133776,"data":"inT3                0.736±0.012      0.697±0.031      0.632±0.033      0.597±0.036      0.766±0.028      0.764±0.027      0.750±0.009      0.769±0.018\n"}
+,{"stream_name":"stdout","time":3293.112136612,"data":"inT5                0.567±0.032      0.563±0.011      0.526±0.011      0.563±0.024      0.607±0.016      0.565±0.031      0.603±0.035      0.602±0.036\n"}
+,{"stream_name":"stdout","time":3293.112141565,"data":"outT3               0.645±0.077      0.625±0.057      0.563±0.060      0.568±0.056      0.665±0.087      0.614±0.061      0.651±0.038      0.668±0.029\n"}
+,{"stream_name":"stdout","time":3293.112144101,"data":"noto3d              0.671±0.074      0.607±0.085      0.710±0.026      0.647±0.018      0.719±0.021      0.740±0.029      0.723±0.033      0.720±0.031\n"}
+,{"stream_name":"stdout","time":3293.112147068,"data":"twemoji             0.537±0.026      0.533±0.024      0.488±0.038      0.485±0.016      0.493±0.047      0.526±0.046      0.549±0.044      0.497±0.056\n"}
+,{"stream_name":"stdout","time":3293.112149569,"data":"openmoji            0.518±0.028      0.518±0.077      0.537±0.035      0.572±0.048      0.603±0.007      0.537±0.026      0.546±0.017      0.500±0.046\n"}
+,{"stream_name":"stdout","time":3293.112152011,"data":"twemoji+inT3        0.497±0.040      0.484±0.026      0.490±0.014      0.546±0.004      0.526±0.037      0.487±0.027      0.480±0.035      0.496±0.041\n"}
+,{"stream_name":"stdout","time":3293.112154486,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112156658,"data":"--- WIN by distance (near) ---\n"}
+,{"stream_name":"stdout","time":3293.112158892,"data":"condition                    L1              LCN           ORIENT      maxlogit+L1     maxlogit+LCN  maxlogit+ORIENT          knn+LCN\n"}
+,{"stream_name":"stdout","time":3293.112161273,"data":"clean               0.919±0.006      0.860±0.013      0.971±0.013      1.000±0.000      1.000±0.000      1.000±0.000      1.000±0.000\n"}
+,{"stream_name":"stdout","time":3293.112163696,"data":"inT1                0.910±0.007      0.860±0.018      0.969±0.013      1.000±0.000      1.000±0.000      1.000±0.000      0.999±0.001\n"}
+,{"stream_name":"stdout","time":3293.112166143,"data":"inT3                0.862±0.013      0.834±0.012      0.938±0.015      0.916±0.013      0.910±0.013      0.929±0.016      0.889±0.009\n"}
+,{"stream_name":"stdout","time":3293.112168569,"data":"inT5                0.729±0.014      0.725±0.010      0.812±0.019      0.729±0.019      0.721±0.023      0.753±0.023      0.711±0.012\n"}
+,{"stream_name":"stdout","time":3293.112170986,"data":"outT3               0.822±0.009      0.830±0.015      0.917±0.011      0.898±0.004      0.902±0.006      0.915±0.006      0.892±0.007\n"}
+,{"stream_name":"stdout","time":3293.112173458,"data":"noto3d              0.818±0.020      0.795±0.007      0.898±0.015      0.867±0.003      0.863±0.003      0.878±0.002      0.867±0.015\n"}
+,{"stream_name":"stdout","time":3293.112175916,"data":"twemoji             0.579±0.019      0.555±0.011      0.607±0.026      0.588±0.019      0.582±0.021      0.597±0.014      0.611±0.051\n"}
+,{"stream_name":"stdout","time":3293.112178668,"data":"openmoji            0.460±0.036      0.493±0.026      0.578±0.021      0.409±0.061      0.412±0.057      0.454±0.055      0.468±0.058\n"}
+,{"stream_name":"stdout","time":3293.112181116,"data":"twemoji+inT3        0.558±0.013      0.525±0.009      0.573±0.012      0.550±0.013      0.539±0.016      0.554±0.013      0.528±0.021\n"}
+,{"stream_name":"stdout","time":3293.112183588,"data":"\n"}
+,{"stream_name":"stdout","time":3293.112185718,"data":"--- family sweep, WIN of L1 (near); family 3 is the main one ---\n"}
+,{"stream_name":"stdout","time":3293.112188018,"data":"condition                fam0           fam1           fam2           fam3\n"}
+,{"stream_name":"stdout","time":3293.112190334,"data":"inT3              0.661±0.003    0.644±0.006    0.706±0.005    0.862±0.013\n"}
+,{"stream_name":"stdout","time":3293.112194644,"data":"outT3             0.756±0.006    0.764±0.006    0.798±0.011    0.822±0.009\n"}
+,{"stream_name":"stdout","time":3293.112197081,"data":"twemoji           0.567±0.020    0.570±0.019    0.570±0.019    0.579±0.019\n"}
+,{"stream_name":"stdout","time":3293.112199428,"data":"[    810s] done\n"}
+,{"stream_name":"stdout","time":3294.274869895,"data":"=== finished lab exit 0\n"}
+,{"stream_name":"stderr","time":3296.424315179,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3296.424342963,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3296.654008492,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3296.654049919,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3297.433903136,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3298.351000134,"data":"[NbConvertApp] Writing 284227 bytes to __results__.html\n"}
+]

@@ -1,0 +1,6 @@
+[     25s] 40 photos, 40 rectified, markers not found in: []
+[     66s] far  digital  acc 1.000 n=24 | WIN ml 1.000 knn 1.000 ORI 0.995 ml+L1 1.000 ml+ORI 1.000 | board_auroc ml 1.000 ml+ORI 1.000
+[     69s] near digital  acc 1.000 n=24 | WIN ml 1.000 knn 1.000 ORI 0.977 ml+L1 0.999 ml+ORI 1.000 | board_auroc ml 1.000 ml+ORI 1.000
+[    103s] far  photo    acc 0.989 n=24 | WIN ml 0.974 knn 0.979 ORI 0.979 ml+L1 0.983 ml+ORI 0.995 | board_auroc ml 0.906 ml+ORI 0.953
+[    106s] near photo    acc 0.989 n=24 | WIN ml 0.988 knn 0.983 ORI 0.978 ml+L1 0.986 ml+ORI 0.994 | board_auroc ml 0.922 ml+ORI 1.000
+[    115s] done

@@ -1,0 +1,70 @@
+{
+ "config": {
+  "DATA": "/kaggle/input/datasets/khizaryy/emoji-osr/emoji_data",
+  "SEEDS": [
+   0,
+   1,
+   2
+  ],
+  "SPLIT": "random",
+  "N_KNOWN_SUBS": 10,
+  "SUB_CAP": 8,
+  "NEAR_FRAC": 0.25,
+  "N_FAR": 20,
+  "MIN_SUB": 5,
+  "GRID": 6,
+  "CELL": 32,
+  "SPRITE": 24,
+  "JITTER_PX": 2,
+  "JITTER_SCALE": 0.08,
+  "EMPTY_P": 0.25,
+  "N_TRAIN": 2000,
+  "N_VAL": 200,
+  "N_TEST": 200,
+  "POS_FRAC": 0.5,
+  "UNK_MIN": 2,
+  "UNK_MAX": 4,
+  "EPOCHS": 4,
+  "BATCH_BOARDS": 16,
+  "LR": 0.002,
+  "WIDTH": 16,
+  "TRAIN_AUG": 1.0,
+  "FAMILIES": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "MAIN_FAMILY": 3,
+  "FIT_STEPS": 60,
+  "FIT_DOWN": 2,
+  "FIT_BOUND": 2.2,
+  "CONDITIONS": [
+   "clean",
+   "inT5",
+   "inT7",
+   "inT9",
+   "outT3",
+   "noto3d",
+   "twemoji",
+   "twemoji+inT7"
+  ],
+  "SWEEP_CONDITIONS": [
+   "inT7",
+   "inT9"
+  ],
+  "TOPK": 3,
+  "KNN_K": 50,
+  "KNN_REF": 20000,
+  "TRAIN_STYLES": [
+   "noto"
+  ],
+  "SAVE_SCORES": true,
+  "N_SAVE_IMG": 24,
+  "FIGURE": true,
+  "QUICK": false,
+  "THREADS": 4
+ },
+ "torch": "2.11.0+cu130",
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]"
+}
