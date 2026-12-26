@@ -53,7 +53,8 @@ CFG = dict(
     FIT_BOUND=1.2,                # limit on fitted lighting/warp (in units of the severity-5 range); blur scales with it
     CONDITIONS=['clean', 'inT1', 'inT3', 'inT5', 'outT3', 'noto3d', 'twemoji', 'openmoji', 'twemoji+inT3'],
     SWEEP_CONDITIONS=['inT3', 'outT3', 'twemoji'],
-    TOPK=3, KNN_K=50, KNN_REF=20000,
+    TOPK=3, KNN_K=50, KNN_REF=20000, ORACLE=True,   # ORACLE: also score renders of the true classes (diagnostic)
+    PATCH_K=[2, 4, 8, 16, 32], PATCH_MAIN=8, PATCH_BOARDS=400,   # PCA patch-model baseline (as in knitting): capacities, main one
     TRAIN_STYLES=['noto'],        # styles the classifier is trained on AND the renderer can draw (per cell: best style)
     SAVE_SCORES=True, N_SAVE_IMG=24,   # per-cell score dumps (all seeds) + first N test boards as images (first seed)
     FIGURE=True, QUICK=False, THREADS=4,
@@ -588,7 +589,38 @@ def metrics(score, unk, obj):
 # =====================================================================================
 # 6. ONE SEED
 # =====================================================================================
-def base_scores(net, ref, x):
+def patch_feats(x):
+    """(B,3,H,W) -> (B,G,G,256): each cell's 16x16 window of LCN-normalised luminance (cell averaged 2x2), as the
+    knitting patch model's 16x16 LCN windows."""
+    l = F.avg_pool2d(lcn(lum(x)), 2)
+    w = C // 2
+    u = F.unfold(l, w, stride=w)                                       # (B, w*w, G*G)
+    return u.transpose(1, 2).reshape(len(x), G, G, w * w)
+
+
+@torch.no_grad()
+def fit_patch_model(X):
+    """PCA of the windows of all cells (empty holes included) of boards X (N,3,H,W): mean and top components."""
+    f = torch.cat([patch_feats(X[i:i + 64]).reshape(-1, (C // 2) ** 2) for i in range(0, len(X), 64)])
+    mu = f.mean(0)
+    _, _, Vh = torch.linalg.svd(f - mu, full_matrices=False)
+    return dict(mu=mu, V=Vh[:max(CFG['PATCH_K'])].T.contiguous())
+
+
+@torch.no_grad()
+def patch_scores(pm, x, tag):
+    """reconstruction error of each cell's window with k components, for every k in PATCH_K"""
+    out = {k: [] for k in CFG['PATCH_K']}
+    for i in range(0, len(x), 64):
+        f = patch_feats(x[i:i + 64]) - pm['mu']
+        c = f @ pm['V']                                                 # coefficients, (b,G,G,Kmax)
+        tot = (f ** 2).sum(-1)
+        for k in CFG['PATCH_K']:
+            out[k].append((tot - (c[..., :k] ** 2).sum(-1)) / f.shape[-1])
+    return {f'{tag}{k}': torch.cat(v).cpu().numpy() for k, v in out.items()}
+
+
+def base_scores(net, ref, x, pms=None):
     lo, fe = logits_feats(net, x)
     mx = lo.max(-1)
     S = {'maxlogit': -mx,
@@ -597,6 +629,8 @@ def base_scores(net, ref, x):
     f = fe.reshape(-1, fe.shape[-1])
     kth = torch.cat([(f[i:i + 4096] @ ref.T).topk(CFG['KNN_K'], 1).values[:, -1] for i in range(0, len(f), 4096)])
     S['knn'] = -kth.reshape(fe.shape[:3]).cpu().numpy()
+    for tag, pm in (pms or {}).items():
+        S.update(patch_scores(pm, x, tag))
     return S, lo
 
 
@@ -621,18 +655,26 @@ def run_seed(seed):
     _, ftr = logits_feats(net, to_t(Xtr[:400]))
     ref = ftr[torch.from_numpy(ptr[:400] >= 0).to(DEV)]
     ref = ref[torch.randperm(len(ref), generator=torch.Generator().manual_seed(seed))[:CFG['KNN_REF']].to(DEV)]
-    del Xtr
+    # patch-model baseline: PCA of cell windows of training boards, as rendered ('patch') and with the classifier's
+    # training augmentation applied ('patchA', the analogue of the knitting patch model fitted on real photos)
+    xp = to_t(Xtr[:CFG['PATCH_BOARDS']])
+    with torch.no_grad():
+        xa = torch.cat([T_natural(sample_nat(len(xp[i:i + 64]), CFG['TRAIN_AUG'], np.random.default_rng(seed + 9 + i)),
+                                  xp[i:i + 64], 3, rb=shift_r(CFG['TRAIN_AUG'])).clamp(0, 1) for i in range(0, len(xp), 64)])
+    pms = {'patch': fit_patch_model(xp), 'patchA': fit_patch_model(xa)}
+    del Xtr, xp, xa
 
     # validation: clean known-only boards -> standardisation statistics for sums (no test data used)
     pva, _ = make_programs(np.random.default_rng(seed + 50), CFG['N_VAL'], known, None, 0)
     xva = apply_condition('clean', pva, seed + 51)
-    Sva, lova = base_scores(net, ref, xva)
+    Sva, lova = base_scores(net, ref, xva, pms)
     Sva.update(leftover_scores(xva, lova.argmax(-1), known, CFG['MAIN_FAMILY']))
     ov = pva >= 0
     ZS = {k: (float(v[ov].mean()), float(v[ov].std() + 1e-8)) for k, v in Sva.items()}
     z = lambda k, v: (v - ZS[k][0]) / ZS[k][1]
     torch.save(dict(net=net.state_dict(), n_cls=len(known) + 1, known=known, near=near, far=far, ZS=ZS,
-                    ref=ref.half().cpu(), cfg=CFG), os.path.join(OUT, f'ckpt_seed{seed}.pt'))
+                    ref=ref.half().cpu(), patch={t: {k: v.cpu() for k, v in pm.items()} for t, pm in pms.items()}, cfg=CFG),
+               os.path.join(OUT, f'ckpt_seed{seed}.pt'))
     sdir = os.path.join(OUT, 'scores')
     os.makedirs(sdir, exist_ok=True)
 
@@ -644,14 +686,15 @@ def run_seed(seed):
         true_cls = lab(pte)
         for cond in CFG['CONDITIONS']:
             x = apply_condition(cond, pte, seed * 1000 + 7)
-            S, lo = base_scores(net, ref, x)
+            S, lo = base_scores(net, ref, x, pms)
             cls = lo.argmax(-1)
             known_obj = obj & ~unk_m
             acc = float((cls[known_obj] == true_cls[known_obj]).mean())
             topk = np.argsort(-lo, -1)[..., :CFG['TOPK']]
             S.update(leftover_scores(x, cls, known, CFG['MAIN_FAMILY'], topk_cls=topk))
-            ora = np.where(known_obj, true_cls, cls)
-            S.update({f'{k}|oracle': v for k, v in leftover_scores(x, ora, known, CFG['MAIN_FAMILY']).items()})
+            if CFG['ORACLE']:
+                ora = np.where(known_obj, true_cls, cls)
+                S.update({f'{k}|oracle': v for k, v in leftover_scores(x, ora, known, CFG['MAIN_FAMILY']).items()})
             if cond in CFG['SWEEP_CONDITIONS']:
                 for fam in CFG['FAMILIES']:
                     if fam != CFG['MAIN_FAMILY']:
@@ -659,11 +702,21 @@ def run_seed(seed):
             for d in ('L1', 'LCN', 'ORIENT'):
                 for b in ('maxlogit', 'knn'):
                     S[f'{b}+{d}'] = z(b, S[b]) + z(d, S[d])
-                S[f'maxlogit+{d}|oracle'] = z('maxlogit', S['maxlogit']) + z(d, S[f'{d}|oracle'])
+                if CFG['ORACLE']:
+                    S[f'maxlogit+{d}|oracle'] = z('maxlogit', S['maxlogit']) + z(d, S[f'{d}|oracle'])
+            # combinations with the patch model (the bar: the best combination without the leftover)
+            pk = CFG['PATCH_MAIN']
+            S['maxlogit+knn'] = z('maxlogit', S['maxlogit']) + z('knn', S['knn'])
+            for t in ('patch', 'patchA'):
+                S[f'maxlogit+{t}{pk}'] = z('maxlogit', S['maxlogit']) + z(f'{t}{pk}', S[f'{t}{pk}'])
+                for d in ('L1', 'ORIENT'):
+                    S[f'maxlogit+{t}{pk}+{d}'] = S[f'maxlogit+{t}{pk}'] + z(d, S[d])
+                    S[f'{t}{pk}+{d}'] = z(f'{t}{pk}', S[f'{t}{pk}']) + z(d, S[d])
             r = {k: metrics(v, unk_m, obj) for k, v in S.items()}
             r['_acc'] = acc
             if CFG['SAVE_SCORES']:                                     # raw per-cell scores for offline analysis
-                keep = ('maxlogit', 'msp', 'energy', 'knn', 'L1', 'LCN', 'ORIENT', 'L1|oracle', 'ORIENT|oracle')
+                keep = ('maxlogit', 'msp', 'energy', 'knn', 'L1', 'LCN', 'ORIENT', 'L1|oracle', 'ORIENT|oracle',
+                        *[f'{t}{k}' for t in ('patch', 'patchA') for k in CFG['PATCH_K']])
                 extra = {}
                 if seed == CFG['SEEDS'][0]:
                     extra['img'] = (x[:CFG['N_SAVE_IMG']].clamp(0, 1).permute(0, 2, 3, 1).cpu().numpy() * 255).astype(np.uint8)
@@ -672,7 +725,9 @@ def run_seed(seed):
                                     **extra)
             res[f'{kind}/{cond}'] = r
             log(f'  {kind:4s} {cond:13s} acc {acc:.3f} | WIN maxlogit {r["maxlogit"]["win"]:.3f} knn {r["knn"]["win"]:.3f} '
-                f'L1 {r["L1"]["win"]:.3f} ml+L1 {r["maxlogit+L1"]["win"]:.3f} | oracle ml+L1 {r["maxlogit+L1|oracle"]["win"]:.3f}')
+                f'L1 {r["L1"]["win"]:.3f} ml+L1 {r["maxlogit+L1"]["win"]:.3f} | '
+                f'patch {r[f"patch{pk}"]["win"]:.3f} ml+patch {r[f"maxlogit+patch{pk}"]["win"]:.3f} '
+                f'ml+patch+ORI {r[f"maxlogit+patch{pk}+ORIENT"]["win"]:.3f}')
             if CFG['FIGURE'] and seed == CFG['SEEDS'][0] and cond in ('inT3', 'twemoji') and kind == 'far':
                 figure(x, cls, known, S, unk_m, obj, f'example_{kind}_{cond}.png')
     return res
@@ -837,6 +892,18 @@ for kind in ('far', 'near'):
     P(f'{"condition":14s} ' + ' '.join(f'{c:>16s}' for c in cols3))
     for cond in CFG['CONDITIONS']:
         P(f'{cond:14s} ' + ' '.join(f'{ms(f"{kind}/{cond}", c, "win"):>16s}' for c in cols3))
+    pk = CFG['PATCH_MAIN']
+    P(f'\n--- patch model ({kind}), WIN: is the leftover worth adding to max logit + patch model? ---')
+    cols4 = ['maxlogit', 'knn', f'patch{pk}', f'patchA{pk}', 'maxlogit+knn', f'maxlogit+patch{pk}', f'maxlogit+patch{pk}+L1',
+             f'maxlogit+patch{pk}+ORIENT', f'maxlogit+patchA{pk}', f'maxlogit+patchA{pk}+ORIENT']
+    P(f'{"condition":14s} ' + ' '.join(f'{c:>20s}' for c in cols4))
+    for cond in CFG['CONDITIONS']:
+        P(f'{cond:14s} ' + ' '.join(f'{ms(f"{kind}/{cond}", c, "win"):>20s}' for c in cols4))
+    P(f'--- patch capacity sweep ({kind}), WIN of the patch model alone (synthetic / augmented) ---')
+    P(f'{"condition":14s} ' + ' '.join(f'{"k=" + str(k):>14s}' for k in CFG['PATCH_K']))
+    for cond in CFG['CONDITIONS']:
+        P(f'{cond:14s} ' + ' '.join(f'{ms(f"{kind}/{cond}", f"patch{k}", "win")[:5]}/{ms(f"{kind}/{cond}", f"patchA{k}", "win")[:5]:>8s}'
+                                    for k in CFG['PATCH_K']))
     P(f'\n--- family sweep, WIN of L1 ({kind}); family {CFG["MAIN_FAMILY"]} is the main one ---')
     P(f'{"condition":14s} ' + ' '.join(f'{"fam" + str(f):>14s}' for f in CFG['FAMILIES']))
     for cond in CFG['SWEEP_CONDITIONS']:

@@ -52,3 +52,14 @@ folder skips finished seeds.
 `L1`, `LCN`, `ORIENT` are leftovers after fitting T. `|top3`: minimum leftover over the classifier's top 3
 candidates per hole. `|oracle`: rendered with the true labels of known objects (ceiling). `|famK`: T family K
 (0 none, 1 colour, 2 + lighting and blur, 3 + affine). `a+b`: sum of standardised scores.
+
+## Patch-model baseline (added 2026-12-26, before its results were seen)
+
+The knitting handover found that a low-capacity PCA patch model, with no predictor and no renderer, matched or beat
+the leftover there, and asked for it in any paper. Here it is PCA of each cell's 16x16 window of LCN-normalised
+luminance, fitted on 400 training boards as rendered (`patch<k>`) or with the classifier's training augmentation
+applied (`patchA<k>`), scored by reconstruction error, for k in 2, 4, 8, 16, 32 (main: k = 8).
+
+**Bar, fixed before running:** the leftover is worth adding if max logit + patch model (k = 8) + leftover beats
+max logit + patch model (k = 8) by at least 0.02 WIN, for L1 (the pre-registered distance) and ORIENT. Also reported:
+the best combination without the leftover in each condition (max logit, kNN, max logit + kNN, max logit + patch).

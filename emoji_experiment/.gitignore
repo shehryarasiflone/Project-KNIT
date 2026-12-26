@@ -18,3 +18,5 @@ emoji_runs/quick/
 emoji_runs/preview/
 emoji_runs/queue.sh
 emoji_runs/main.stdout
+# the report is kept out of the repo
+paper/

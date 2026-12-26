@@ -27,7 +27,7 @@ print('code', code, '| pool', pool, flush=True)
 data = os.path.dirname(os.path.dirname(pool))
 cfg_dir = os.path.join(os.path.dirname(code), 'configs')
 
-RUNS = ['beyond', 'main', 'style_nt', 'style_no']      # v3 (scores, checkpoints, board alarm); earlier: strong_aug, no_jitter, lab, beyond_mild, beyond_narrow
+RUNS = os.environ.get('EMOJI_RUNS', '').split(',') if os.environ.get('EMOJI_RUNS') else ['beyond', 'main']      # v4: patch-model baseline; earlier: strong_aug, no_jitter, lab, beyond_mild, beyond_narrow, style_nt, style_no
 os.makedirs(os.path.join(W, 'runs'), exist_ok=True)
 for name in ['quick'] + RUNS:
     cfg = json.load(open(os.path.join(cfg_dir, 'main.json' if name == 'quick' else name + '.json')))
