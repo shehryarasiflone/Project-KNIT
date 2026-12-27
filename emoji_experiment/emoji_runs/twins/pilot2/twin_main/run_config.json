@@ -1,0 +1,92 @@
+{
+ "twin": {
+  "BASE": "main.json",
+  "SEEDS": [
+   0
+  ],
+  "KINDS": [
+   "far",
+   "near"
+  ],
+  "CONDITIONS": [
+   "clean",
+   "inT3",
+   "inT5",
+   "outT3"
+  ],
+  "M": 99,
+  "BANK": 2000,
+  "ALPHA": 0.05,
+  "N_RANDOM": 2000,
+  "FIT": "sharp",
+  "LEFTOVER_M": 0,
+  "THREADS": 4
+ },
+ "board": {
+  "DATA": "/tmp/src/emoji_twins/emoji_data",
+  "SEEDS": [],
+  "SPLIT": "random",
+  "N_KNOWN_SUBS": 10,
+  "SUB_CAP": 8,
+  "NEAR_FRAC": 0.25,
+  "N_FAR": 20,
+  "MIN_SUB": 5,
+  "GRID": 6,
+  "CELL": 32,
+  "SPRITE": 24,
+  "JITTER_PX": 2,
+  "JITTER_SCALE": 0.08,
+  "EMPTY_P": 0.25,
+  "N_TRAIN": 2000,
+  "N_VAL": 200,
+  "N_TEST": 200,
+  "POS_FRAC": 0.5,
+  "UNK_MIN": 2,
+  "UNK_MAX": 4,
+  "EPOCHS": 4,
+  "BATCH_BOARDS": 16,
+  "LR": 0.002,
+  "WIDTH": 16,
+  "TRAIN_AUG": 0.25,
+  "FAMILIES": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "MAIN_FAMILY": 3,
+  "FIT_STEPS": 60,
+  "FIT_DOWN": 2,
+  "FIT_BOUND": 1.2,
+  "CONDITIONS": [
+   "clean",
+   "inT1",
+   "inT3",
+   "inT5",
+   "outT3",
+   "noto3d",
+   "twemoji",
+   "openmoji",
+   "twemoji+inT3"
+  ],
+  "SWEEP_CONDITIONS": [
+   "inT3",
+   "outT3",
+   "twemoji"
+  ],
+  "TOPK": 3,
+  "KNN_K": 50,
+  "KNN_REF": 20000,
+  "TRAIN_STYLES": [
+   "noto"
+  ],
+  "SAVE_SCORES": false,
+  "N_SAVE_IMG": 24,
+  "FIGURE": false,
+  "QUICK": false,
+  "THREADS": 4
+ },
+ "torch": "2.11.0+cu130",
+ "device": "cuda",
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]"
+}

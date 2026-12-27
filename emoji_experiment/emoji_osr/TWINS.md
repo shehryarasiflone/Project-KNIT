@@ -57,5 +57,25 @@ Mean score of the twins minus twins with the true T (64 boards that are not in t
 | old fit | -0.32 | -0.40 | -0.42 |
 | new fit | -0.02 | +0.02 | -0.03 |
 
-The success bar is unchanged. `python kaggle_twins.py pilot2` repeats the pilot; its result is not known yet.
+The success bar is unchanged. `python kaggle_twins.py pilot2` repeats the pilot (result below).
 `board_osr.py` is not changed, so its own leftover scores still use the unfitted blur.
+
+## Second pilot (seed 0, repaired fit, 27 Dec 2026): bar still not met
+
+Max logit, predicted-object cells, far unknowns, same boards as the first pilot.
+
+| | main inT3 | beyond inT7 | bar |
+|---|---|---|---|
+| false alarms, twins | 0.056 | 0.037 | mean 0.02-0.08: met (0.047) |
+| missed boards, random T -> twins | 0.892 -> 0.742 | 0.914 -> 0.720 | 0.20 lower: **failed** (0.151 and 0.194) |
+| missed boards, twins with the true T | 0.742 | 0.710 | ceiling |
+| board AUROC, random T -> twins | 0.626 -> 0.710 | 0.690 -> 0.747 | higher: met on this seed |
+
+- The fitted T now does as well as the true T, so a better fit cannot reach the bar. What limits the result is the score.
+- Clean boards: 4% false alarms (were 24-32%).
+- `outT3` is not fixed: 96-100% false alarms. On `beyond`, random T also alarms on every board there.
+- The classifier is retrained in each run and GPU training is not exactly repeatable: random T's own numbers moved by
+  up to 0.04 in false alarms and AUROC, and up to 0.09 in misses at matched false alarms, between the two pilots.
+- Seeds 3, 4 and 5 have not been run.
+
+Files: `emoji_runs/twins/pilot2/`.
