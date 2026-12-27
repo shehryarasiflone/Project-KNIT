@@ -42,3 +42,20 @@ Max logit, predicted-object cells, far unknowns. 107 boards without and 93 with 
 - Seeds 3, 4 and 5 have not been run.
 
 Files: `emoji_runs/twins/pilot/`.
+
+## Repair of the fit (27 Dec 2026)
+
+`fit_T()` in `board_osr.py` never fits the blur: it starts at 0.12 pixels (`main`) or 0.22 (`beyond`), where the
+gradient is exactly zero, and stays there even when the true blur is 2 pixels. The twins were therefore too sharp and
+too unsuspicious. `fit_T_sharp()` in `twin_calib.py` sets the blur by matching the board's sharpness, clips the render
+to [0,1] during the fit, and drops an affine smaller than the sprite jitter (the clean-board problem above).
+
+Mean score of the twins minus twins with the true T (64 boards that are not in the pilot, seed 0 classifier):
+
+| | clean | main inT3 | beyond inT7 |
+|---|---|---|---|
+| old fit | -0.32 | -0.40 | -0.42 |
+| new fit | -0.02 | +0.02 | -0.03 |
+
+The success bar is unchanged. `python kaggle_twins.py pilot2` repeats the pilot; its result is not known yet.
+`board_osr.py` is not changed, so its own leftover scores still use the unfitted blur.

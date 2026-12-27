@@ -3,7 +3,7 @@
 Question: "does this board hold an unknown object?" A fixed threshold fails under shift because each board's
 lighting, blur and warp move all of its scores together. Here every test board gets its own null distribution:
 
-    1. predict the board and fit the allowed changes T to it (exactly as board_osr.py does)
+    1. predict the board and fit the allowed changes T to it (fit_T_sharp: board_osr.py's own fit never moves the blur)
     2. draw M random boards that hold only KNOWN objects ("twins") and apply the fitted T to each of them
     3. score the twins with the same classifier; the board statistic is its most suspicious cell
     4. p = (1 + number of twins at least as suspicious as the test board) / (M + 1);  alarm if p <= ALPHA
@@ -26,7 +26,8 @@ Cells that count: 'pred' = cells the classifier calls non-empty (usable in pract
 Success bar, fixed before running (max logit, 'pred' cells, far unknowns; main/inT3 and beyond/inT7):
     a) twin_fit false alarms within 2 to 8% on average   b) misses at least 0.20 below random_T
     c) twin_fit beats random_T on board AUROC on every seed
-Pilot on seed 0. The test proper uses new seeds (3, 4, 5) with nothing changed.
+Pilot on seed 0 (first pilot: FIT='board', missed the bar; FIT='sharp' was tuned on other boards of seed 0's
+classifier). The test proper uses new seeds (3, 4, 5) with nothing changed.
 
     python twin_calib.py --config configs/twin_main.json --seeds 0 --out ../emoji_runs/twins/main
     python twin_calib.py --config configs/twin_main.json --out ../emoji_runs/twins/quick --quick      # smoke test
@@ -42,6 +43,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,6 +56,7 @@ TW = dict(
     BANK=2000,                    # known-only boards the twins are drawn from
     ALPHA=0.05,
     N_RANDOM=2000,                # random_T twins (one shared null distribution)
+    FIT='sharp',                  # how T is fitted: 'sharp' = fit_T_sharp() below, 'board' = fit_T() of board_osr.py
     LEFTOVER_M=0,                 # >0: also calibrate ORIENT and max logit + ORIENT, refitting T on this many twins
     THREADS=4,
 )
@@ -81,6 +84,7 @@ if args.quick:
               LEFTOVER_M=min(TW['LEFTOVER_M'], 19))
 for m in [TW['M']] + ([TW['LEFTOVER_M']] if TW['LEFTOVER_M'] else []):
     assert TW['ALPHA'] * (m + 1) >= 1 - 1e-9, f'{m} twins are too few: the smallest possible p is above ALPHA'
+assert TW['FIT'] in ('sharp', 'board')
 OUT = os.path.abspath(args.out)
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
@@ -211,12 +215,62 @@ def fast_scores(net, ref, x):
     return {'maxlogit': S['maxlogit'], 'knn': S['knn']}, lo.argmax(-1)
 
 
+SIGMAS = np.concatenate([[0.0], np.geomspace(0.25, B.MAX_SIGMA, 22)])   # blur candidates, full-resolution pixels
+
+
+def warp_px(aff):
+    """Largest movement of a board corner under the affine part, in pixels."""
+    c = torch.tensor([[-1., -1.], [-1., 1.], [1., -1.], [1., 1.]], device=aff.device)
+    dx = aff[:, 0:1] * c[:, 0] + aff[:, 1:2] * c[:, 1] + aff[:, 4:5]
+    dy = aff[:, 2:3] * c[:, 0] + aff[:, 3:4] * c[:, 1] + aff[:, 5:6]
+    return (dx ** 2 + dy ** 2).sqrt().amax(1) * B.H / 2
+
+
+@torch.no_grad()
+def cell_detail(x):
+    """(n, cells): energy of the finest details in each cell. Unlike a pixel difference, it does not depend on
+    where exactly the sprite sits."""
+    return B.pool_cells(((x - B.gblur(x, 1.0, 4)) ** 2).mean(1, keepdim=True)).flatten(1)
+
+
+def fit_T_sharp(r, x):
+    """fit_T() of board_osr.py with three repairs, needed because twins must be as sharp as the real board:
+      * blur: fit_T starts it where its gradient is exactly zero, so it never moves. Here it starts at 1 pixel, and
+        the final value is the one that gives the render the board's own sharpness (median over cells). The pixel
+        loss alone overestimates it, because it blurs the sprites to hide their unknown jitter
+      * the render is clipped to [0,1] during the fit, as every real board is
+      * an affine smaller than the sprite jitter is dropped: applying it only softens the image"""
+    rs, xs = F.avg_pool2d(r, CFG['FIT_DOWN']), F.avg_pool2d(x, CFG['FIT_DOWN'])
+    n, q = len(r), 1.0 / B.MAX_SIGMA
+    p = dict(lg=torch.log(xs.std((2, 3)) / (rs.std((2, 3)) + 1e-4) + 1e-4), light=torch.zeros(n, 5, device=DEV),
+             sigma=torch.full((n,), float(np.log(q / (1 - q))), device=DEV), aff=torch.zeros(n, 6, device=DEV))
+    p['off'] = xs.mean((2, 3)) - 0.5 - p['lg'].exp() * (rs.mean((2, 3)) - 0.5)
+    for v in p.values():
+        v.requires_grad_(True)
+    opt = torch.optim.Adam(list(p.values()), lr=0.05)
+    for it in range(CFG['FIT_STEPS']):
+        c = B.leftover_l1(B.T_natural(B.nat_from_raw(p), rs, FAM).clamp(0, 1), xs, 2.0 if it < CFG['FIT_STEPS'] // 2 else 1.0)
+        scale = (c.flatten(1).median(1).values.detach() * 3 + 1e-4)[:, None, None]
+        loss = (scale ** 2 * (c / scale) ** 2 / (1 + (c / scale) ** 2)).mean((1, 2)).sum()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    nat = {k: v.detach() for k, v in B.nat_from_raw(p).items()}
+    with torch.no_grad():
+        nat['aff'] = torch.where(warp_px(nat['aff'])[:, None] < CFG['JITTER_PX'], torch.zeros_like(nat['aff']), nat['aff'])
+        goal = cell_detail(x)
+        gap = torch.stack([torch.log((cell_detail(apply_T({**nat, 'sigma': torch.full((n,), float(s), device=DEV)}, r, B.R_FIT))
+                                      + 1e-6) / (goal + 1e-6)).median(1).values for s in SIGMAS])
+        nat['sigma'] = torch.tensor(SIGMAS, dtype=torch.float32, device=DEV)[gap.abs().argmin(0)]
+    return nat
+
+
 def fit_board(x, cls, known, bs=32):
     """T fitted to each board on its predicted render; also the ORIENT leftover."""
     nats, ori = [], []
     for i in range(0, len(x), bs):
         r = B.to_t(np.stack([B.render_board(B.grid_to_prog(g, known), 'noto') for g in cls[i:i + bs]]))
-        nat = B.fit_T(r, x[i:i + bs], FAM, CFG['FIT_STEPS'])
+        nat = fit_T_sharp(r, x[i:i + bs]) if TW['FIT'] == 'sharp' else B.fit_T(r, x[i:i + bs], FAM, CFG['FIT_STEPS'])
         nats.append(nat)
         with torch.no_grad():
             ori.append(B.distances(B.T_natural(nat, r, FAM), x[i:i + bs])['ORIENT'].cpu().numpy())
