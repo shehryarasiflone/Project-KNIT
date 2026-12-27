@@ -51,6 +51,8 @@ CFG = dict(
     EPOCHS=4, BATCH_BOARDS=16, LR=2e-3, WIDTH=16, TRAIN_AUG=0.25,   # TRAIN_AUG = severity of allowed changes used as augmentation
     FAMILIES=[0, 1, 2, 3], MAIN_FAMILY=3, FIT_STEPS=60, FIT_DOWN=2,
     FIT_BOUND=1.2,                # limit on fitted lighting/warp (in units of the severity-5 range); blur scales with it
+    FIT_BLUR_START=1.0,           # blur the fit starts from, in full-resolution pixels. Runs before 28 Dec 2026 started at
+                                  # 0.12 (FIT_BOUND 1.2) or 0.22 (2.2), where the gradient is zero: the blur never moved
     CONDITIONS=['clean', 'inT1', 'inT3', 'inT5', 'outT3', 'noto3d', 'twemoji', 'openmoji', 'twemoji+inT3'],
     SWEEP_CONDITIONS=['inT3', 'outT3', 'twemoji'],
     TOPK=3, KNN_K=50, KNN_REF=20000, ORACLE=True,   # ORACLE: also score renders of the true classes (diagnostic)
@@ -491,7 +493,8 @@ def fit_T(r, x, fam, steps):
         r, x = F.avg_pool2d(r, CFG['FIT_DOWN']), F.avg_pool2d(x, CFG['FIT_DOWN'])
     B = len(r)
     z = lambda *sh: torch.zeros(*sh, device=DEV)
-    p = dict(lg=z(B, 3), off=z(B, 3), light=z(B, 5), sigma=torch.full((B,), -3.0, device=DEV), aff=z(B, 6))
+    q = CFG['FIT_BLUR_START'] / MAX_SIGMA                             # inverse of nat_from_raw()'s sigmoid
+    p = dict(lg=z(B, 3), off=z(B, 3), light=z(B, 5), sigma=torch.full((B,), math.log(q / (1 - q)), device=DEV), aff=z(B, 6))
     if fam == 0:
         return nat_from_raw(p)
     with torch.no_grad():                                             # moment-matched colour start
@@ -793,6 +796,7 @@ if args.photos:
     ck = torch.load(os.path.join(args.ckpt, 'ckpt_seed0.pt'), map_location=DEV, weights_only=False)
     for k in ('FIT_BOUND', 'WIDTH', 'TRAIN_STYLES', 'SPLIT'):
         assert ck['cfg'][k] == CFG[k], f'--config must match the checkpoint run: {k} {ck["cfg"][k]} vs {CFG[k]}'
+    assert ck['cfg'].get('FIT_BLUR_START') == CFG['FIT_BLUR_START'], 'checkpoint made before the blur fix: its ZS do not match'
     known = ck['known']
     assert list(known) == list(make_split(0)[0])
     net = CellNet(ck['n_cls']).to(DEV)
