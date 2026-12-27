@@ -95,3 +95,34 @@ point 2 (misses 20 points lower) to fail. Seeds 3, 4 and 5 are run once with thi
 **Known limits.** The check only sees the background: other drawing styles leave it unchanged, so it would not flag them.
 The simulated background is exact, so the check is very sensitive and would probably flag most real photos. A flagged
 board is not solved, only declared unreliable.
+
+## Test result (seeds 3, 4, 5, run once on 27 Dec 2026): bar not met, two of three points
+
+Code frozen at commit `9be4739`. Max logit, predicted-object cells, far unknowns, mean of three seeds, 200 boards per seed.
+
+| | main inT3 | beyond inT7 | bar |
+|---|---|---|---|
+| false alarms, twins | 0.047 | 0.050 | mean 0.02-0.08: **met** (0.048) |
+| missed boards, random T -> twins | 0.806 -> 0.598 | 0.857 -> 0.683 | 0.20 lower: **failed** (0.208 and 0.174, mean 0.191) |
+| missed boards, twins with the true T | 0.608 | 0.670 | ceiling |
+| board AUROC, random T -> twins | 0.782 -> 0.803 | 0.713 -> 0.765 | higher on every seed: **met** |
+| missed boards with both at 5% false alarms (uses labels) | 0.743 -> 0.581 | 0.870 -> 0.659 | not part of the bar |
+
+Per seed (3, 4, 5):
+
+| | main inT3 | beyond inT7 |
+|---|---|---|
+| drop in missed boards | 0.236, 0.204, 0.185 | 0.160, 0.133, 0.228 |
+| gain in board AUROC | 0.014, 0.004, 0.044 | 0.039, 0.079, 0.037 |
+
+- Misses fall on every seed in both setups, without extra false alarms, but most boards with unknowns are still missed.
+- The AUROC gain on `main` is small, and close to zero on seed 4.
+- The fitted T does as well as the true T, as in the second pilot: the score is the limit, not the fit.
+- The strongest shifts gain little: misses 0.92 -> 0.87 on `main` inT5 and 0.90 -> 0.87 on `beyond` inT9.
+- `outT3` is not solved: without the check, twins alarm on 97-100% of the boards without unknowns.
+
+**Background check: both targets met.** Flagged on average over clean and `inT` conditions: 2.9% (target at most 5%).
+Flagged on `outT3`: 100% (target at least 90%). The average hides the strongest shifts: 12% (far) and 9% (near) on
+`beyond` inT9, 6.5% and 4.7% on `main` inT5. A flagged board raises no alarm, so no unknowns are caught on `outT3`.
+
+Files: `emoji_runs/twins/test/`.
