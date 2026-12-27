@@ -23,6 +23,11 @@ Thresholds compared (all on the same boards, classifier and scores)
 Cells that count: 'pred' = cells the classifier calls non-empty (usable in practice, PRIMARY);
 'obj' = cells that truly hold an object (the convention of board_osr.py, for comparison with its tables).
 
+Background check: "can T model this board's conditions at all?" Where four cells meet, a board shows plain background
+whatever objects it holds, so what is left there after fitting T is not caused by an object, known or unknown. Boards
+with more left than 99% of simulated known-only boards (random T, severity from 0 to the fit limit) are FLAGGED as
+"do not trust the alarm". It never changes the numbers of the methods above; it is reported in its own table.
+
 Success bar, fixed before running (max logit, 'pred' cells, far unknowns; main/inT3 and beyond/inT7):
     a) twin_fit false alarms within 2 to 8% on average   b) misses at least 0.20 below random_T
     c) twin_fit beats random_T on board AUROC on every seed
@@ -57,6 +62,8 @@ TW = dict(
     ALPHA=0.05,
     N_RANDOM=2000,                # random_T twins (one shared null distribution)
     FIT='sharp',                  # how T is fitted: 'sharp' = fit_T_sharp() below, 'board' = fit_T() of board_osr.py
+    N_CHECK=400,                  # known-only boards with random T that set the limit of the background check
+    ALPHA_CHECK=0.01,             # share of those boards it may flag
     LEFTOVER_M=0,                 # >0: also calibrate ORIENT and max logit + ORIENT, refitting T on this many twins
     THREADS=4,
 )
@@ -80,7 +87,7 @@ if args.seeds:
 if args.conditions:
     TW['CONDITIONS'] = args.conditions.split(',')
 if args.quick:
-    TW.update(M=19, BANK=60, N_RANDOM=60, SEEDS=TW['SEEDS'][:1], KINDS=TW['KINDS'][:1],
+    TW.update(M=19, BANK=60, N_RANDOM=60, N_CHECK=24, SEEDS=TW['SEEDS'][:1], KINDS=TW['KINDS'][:1],
               LEFTOVER_M=min(TW['LEFTOVER_M'], 19))
 for m in [TW['M']] + ([TW['LEFTOVER_M']] if TW['LEFTOVER_M'] else []):
     assert TW['ALPHA'] * (m + 1) >= 1 - 1e-9, f'{m} twins are too few: the smallest possible p is above ALPHA'
@@ -277,6 +284,46 @@ def fit_board(x, cls, known, bs=32):
     return {k: torch.cat([n[k] for n in nats]) for k in nats[0]}, np.concatenate(ori)
 
 
+def corner_labels():
+    """(1,1,H,H): 1..K on the 4x4 pixels around each inner point where four cells meet, 0 elsewhere."""
+    lab = torch.zeros(1, 1, B.H, B.H, device=DEV)
+    for i in range(1, B.G):
+        for j in range(1, B.G):
+            lab[0, 0, i * B.C - 2:i * B.C + 2, j * B.C - 2:j * B.C + 2] = (i - 1) * (B.G - 1) + j
+    return lab
+
+
+@torch.no_grad()
+def background_misfit(x, cls, known, nat, bs=64):
+    """(n,): RMS luminance error left at the corner points after fitting T, in units of the board's own contrast."""
+    lab, K, out = corner_labels(), (B.G - 1) ** 2, []
+    for i in range(0, len(x), bs):
+        xb, nb = x[i:i + bs], slice_nat(nat, i, i + bs)
+        r = B.to_t(np.stack([B.render_board(B.grid_to_prog(g, known), 'noto') for g in cls[i:i + bs]]))
+        d = B.lum(xb - apply_T(nb, r, B.R_FIT)).flatten(1) / nb['lg'].exp().mean(1, keepdim=True)
+        a = nb['aff']                                                # the corner points move with the fitted warp
+        theta = torch.stack([torch.stack([1 + a[:, 0], a[:, 1], a[:, 4]], 1),
+                             torch.stack([a[:, 2], 1 + a[:, 3], a[:, 5]], 1)], 1)
+        L = F.grid_sample(lab.expand(len(xb), 1, B.H, B.H), F.affine_grid(theta, (len(xb), 1, B.H, B.H), align_corners=False),
+                          mode='nearest', align_corners=False).long().flatten(1)
+        total = lambda v: torch.zeros(len(xb), K + 1, device=DEV).scatter_add(1, L, v)[:, 1:]
+        out.append((total(d * d) / total(torch.ones_like(d)).clamp(min=1)).sqrt().mean(1).cpu().numpy())
+    return np.concatenate(out)
+
+
+def check_limit(net, ref, known, seed):
+    """Largest misfit accepted by the background check. Uses no test board and is not told the test severity."""
+    n, rng = TW['N_CHECK'], np.random.default_rng(seed + 9401)
+    cp, _ = B.make_programs(np.random.default_rng(seed + 9400), n, known, None, 0)
+    x = B.to_t(B.render_many(cp, 'noto', rng))
+    top = CFG['FIT_BOUND'] / 1.1
+    sev = torch.tensor(rng.uniform(0, top, n), dtype=torch.float32, device=DEV)
+    nat = {k: v * (sev if v.dim() == 1 else sev[:, None]) for k, v in B.sample_nat(n, 1.0, rng).items()}
+    x = torch.cat([apply_T(slice_nat(nat, i, i + 64), x[i:i + 64], B.shift_r(top)) for i in range(0, n, 64)])
+    cls = np.concatenate([fast_scores(net, ref, x[i:i + 64])[1] for i in range(0, n, 64)])
+    return float(np.quantile(background_misfit(x, cls, known, fit_board(x, cls, known)[0]), 1 - TW['ALPHA_CHECK']))
+
+
 def board_max(s, mask):
     """(...,G,G) -> (...): most suspicious counted cell. A board on which no cell counts (the classifier sees only
     empty holes) gets its LEAST suspicious cell: nothing on it looks like an object, so it should not alarm."""
@@ -362,6 +409,8 @@ def run_seed(seed):
         zs = {k: (Sva[k][ov].mean(), Sva[k][ov].std() + 1e-8) for k in ('maxlogit', 'ORIENT')}
         combo = lambda S: sum((S[k] - zs[k][0]) / zs[k][1] for k in ('maxlogit', 'ORIENT'))
         Sva['maxlogit+ORIENT'] = combo(Sva)
+    limit = check_limit(net, ref, known, seed)
+    log(f'seed {seed}: background check flags a board above {limit:.4f}')
     res = {}
     for cond in TW['CONDITIONS']:
         sev = B.SEV[int(cond[3:])] if cond.startswith('inT') else None
@@ -392,6 +441,10 @@ def run_seed(seed):
                 twins['twin_true'] = twin_scores(net, ref, bank_x, nat_true, B.shift_r(sev), pick)
             r = {'_acc': acc, '_n_pos': int(pos.sum()), '_n_neg': int((~pos).sum()),
                  '_unknown_called_empty': float((cls[um] == 0).mean())}
+            misfit = background_misfit(x, cls, known, nat_fit)
+            flag = misfit > limit
+            r['_check'] = dict(limit=limit, median=float(np.median(misfit)), flag_neg=float(flag[~pos].mean()),
+                               flag_pos=float(flag[pos].mean()))
             if nat_true is not None:                                 # how close the fitted T is to the true one
                 r['_T_error'] = {k: float((nat_fit[k] - nat_true[k]).abs().mean()) for k in nat_true}
             for cells in ('pred', 'obj'):
@@ -409,6 +462,10 @@ def run_seed(seed):
                     for name, (St, Ct) in twins.items():
                         mt = (Ct > 0) if cells == 'pred' else bp[pick] >= 0
                         out[name] = twin_result(obs, St[k], mt, pos)
+                        if name == 'twin_fit':                       # what is left when flagged boards raise no alarm
+                            al = p_values(obs, board_max(St[k], mt)) <= A
+                            r['_check'][f'{cells}/{k}'] = dict(false_alarm=float((al & ~flag)[~pos].mean()),
+                                                               caught=float((al & ~flag)[pos].mean()))
                     r[f'{cells}/{k}'] = out
             if TW['LEFTOVER_M']:
                 M2 = TW['LEFTOVER_M']
@@ -482,6 +539,15 @@ for kind in TW['KINDS']:
                 else:
                     row += ' ' + f'{"-":>18s}'
             lines.append(row)
+lines.append(f'\n=== background check on twin_fit | pred/maxlogit | seeds {used} ===\n'
+             'flagged = "conditions cannot be modelled, do not trust the alarm"; a flagged board raises no alarm')
+lines.append(f'{"kind":5s} {"condition":10s} {"flagged, no unknown":>20s} {"flagged, unknown":>17s} {"false alarms left":>18s} {"caught":>7s}')
+for kind in TW['KINDS']:
+    for cond in TW['CONDITIONS']:
+        ck = [ALL[s][f'{kind}/{cond}']['_check'] for s in used]
+        v = [np.mean([c[q] for c in ck]) for q in ('flag_neg', 'flag_pos')]
+        v += [np.mean([c['pred/maxlogit'][q] for c in ck]) for q in ('false_alarm', 'caught')]
+        lines.append(f'{kind:5s} {cond:10s} {v[0]:20.2f} {v[1]:17.2f} {v[2]:18.2f} {v[3]:7.2f}')
 txt = '\n'.join(lines)
 open(os.path.join(OUT, 'summary.txt'), 'w', encoding='utf-8').write(txt)
 log(txt)

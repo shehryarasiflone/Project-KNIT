@@ -79,3 +79,19 @@ Max logit, predicted-object cells, far unknowns, same boards as the first pilot.
 - Seeds 3, 4 and 5 have not been run.
 
 Files: `emoji_runs/twins/pilot2/`.
+
+## Background check and frozen test (written before the test ran, 27 Dec 2026)
+
+Where four cells meet, a board shows plain background whatever objects it holds. If much is left there after fitting T,
+the conditions cannot be modelled and the board is flagged: "do not trust the alarm". The limit is the 99th percentile
+over 400 simulated known-only boards with random T. The check was developed with the seed 0 classifiers on boards that
+are not in the pilots. `outT3` is the shift it was developed for, so it is not evidence about other unmodelled shifts.
+
+**Targets for the check:** at most 5% of boards flagged on average over clean and `inT` conditions, at least 90% on `outT3`.
+
+The three points of the success bar are unchanged and are judged **without** the check. After the second pilot we expect
+point 2 (misses 20 points lower) to fail. Seeds 3, 4 and 5 are run once with this code, and reported whatever they show.
+
+**Known limits.** The check only sees the background: other drawing styles leave it unchanged, so it would not flag them.
+The simulated background is exact, so the check is very sensitive and would probably flag most real photos. A flagged
+board is not solved, only declared unreliable.
