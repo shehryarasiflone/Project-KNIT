@@ -141,10 +141,6 @@ score adds to the baselines under corruption.
   (about 0.01 in our metrics); `DETERMINISTIC=true` reduces this at some speed cost.
 * Results from before the design-level split (the earliest runs) contained a data leak and are not used.
 
-## Next directions
-
-1. CIFAR-100 under corruptions (CIFAR-100-C) with a VQ-VAE as the renderer and a class-conditional prior.
-2. A larger localisation task (for example segmentation) using the same score and pipeline.
 
 New experiments should start as a new config file, or as a new module next to `src/knit_osr.py`; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
