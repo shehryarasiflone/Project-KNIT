@@ -63,3 +63,16 @@ applied (`patchA<k>`), scored by reconstruction error, for k in 2, 4, 8, 16, 32 
 **Bar, fixed before running:** the leftover is worth adding if max logit + patch model (k = 8) + leftover beats
 max logit + patch model (k = 8) by at least 0.02 WIN, for L1 (the pre-registered distance) and ORIENT. Also reported:
 the best combination without the leftover in each condition (max logit, kNN, max logit + kNN, max logit + patch).
+
+## Blur fix (28 Dec 2026)
+
+Until this date `fit_T()` never fitted the blur: it started at 0.12 pixels (0.22 with `FIT_BOUND` 2.2), where the gradient
+is zero, and stayed there. It now starts at 1 pixel (`FIT_BLUR_START`); nothing else in the fit changed. `blur_check.py`
+compares the fitted blur with the true one on boards of known objects, and `kaggle_blurfix.py` repeats all nine
+configurations. Results in `kaggle/` to `kaggle4/` and `photo_scores*/` were made before the fix. Max logit, kNN and the
+patch model do not use the fit, so they should come out as before. The photos need re-scoring with the new checkpoints.
+
+Results after the fix: `../emoji_runs/blurfix/runs/` (seeds 0-2, one T4 session per half; `blur_check.json` is the blur
+check). Fitted against true blur: correlation 0.94 at severity 5 (`main`), 0.81 at severity 9 (`beyond`). On boards without
+blur the fit still settles near 0.7 pixels. Far unknowns, WIN gain of max logit + ORIENT over max logit, before and after:
+`main` inT3 0.035 / 0.037, inT5 0.070 / 0.072; `beyond` inT5 0.016 / 0.017, inT7 0.040 / 0.047, inT9 0.056 / 0.071.

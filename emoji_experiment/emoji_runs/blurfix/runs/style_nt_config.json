@@ -1,0 +1,1 @@
+{"TRAIN_STYLES": ["noto", "twemoji"], "TRAIN_AUG": 1.0, "CONDITIONS": ["clean", "inT3", "inT5", "outT3", "noto3d", "twemoji", "openmoji", "twemoji+inT3"], "SWEEP_CONDITIONS": [], "DATA": "/tmp/src/emoji_data"}
