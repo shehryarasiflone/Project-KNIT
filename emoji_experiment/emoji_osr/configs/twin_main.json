@@ -1,0 +1,1 @@
+{"BASE": "main.json", "CONDITIONS": ["clean", "inT3", "inT5", "outT3"]}

@@ -1,0 +1,108 @@
+[     0s] device cuda | base beyond.json | seeds [3, 4, 5] | conditions ['inT5', 'inT7', 'inT9', 'outT3'] | 99 twins per board
+[    47s] seed 3: classifier trained, 57 known, 20 near, 20 far
+[    65s] seed 3: background check flags a board above 0.0101
+[   149s]   seed 3 far  inT5   acc 0.999 | false alarm / miss: clean_val 0.64/0.00  same_shift 0.05/0.12  random_T 0.10/0.11  selfnorm 0.05/0.35  twin_fit 0.07/0.07  twin_true 0.07/0.08 | 81s
+[   230s]   seed 3 near inT5   acc 0.999 | false alarm / miss: clean_val 0.60/0.00  same_shift 0.06/0.12  random_T 0.04/0.18  selfnorm 0.03/0.43  twin_fit 0.07/0.13  twin_true 0.08/0.12 | 81s
+[   314s]   seed 3 far  inT7   acc 0.941 | false alarm / miss: clean_val 0.99/0.00  same_shift 0.05/0.91  random_T 0.06/0.90  selfnorm 0.07/0.92  twin_fit 0.05/0.74  twin_true 0.05/0.72 | 81s
+[   395s]   seed 3 near inT7   acc 0.952 | false alarm / miss: clean_val 0.99/0.00  same_shift 0.06/0.90  random_T 0.02/0.96  selfnorm 0.04/0.95  twin_fit 0.03/0.77  twin_true 0.03/0.77 | 81s
+[   480s]   seed 3 far  inT9   acc 0.697 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.05/0.91  random_T 0.05/0.91  selfnorm 0.05/0.97  twin_fit 0.06/0.89  twin_true 0.06/0.92 | 81s
+[   561s]   seed 3 near inT9   acc 0.712 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.97  random_T 0.12/0.91  selfnorm 0.04/0.97  twin_fit 0.09/0.89  twin_true 0.08/0.91 | 81s
+[   608s]   seed 3 far  outT3  acc 0.895 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.05/0.78  random_T 1.00/0.00  selfnorm 0.00/1.00  twin_fit 1.00/0.00 | 44s
+[   652s]   seed 3 near outT3  acc 0.887 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.79  random_T 1.00/0.00  selfnorm 0.00/0.99  twin_fit 1.00/0.00 | 44s
+[   697s] seed 4: classifier trained, 58 known, 20 near, 20 far
+[   715s] seed 4: background check flags a board above 0.0111
+[   799s]   seed 4 far  inT5   acc 0.998 | false alarm / miss: clean_val 0.70/0.00  same_shift 0.06/0.05  random_T 0.07/0.04  selfnorm 0.05/0.38  twin_fit 0.07/0.07  twin_true 0.05/0.06 | 81s
+[   880s]   seed 4 near inT5   acc 0.999 | false alarm / miss: clean_val 0.68/0.00  same_shift 0.05/0.31  random_T 0.07/0.21  selfnorm 0.05/0.47  twin_fit 0.08/0.13  twin_true 0.08/0.12 | 81s
+[   964s]   seed 4 far  inT7   acc 0.929 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.87  random_T 0.08/0.83  selfnorm 0.03/0.88  twin_fit 0.05/0.69  twin_true 0.04/0.68 | 80s
+[  1045s]   seed 4 near inT7   acc 0.937 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.05/0.85  random_T 0.05/0.84  selfnorm 0.03/0.92  twin_fit 0.06/0.69  twin_true 0.05/0.71 | 81s
+[  1129s]   seed 4 far  inT9   acc 0.668 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.95  random_T 0.07/0.94  selfnorm 0.09/0.97  twin_fit 0.05/0.93  twin_true 0.06/0.91 | 81s
+[  1210s]   seed 4 near inT9   acc 0.683 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.05/0.88  random_T 0.05/0.92  selfnorm 0.07/0.92  twin_fit 0.05/0.89  twin_true 0.06/0.88 | 81s
+[  1258s]   seed 4 far  outT3  acc 0.961 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.17  random_T 1.00/0.00  selfnorm 0.02/0.96  twin_fit 1.00/0.00 | 44s
+[  1302s]   seed 4 near outT3  acc 0.959 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.05/0.44  random_T 1.00/0.00  selfnorm 0.04/0.97  twin_fit 1.00/0.00 | 44s
+[  1346s] seed 5: classifier trained, 57 known, 20 near, 20 far
+[  1364s] seed 5: background check flags a board above 0.0118
+[  1448s]   seed 5 far  inT5   acc 1.000 | false alarm / miss: clean_val 0.81/0.00  same_shift 0.06/0.04  random_T 0.05/0.05  selfnorm 0.07/0.40  twin_fit 0.04/0.05  twin_true 0.04/0.05 | 80s
+[  1529s]   seed 5 near inT5   acc 0.999 | false alarm / miss: clean_val 0.71/0.00  same_shift 0.06/0.10  random_T 0.03/0.18  selfnorm 0.05/0.45  twin_fit 0.05/0.11  twin_true 0.05/0.12 | 81s
+[  1613s]   seed 5 far  inT7   acc 0.948 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.84  random_T 0.05/0.85  selfnorm 0.05/0.96  twin_fit 0.05/0.62  twin_true 0.05/0.61 | 80s
+[  1694s]   seed 5 near inT7   acc 0.951 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.89  random_T 0.07/0.89  selfnorm 0.08/0.92  twin_fit 0.06/0.70  twin_true 0.07/0.68 | 81s
+[  1778s]   seed 5 far  inT9   acc 0.697 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.86  random_T 0.05/0.87  selfnorm 0.04/0.99  twin_fit 0.06/0.80  twin_true 0.07/0.82 | 81s
+[  1859s]   seed 5 near inT9   acc 0.715 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.90  random_T 0.02/0.93  selfnorm 0.10/0.93  twin_fit 0.02/0.91  twin_true 0.02/0.92 | 81s
+[  1907s]   seed 5 far  outT3  acc 0.946 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.64  random_T 1.00/0.00  selfnorm 0.02/1.00  twin_fit 1.00/0.00 | 44s
+[  1951s]   seed 5 near outT3  acc 0.942 | false alarm / miss: clean_val 1.00/0.00  same_shift 0.06/0.62  random_T 1.00/0.00  selfnorm 0.02/0.97  twin_fit 1.00/0.00 | 44s
+[  1951s] 
+=== far unknowns | score and cells: pred/maxlogit | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.72 / 0.00 / 0.98 0.06 / 0.07 / 0.98 0.07 / 0.07 / 0.98 0.06 / 0.38 / 0.92 0.06 / 0.06 / 0.99 0.05 / 0.06 / 0.99
+inT7        0.94  1.00 / 0.00 / 0.71 0.06 / 0.87 / 0.71 0.06 / 0.86 / 0.71 0.05 / 0.92 / 0.52 0.05 / 0.68 / 0.76 0.05 / 0.67 / 0.77
+inT9        0.69  1.00 / 0.00 / 0.58 0.06 / 0.90 / 0.58 0.06 / 0.90 / 0.58 0.06 / 0.98 / 0.46 0.06 / 0.87 / 0.63 0.07 / 0.88 / 0.62
+outT3       0.93  1.00 / 0.00 / 0.84 0.06 / 0.53 / 0.84 1.00 / 0.00 / 0.84 0.01 / 0.99 / 0.51 1.00 / 0.00 / 0.78                  -
+
+=== far unknowns | score and cells: pred/knn | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.98 / 0.00 / 0.99 0.06 / 0.05 / 0.99 0.07 / 0.04 / 0.99 0.05 / 0.23 / 0.96 0.08 / 0.03 / 0.99 0.06 / 0.04 / 0.99
+inT7        0.94  1.00 / 0.00 / 0.74 0.06 / 0.90 / 0.74 0.06 / 0.86 / 0.74 0.05 / 0.88 / 0.55 0.07 / 0.67 / 0.78 0.06 / 0.65 / 0.79
+inT9        0.69  1.00 / 0.00 / 0.60 0.06 / 0.93 / 0.60 0.06 / 0.93 / 0.60 0.04 / 0.97 / 0.45 0.04 / 0.90 / 0.63 0.03 / 0.88 / 0.63
+outT3       0.93  1.00 / 0.00 / 0.75 0.06 / 0.60 / 0.75 1.00 / 0.00 / 0.75 0.00 / 1.00 / 0.39 1.00 / 0.00 / 0.67                  -
+
+=== far unknowns | score and cells: obj/maxlogit | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.72 / 0.00 / 0.98 0.06 / 0.09 / 0.98 0.06 / 0.06 / 0.98 0.06 / 0.38 / 0.92 0.06 / 0.06 / 0.99 0.06 / 0.06 / 0.99
+inT7        0.94  1.00 / 0.00 / 0.70 0.06 / 0.88 / 0.70 0.06 / 0.87 / 0.70 0.06 / 0.91 / 0.50 0.06 / 0.68 / 0.76 0.06 / 0.67 / 0.77
+inT9        0.69  1.00 / 0.00 / 0.58 0.06 / 0.90 / 0.58 0.05 / 0.90 / 0.58 0.06 / 0.96 / 0.45 0.06 / 0.89 / 0.62 0.06 / 0.89 / 0.62
+outT3       0.93  1.00 / 0.00 / 0.87 0.06 / 0.53 / 0.87 1.00 / 0.00 / 0.87 0.06 / 0.92 / 0.56 1.00 / 0.00 / 0.84                  -
+
+=== far unknowns | score and cells: obj/knn | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.98 / 0.00 / 0.99 0.06 / 0.05 / 0.99 0.07 / 0.03 / 0.99 0.05 / 0.23 / 0.96 0.08 / 0.05 / 0.99 0.06 / 0.04 / 0.99
+inT7        0.94  1.00 / 0.00 / 0.71 0.06 / 0.93 / 0.71 0.04 / 0.95 / 0.71 0.04 / 0.90 / 0.54 0.05 / 0.71 / 0.75 0.05 / 0.71 / 0.76
+inT9        0.69  1.00 / 0.00 / 0.53 0.06 / 0.92 / 0.53 0.03 / 0.95 / 0.53 0.04 / 0.96 / 0.46 0.08 / 0.90 / 0.58 0.06 / 0.93 / 0.57
+outT3       0.93  1.00 / 0.00 / 0.85 0.06 / 0.49 / 0.85 1.00 / 0.00 / 0.85 0.00 / 1.00 / 0.49 1.00 / 0.00 / 0.79                  -
+
+=== near unknowns | score and cells: pred/maxlogit | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.66 / 0.00 / 0.97 0.06 / 0.18 / 0.97 0.05 / 0.19 / 0.97 0.04 / 0.45 / 0.91 0.06 / 0.12 / 0.97 0.07 / 0.12 / 0.97
+inT7        0.95  1.00 / 0.00 / 0.69 0.06 / 0.88 / 0.69 0.05 / 0.90 / 0.69 0.05 / 0.93 / 0.51 0.05 / 0.72 / 0.74 0.05 / 0.72 / 0.74
+inT9        0.70  1.00 / 0.00 / 0.56 0.06 / 0.92 / 0.56 0.07 / 0.92 / 0.56 0.07 / 0.94 / 0.46 0.06 / 0.90 / 0.60 0.05 / 0.90 / 0.59
+outT3       0.93  1.00 / 0.00 / 0.77 0.06 / 0.62 / 0.77 1.00 / 0.00 / 0.77 0.02 / 0.98 / 0.52 1.00 / 0.00 / 0.70                  -
+
+=== near unknowns | score and cells: pred/knn | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.98 / 0.00 / 0.98 0.06 / 0.08 / 0.98 0.05 / 0.10 / 0.98 0.07 / 0.27 / 0.94 0.05 / 0.08 / 0.98 0.05 / 0.08 / 0.98
+inT7        0.95  1.00 / 0.00 / 0.69 0.06 / 0.89 / 0.69 0.04 / 0.90 / 0.69 0.06 / 0.90 / 0.55 0.05 / 0.72 / 0.75 0.05 / 0.72 / 0.75
+inT9        0.70  1.00 / 0.00 / 0.56 0.06 / 0.95 / 0.56 0.08 / 0.93 / 0.56 0.05 / 0.94 / 0.45 0.06 / 0.89 / 0.59 0.06 / 0.90 / 0.59
+outT3       0.93  1.00 / 0.00 / 0.72 0.06 / 0.70 / 0.72 1.00 / 0.00 / 0.72 0.00 / 1.00 / 0.44 1.00 / 0.00 / 0.63                  -
+
+=== near unknowns | score and cells: obj/maxlogit | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.66 / 0.00 / 0.97 0.06 / 0.18 / 0.97 0.05 / 0.19 / 0.97 0.04 / 0.46 / 0.91 0.06 / 0.12 / 0.97 0.07 / 0.12 / 0.97
+inT7        0.95  1.00 / 0.00 / 0.70 0.06 / 0.89 / 0.70 0.05 / 0.91 / 0.70 0.05 / 0.92 / 0.52 0.05 / 0.71 / 0.75 0.04 / 0.71 / 0.75
+inT9        0.70  1.00 / 0.00 / 0.56 0.06 / 0.92 / 0.56 0.07 / 0.91 / 0.56 0.07 / 0.95 / 0.45 0.06 / 0.89 / 0.60 0.06 / 0.90 / 0.60
+outT3       0.93  1.00 / 0.00 / 0.80 0.06 / 0.61 / 0.80 1.00 / 0.00 / 0.80 0.07 / 0.91 / 0.55 1.00 / 0.00 / 0.77                  -
+
+=== near unknowns | score and cells: obj/knn | seeds [3, 4, 5] ===
+each entry: false alarms / missed boards (at the method's own threshold) / board AUROC
+condition    acc          clean_val         same_shift           random_T           selfnorm           twin_fit          twin_true
+inT5        1.00  0.98 / 0.00 / 0.98 0.06 / 0.08 / 0.98 0.05 / 0.10 / 0.98 0.07 / 0.27 / 0.94 0.05 / 0.08 / 0.98 0.05 / 0.09 / 0.98
+inT7        0.95  1.00 / 0.00 / 0.65 0.06 / 0.97 / 0.65 0.07 / 0.97 / 0.65 0.07 / 0.93 / 0.54 0.05 / 0.76 / 0.71 0.05 / 0.75 / 0.72
+inT9        0.70  1.00 / 0.00 / 0.49 0.06 / 0.98 / 0.49 0.07 / 0.97 / 0.49 0.06 / 0.94 / 0.45 0.07 / 0.94 / 0.54 0.04 / 0.94 / 0.55
+outT3       0.93  1.00 / 0.00 / 0.79 0.06 / 0.69 / 0.79 1.00 / 0.00 / 0.79 0.01 / 1.00 / 0.49 1.00 / 0.00 / 0.75                  -
+
+=== background check on twin_fit | pred/maxlogit | seeds [3, 4, 5] ===
+flagged = "conditions cannot be modelled, do not trust the alarm"; a flagged board raises no alarm
+kind  condition   flagged, no unknown  flagged, unknown  false alarms left  caught
+far   inT5                       0.00              0.00               0.06    0.94
+far   inT7                       0.01              0.02               0.05    0.31
+far   inT9                       0.12              0.12               0.05    0.12
+far   outT3                      1.00              1.00               0.00    0.00
+near  inT5                       0.00              0.00               0.06    0.88
+near  inT7                       0.01              0.01               0.05    0.28
+near  inT9                       0.10              0.08               0.05    0.10
+near  outT3                      1.00              1.00               0.00    0.00
+[  1951s] done
